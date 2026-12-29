@@ -7,9 +7,6 @@
 name: Race
 
 on:
-  # TEMPORARY, while the workflow is tried on its branch: removed before the pull request is ready.
-  push:
-    branches: [32-race-on-runners]
   workflow_dispatch:
     inputs:
       rounds:
@@ -63,8 +60,8 @@ jobs:
         run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
       - name: Race
         env:
-          ROUNDS: ${{ inputs.rounds || '3' }}
-          LEVELS: ${{ inputs.levels || 'O2 O0' }}
+          ROUNDS: ${{ inputs.rounds }}
+          LEVELS: ${{ inputs.levels }}
         run: |
           set -o pipefail
           sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md

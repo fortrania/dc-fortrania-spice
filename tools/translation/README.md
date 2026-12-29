@@ -115,6 +115,27 @@ arguments:
   this was written on, one build against itself differed by a third
   in two small families.
 
+**The test program built natively is raced against its translation.**
+`race.sh`, beside the runner, builds NAIF's own test program with the
+reference compiler, gfortran, from the sources in `cache/N0067`, and
+runs it and the translation in turn, on Linux:
+
+    sh tools/translation/src/Fortrania.Spice.TestRunner/race.sh 3 "O2 O0"
+
+- **Both run every family one after another in one process, with their
+  files on disk**, each in a folder of its own: NAIF's program as it
+  runs with nothing on its command line, and the runner with `--disk`.
+- **The native build takes the options of NAIF's own script and a
+  level of optimization**, `-O2` unless others are named, and is made
+  once for each level and kept in `cache/race`.
+- **It prints, for every run, the time by the clock, the processor's
+  time in the program and in the kernel, and the most memory held**,
+  as GNU time reads them, then the fastest run of each and what each
+  program's families found. What each program wrote is kept beside its
+  times.
+- **On the host, the workflow `Race` runs it**, started by hand with
+  the rounds and the levels, and puts the tables on the run's page.
+
 ## Compare with the reference compiler's build
 
 `Fortrania.Spice.Parity` is a program of this repository's,
