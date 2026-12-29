@@ -127,12 +127,20 @@ runs it and the translation in turn, on Linux:
   runs with nothing on its command line, and the runner with `--disk`.
 - **The native build takes the options of NAIF's own script and a
   level of optimization**, `-O2` unless others are named, and is made
-  once for each level and kept in `cache/race`.
+  once for each level and kept in `cache/race`. A level takes more of
+  the compiler's options behind plus signs: `O3+march=native` is `-O3
+  -march=native`, a build for the machine it is made on.
 - **It prints, for every run, the time by the clock, the processor's
   time in the program and in the kernel, and the most memory held**,
   as GNU time reads them, then the fastest run of each and what each
   program's families found. What each program wrote is kept beside its
   times.
+- **The translation's time in the program holds the platform's own
+  work**, compiling each method as it is first run and again where it
+  runs often, and collecting, where a native build was compiled before
+  it ran. The runner says how long both took, and a table takes them
+  out of the time in the program: what is left is what to set beside
+  the native build's.
 - **On the host, the workflow `Race` runs it**, started by hand with
   the rounds and the levels, and puts the tables on the run's page.
 

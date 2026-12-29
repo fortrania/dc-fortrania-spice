@@ -14,11 +14,16 @@
 #
 # rounds: how often each is run, in turn, 3 unless said. levels: the levels
 # of optimization the native build is made at, O2 unless said, as "O2 O0".
+# A level takes more of the compiler's options after it, each behind a plus
+# sign and without its hyphen: "O3+march=native" is -O3 -march=native.
 #
 # For each run it writes the time by the clock, the processor's time in the
 # program and in the kernel, and the most memory held, as GNU time reads
 # them; and a table of them to the standard output, as Markdown. What each
 # program wrote is kept beside its times, in cache/race/<name>/<round>.
+# The translation says how long the platform took to compile it as it ran
+# and to collect, which a table takes out of its time in the program: a
+# native build was compiled before it ran.
 #
 # It ends with 0 when everything ran, whatever the families found, and 2
 # when something needed is missing or a build fails.
@@ -49,7 +54,7 @@ build_native() {
     [ -x "$folder/test-program" ] && return 0
 
     echo "Building natively at -$level, once." >&2
-    options="-m64 -c -std=legacy -w -$level"
+    options="-m64 -c -std=legacy -w -$(echo "$level" | sed 's/+/ -/g')"
     rm -rf "$folder"
     mkdir -p "$folder"
     for lib in spicelib support testutil tspice; do
@@ -107,6 +112,23 @@ echo
 echo "| Program | Fastest by the clock | In the program | In the kernel |"
 echo "|---|---|---|---|"
 sort -t "$(printf '\t')" -k1,1 -k3,3n "$OUT/times.tsv" | awk -F '\t' '!seen[$1]++ { printf "| %s | %s s | %s s | %s s |\n", $1, $3, $4, $5 }'
+echo
+# What the platform's own work is of the translation's time, each round: the
+# runner's line before its last has the two figures.
+echo "| Translated, round | In the program | Compiling | Collecting | What is left |"
+echo "|---|---|---|---|---|"
+awk -F '\t' '$1 == "translated" { print $2, $4 }' "$OUT/times.tsv" | while read -r round program; do
+    line=$(grep '^The platform compiled' "$OUT/translated/$round/out.txt" | tail -n 1)
+    compiling=$(echo "$line" | sed -n 's/.* methods in \([0-9.]*\) s.*/\1/p')
+    collecting=$(echo "$line" | sed -n 's/.* for \([0-9.]*\) s to collect.*/\1/p')
+    methods=$(echo "$line" | sed -n 's/.*compiled \([0-9]*\) methods.*/\1/p')
+    if [ -n "$compiling" ] && [ -n "$collecting" ]; then
+        left=$(awk -v p="$program" -v c="$compiling" -v g="$collecting" 'BEGIN { printf "%.1f", p - c - g }')
+        echo "| $round | $program s | $compiling s, $methods methods | $collecting s | $left s |"
+    else
+        echo "| $round | $program s | not said | not said | |"
+    fi
+done
 echo
 # What each found, in its first round: NAIF's program says it family by
 # family, and the runner of the translation in its last line.
