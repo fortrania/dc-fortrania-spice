@@ -14,7 +14,7 @@ on:
         type: string
         default: '3'
       levels:
-        description: The levels of optimization the native build is made at, with blanks between
+        description: The levels of optimization the native build is made at, with blanks between; more options after a level behind plus signs, as O3+march=native
         type: string
         default: 'O2'
 

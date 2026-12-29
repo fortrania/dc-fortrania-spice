@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
+using System.Runtime;
 using Fortrania.Runtime;
 using Fortrania.Spice.Toolkit.TSpice;
 
@@ -79,7 +80,15 @@ internal static class Runner
         var failures = results.Count(result => !result.Passed);
         var expected = results.Count(result => !result.Passed && unsteady.Contains(result.Name));
         var known = expected == 0 ? string.Empty : string.Create(CultureInfo.InvariantCulture, $" ({expected} of them listed as unsteady, which fails no run)");
+
+        // What of the run's time is the platform's and not the program's:
+        // compiling, on whichever thread, and the stops to collect. The
+        // race takes them out of the time in the program, to set what is
+        // left beside a build that was compiled before it ran.
         Console.WriteLine();
+        Console.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"The platform compiled {JitInfo.GetCompiledMethodCount()} methods in {JitInfo.GetCompilationTime().TotalSeconds:F1} s, and stopped the program for {GC.GetTotalPauseDuration().TotalSeconds:F1} s to collect."));
         Console.WriteLine(string.Create(
             CultureInfo.InvariantCulture,
             $"{results.Count} families, {results.Count - failures} passed, {failures} failed{known}, in {seconds:F1} s; {results.Sum(result => result.Seconds):F1} s summed over the families."));
