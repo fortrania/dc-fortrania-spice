@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_ZZTSTEK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(8154096);
+        byte* __state = _context.Heap.AllocateSavedState(8154096);
         byte* tables = __state + 7071264;
         Assign(tables, 64, __text + 27384 /* "SCALAR_1" */, 8);
         Assign(tables + 64, 64, __text + 27400 /* "SCALAR_2" */, 8);

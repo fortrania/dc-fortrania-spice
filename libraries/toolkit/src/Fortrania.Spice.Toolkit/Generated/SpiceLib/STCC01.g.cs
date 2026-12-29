@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_STCC01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(5616);
+        byte* __state = _context.Heap.AllocateSavedState(5616);
         byte* cat1nm = __state + 432;
         byte* cat1dt = __state + 0;
         Assign(cat1nm, 32, __text + 126456 /* "CATALOG_NUMBER" */, 14);

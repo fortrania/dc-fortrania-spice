@@ -34,7 +34,7 @@ public unsafe partial class FrmDiffMain
     private byte* _load_SC01S2D()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(816);
+        byte* __state = _context.Heap.AllocateSavedState(816);
         byte* namlst = __state + 0;
         Assign(namlst, 32, __text + 20864 /* "SCLK01_N_FIELDS" */, 15);
         Assign(namlst + 32, 32, __text + 20880 /* "SCLK01_OFFSETS" */, 14);

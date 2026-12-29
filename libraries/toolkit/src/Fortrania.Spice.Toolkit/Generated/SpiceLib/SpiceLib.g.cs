@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit;
 public unsafe partial class SpiceLib : FortranLibrary, IFortranLibrary<SpiceLib>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly int _variant_ZZPLATFM;
@@ -43,11 +42,13 @@ public unsafe partial class SpiceLib : FortranLibrary, IFortranLibrary<SpiceLib>
         : base(context)
     {
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit", 380184, 380184, [], BufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register(this, 380184, 380184);
         _variant_ZZPLATFM = context.IsOSPlatform("windows") ? 1 : context.IsOSPlatform("macos") ? 2 : 0;
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.FortranProject.Value;
 
     /// <inheritdoc/>
     static SpiceLib IFortranLibrary<SpiceLib>.Create(FortranContext context) => new(context);

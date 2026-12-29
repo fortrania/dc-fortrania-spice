@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_OCCULT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(120);
+        byte* __state = _context.Heap.AllocateSavedState(120);
         byte* times = __state + 0;
         int* result = (int*)(__state + 100);
         Assign(times, 20, __text + 261528 /* "2011-JAN-02 19:00:00" */, 20);

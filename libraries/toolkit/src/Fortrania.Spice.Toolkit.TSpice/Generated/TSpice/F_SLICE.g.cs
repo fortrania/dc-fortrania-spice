@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SLICE()
     {
-        byte* __state = _stateMemory.Allocate(624);
+        byte* __state = _context.Heap.AllocateSavedState(624);
         double* easya = (double*)(__state + 0);
         double* easyb = (double*)(__state + 24);
         double* easyc = (double*)(__state + 48);

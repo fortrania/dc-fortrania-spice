@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZVALCOR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(856);
+        byte* __state = _context.Heap.AllocateSavedState(856);
         byte* corlst = __state + 0;
         Assign(corlst, 80, __text + 179936 /* "None" */, 4);
         Assign(corlst + 80, 80, __text + 251392 /* "lT" */, 2);

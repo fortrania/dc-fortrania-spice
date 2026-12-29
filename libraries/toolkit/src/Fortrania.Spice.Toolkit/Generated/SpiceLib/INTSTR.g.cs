@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_INTSTR()
     {
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         byte* digits = __state + 0;
         *digits = (byte)'0';
         *(digits + 1) = (byte)'1';

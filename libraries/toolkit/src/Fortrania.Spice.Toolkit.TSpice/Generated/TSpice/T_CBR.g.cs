@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_T_CBR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(109376);
+        byte* __state = _context.Heap.AllocateSavedState(109376);
         byte* status = __state + 109272;
         Assign(status, 40, __text + 628608 /* "BOGUS ENTRY" */, 11);
         _state_T_CBR = __state;

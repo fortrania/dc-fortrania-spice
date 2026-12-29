@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PXFRM2()
     {
-        byte* __state = _stateMemory.Allocate(96);
+        byte* __state = _context.Heap.AllocateSavedState(96);
         int* first = (int*)(__state + 92);
         first[0] = 1;
         _state_PXFRM2 = __state;

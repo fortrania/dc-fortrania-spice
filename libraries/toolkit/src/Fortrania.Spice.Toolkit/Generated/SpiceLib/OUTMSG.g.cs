@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_OUTMSG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(408);
+        byte* __state = _context.Heap.AllocateSavedState(408);
         byte* defmsg = __state + 80;
         int* first = (int*)(__state + 400);
         new Span<byte>(defmsg, 80).Fill((byte)' ');

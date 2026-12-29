@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFCPRX()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1600);
+        byte* __state = _context.Heap.AllocateSavedState(1600);
         byte* sysnms = __state + 704;
         byte* crdnms = __state + 0;
         Assign(sysnms, 32, __text + 217800 /* "RECTANGULAR" */, 11);

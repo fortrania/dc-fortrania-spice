@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZSRFTRN()
     {
-        byte* __state = _stateMemory.Allocate(208248);
+        byte* __state = _context.Heap.AllocateSavedState(208248);
         int* pass1 = (int*)(__state + 208236);
         pass1[0] = 1;
         _state_ZZSRFTRN = __state;

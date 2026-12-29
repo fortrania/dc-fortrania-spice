@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CKMETA()
     {
-        byte* __state = _stateMemory.Allocate(12352);
+        byte* __state = _context.Heap.AllocateSavedState(12352);
         _state_F_CKMETA = __state;
         return __state;
     }

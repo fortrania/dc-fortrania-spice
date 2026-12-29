@@ -34,7 +34,7 @@ public unsafe partial class CKBriefMain
     private byte* _load_FIXUNI()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(128);
+        byte* __state = _context.Heap.AllocateSavedState(128);
         byte* vars = __state + 0;
         Assign(vars, 32, __text + 6224 /* "DELTET/DELTA_T_A" */, 16);
         Assign(vars + 32, 32, __text + 6248 /* "DELTET/K" */, 8);

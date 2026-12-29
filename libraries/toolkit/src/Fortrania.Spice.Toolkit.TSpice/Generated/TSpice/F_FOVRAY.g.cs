@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_FOVRAY()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(480824);
+        byte* __state = _context.Heap.AllocateSavedState(480824);
         byte* abcors = __state + 200;
         byte* instrs = __state + 256;
         Assign(abcors, 5, __text + 5248 /* "NONE" */, 4);

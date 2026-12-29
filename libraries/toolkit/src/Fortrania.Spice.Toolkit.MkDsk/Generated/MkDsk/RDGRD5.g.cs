@@ -33,7 +33,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDGRD5()
     {
-        byte* __state = _stateMemory.Allocate(3528);
+        byte* __state = _context.Heap.AllocateSavedState(3528);
         int* newfil = (int*)(__state + 3520);
         newfil[0] = 1;
         _state_RDGRD5 = __state;

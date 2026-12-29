@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_TANGPT3()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2504);
+        byte* __state = _context.Heap.AllocateSavedState(2504);
         byte* corarr = __state + 5;
         int* dims = (int*)(__state + 2372);
         double* elevs = (double*)(__state + 1168);

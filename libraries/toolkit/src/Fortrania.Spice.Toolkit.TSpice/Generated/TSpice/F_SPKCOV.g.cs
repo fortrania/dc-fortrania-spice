@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPKCOV()
     {
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         int* body = (int*)(__state + 0);
         int* nseg = (int*)(__state + 12);
         body[0] = 4;

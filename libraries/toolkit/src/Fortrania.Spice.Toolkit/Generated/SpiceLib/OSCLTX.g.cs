@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_OSCLTX()
     {
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         int* pass1 = (int*)(__state + 8);
         pass1[0] = 1;
         _state_OSCLTX = __state;

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ILUMIN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(5624);
+        byte* __state = _context.Heap.AllocateSavedState(5624);
         byte* abcs = __state + 0;
         byte* refs = __state + 2736;
         byte* obsnms = __state + 2672;

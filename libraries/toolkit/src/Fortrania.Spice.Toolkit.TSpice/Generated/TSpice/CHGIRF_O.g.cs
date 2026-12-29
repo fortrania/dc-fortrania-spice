@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_CHGIRF_O()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4048);
+        byte* __state = _context.Heap.AllocateSavedState(4048);
         byte* frames = __state + 2048;
         byte* bases = __state + 0;
         byte* defs = __state + 336;

@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRCOMF()
     {
-        byte* __state = _stateMemory.Allocate(696);
+        byte* __state = _context.Heap.AllocateSavedState(696);
         _state_PRCOMF = __state;
         return __state;
     }

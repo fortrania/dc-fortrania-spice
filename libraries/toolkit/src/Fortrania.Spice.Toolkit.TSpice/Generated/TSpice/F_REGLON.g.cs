@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_REGLON()
     {
-        byte* __state = _stateMemory.Allocate(5968);
+        byte* __state = _context.Heap.AllocateSavedState(5968);
         _state_F_REGLON = __state;
         return __state;
     }

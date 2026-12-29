@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_RDSTMN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         byte* blank = __state + 0;
         Assign(blank, 132, __text + 48 /* " " */, 1);
         _state_RDSTMN = __state;

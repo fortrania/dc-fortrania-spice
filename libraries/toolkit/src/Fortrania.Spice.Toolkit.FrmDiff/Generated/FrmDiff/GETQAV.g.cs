@@ -33,7 +33,7 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETQAV()
     {
-        byte* __state = _stateMemory.Allocate(2448);
+        byte* __state = _context.Heap.AllocateSavedState(2448);
         _state_GETQAV = __state;
         return __state;
     }

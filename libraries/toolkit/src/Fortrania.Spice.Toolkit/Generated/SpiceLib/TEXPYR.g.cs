@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TEXPYR()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         int* centry = (int*)(__state + 0);
         int* lbound = (int*)(__state + 4);
         centry[0] = 1900;

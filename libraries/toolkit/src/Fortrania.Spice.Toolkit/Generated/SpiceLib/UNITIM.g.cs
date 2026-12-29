@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_UNITIM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(512);
+        byte* __state = _context.Heap.AllocateSavedState(512);
         int* first = (int*)(__state + 504);
         byte* missed = __state + 72;
         int* nodata = (int*)(__state + 508);

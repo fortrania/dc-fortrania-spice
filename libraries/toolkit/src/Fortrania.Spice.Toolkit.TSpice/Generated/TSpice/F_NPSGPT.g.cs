@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NPSGPT()
     {
-        byte* __state = _stateMemory.Allocate(496);
+        byte* __state = _context.Heap.AllocateSavedState(496);
         _state_F_NPSGPT = __state;
         return __state;
     }

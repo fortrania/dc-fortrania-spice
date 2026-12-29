@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFSPU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(240);
+        byte* __state = _context.Heap.AllocateSavedState(240);
         byte* svshap = __state + 176;
         byte* @ref = __state + 170;
         Assign(svshap, 32, __text + 70240 /* "POINT" */, 5);

@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTDAS()
     {
-        byte* __state = _stateMemory.Allocate(61512);
+        byte* __state = _context.Heap.AllocateSavedState(61512);
         int* nwrec = (int*)(__state + 61472);
         nwrec[0] = 1024;
         nwrec[1] = 128;

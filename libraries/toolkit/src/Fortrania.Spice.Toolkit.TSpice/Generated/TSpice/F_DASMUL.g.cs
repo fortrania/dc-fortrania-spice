@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASMUL()
     {
-        byte* __state = _stateMemory.Allocate(1303360);
+        byte* __state = _context.Heap.AllocateSavedState(1303360);
         _state_F_DASMUL = __state;
         return __state;
     }

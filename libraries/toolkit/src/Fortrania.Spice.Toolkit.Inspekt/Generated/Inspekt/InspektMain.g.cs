@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.Inspekt;
 public unsafe partial class InspektMain : FortranLibrary, IFortranLibrary<InspektMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly int _variant_INSPEKT;
@@ -48,11 +47,13 @@ public unsafe partial class InspektMain : FortranLibrary, IFortranLibrary<Inspek
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.Inspekt", 64480, 444664, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register(this, 64480, 444664);
         _variant_INSPEKT = context.IsOSPlatform("windows") ? 1 : 0;
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.Inspekt.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ET2LST()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(120);
+        byte* __state = _context.Heap.AllocateSavedState(120);
         int* bodies = (int*)(__state + 96);
         byte* corsys = __state + 0;
         double* longs = (double*)(__state + 64);

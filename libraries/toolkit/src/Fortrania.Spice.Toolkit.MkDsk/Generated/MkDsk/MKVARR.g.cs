@@ -33,7 +33,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MKVARR()
     {
-        byte* __state = _stateMemory.Allocate(8000);
+        byte* __state = _context.Heap.AllocateSavedState(8000);
         _state_MKVARR = __state;
         return __state;
     }

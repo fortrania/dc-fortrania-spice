@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LX4UNS()
     {
-        byte* __state = _stateMemory.Allocate(1552);
+        byte* __state = _context.Heap.AllocateSavedState(1552);
         int* doinit = (int*)(__state + 1544);
         doinit[0] = 1;
         _state_LX4UNS = __state;

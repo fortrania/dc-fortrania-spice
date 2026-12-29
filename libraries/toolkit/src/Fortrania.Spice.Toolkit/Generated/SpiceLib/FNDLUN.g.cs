@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FNDLUN()
     {
-        byte* __state = _stateMemory.Allocate(432);
+        byte* __state = _context.Heap.AllocateSavedState(432);
         int* last = (int*)(__state + 8);
         int* first = (int*)(__state + 24);
         int* resnum = (int*)(__state + 12);

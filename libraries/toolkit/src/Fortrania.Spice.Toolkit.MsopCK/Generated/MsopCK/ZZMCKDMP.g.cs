@@ -33,7 +33,7 @@ public unsafe partial class MsopCKMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZMCKDMP()
     {
-        byte* __state = _stateMemory.Allocate(368);
+        byte* __state = _context.Heap.AllocateSavedState(368);
         _state_ZZMCKDMP = __state;
         return __state;
     }

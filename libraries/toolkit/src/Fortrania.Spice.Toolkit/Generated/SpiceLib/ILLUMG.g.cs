@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ILLUMG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(688);
+        byte* __state = _context.Heap.AllocateSavedState(688);
         int* first = (int*)(__state + 504);
         byte* prvcor = __state + 80;
         byte* prvmth = __state + 0;

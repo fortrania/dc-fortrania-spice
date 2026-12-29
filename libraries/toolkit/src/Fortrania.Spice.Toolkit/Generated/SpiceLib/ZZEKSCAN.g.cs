@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZEKSCAN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(5472);
+        byte* __state = _context.Heap.AllocateSavedState(5472);
         byte* keywds = __state + 112;
         int* kwvals = (int*)(__state + 5208);
         byte* spcstr = __state + 2;

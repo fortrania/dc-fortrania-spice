@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_DPSTRE()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         int* first = (int*)(__state + 20);
         int* maxsav = (int*)(__state + 0);
         byte* fmtstr = __state + 8;

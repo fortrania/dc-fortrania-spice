@@ -27,7 +27,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RDFFPL_windows()
     {
-        byte* __state = _stateMemory.Allocate(25216080);
+        byte* __state = _context.Heap.AllocateSavedState(25216080);
         _state_RDFFPL_windows = __state;
         return __state;
     }

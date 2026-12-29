@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFEC()
     {
-        byte* __state = _stateMemory.Allocate(101016);
+        byte* __state = _context.Heap.AllocateSavedState(101016);
         int* first = (int*)(__state + 101012);
         first[0] = 1;
         _state_DAFEC = __state;

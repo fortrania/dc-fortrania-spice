@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.SpkDiff;
 public unsafe partial class SpkDiffMain : FortranLibrary, IFortranLibrary<SpkDiffMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly global::Fortrania.Spice.Toolkit.SpiceLib _SpiceLib;
@@ -47,10 +46,12 @@ public unsafe partial class SpkDiffMain : FortranLibrary, IFortranLibrary<SpkDif
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.SpkDiff", 1024, 381208, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register(this, 1024, 381208);
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.SpkDiff.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

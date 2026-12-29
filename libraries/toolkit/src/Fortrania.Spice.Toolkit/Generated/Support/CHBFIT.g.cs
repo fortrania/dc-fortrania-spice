@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CHBFIT()
     {
-        byte* __state = _stateMemory.Allocate(130008);
+        byte* __state = _context.Heap.AllocateSavedState(130008);
         int* pass1 = (int*)(__state + 130000);
         pass1[0] = 1;
         _state_CHBFIT = __state;

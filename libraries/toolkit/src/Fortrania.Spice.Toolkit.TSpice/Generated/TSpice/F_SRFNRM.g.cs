@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SRFNRM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(16688);
+        byte* __state = _context.Heap.AllocateSavedState(16688);
         byte* refs = __state + 5856;
         int* nrefs = (int*)(__state + 16192);
         byte* trgnms = __state + 6304;

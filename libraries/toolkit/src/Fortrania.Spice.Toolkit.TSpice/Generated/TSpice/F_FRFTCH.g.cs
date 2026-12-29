@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_FRFTCH()
     {
-        byte* __state = _stateMemory.Allocate(76928);
+        byte* __state = _context.Heap.AllocateSavedState(76928);
         int* nclass = (int*)(__state + 46904);
         nclass[1] = 5;
         nclass[2] = 6;

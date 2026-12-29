@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFDIU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1152);
+        byte* __state = _context.Heap.AllocateSavedState(1152);
         byte* corr = __state + 80;
         Assign(corr, 80, __text + 5248 /* "NONE" */, 4);
         Assign(corr + 80, 80, __text + 215408 /* "lt" */, 2);

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_GFILUM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(36864);
+        byte* __state = _context.Heap.AllocateSavedState(36864);
         byte* corrs = __state + 65;
         byte* relops = __state + 324;
         double* vals = (double*)(__state + 10368);

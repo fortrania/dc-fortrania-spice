@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_GFTREP()
     {
-        byte* __state = _stateMemory.Allocate(6002424);
+        byte* __state = _context.Heap.AllocateSavedState(6002424);
         _state_T_GFTREP = __state;
         return __state;
     }

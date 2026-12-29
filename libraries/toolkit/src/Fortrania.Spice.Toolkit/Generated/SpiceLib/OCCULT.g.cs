@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_OCCULT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(32);
+        byte* __state = _context.Heap.AllocateSavedState(32);
         byte* occtyp = __state + 0;
         Assign(occtyp, 9, __text + 86360 /* "PARTIAL" */, 7);
         Assign(occtyp + 9, 9, __text + 86368 /* "ANNULAR" */, 7);

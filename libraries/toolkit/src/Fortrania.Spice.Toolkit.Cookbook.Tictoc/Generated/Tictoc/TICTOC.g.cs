@@ -34,7 +34,7 @@ public unsafe partial class TictocMain
     private byte* _load_TICTOC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(560);
+        byte* __state = _context.Heap.AllocateSavedState(560);
         byte* utc = __state + 136;
         Assign(utc, 40, __text /* "9 JAN 1986 03:12:59.22451" */, 25);
         Assign(utc + 40, 40, __text + 32 /* "1/9/86 3:12:59.22451" */, 20);

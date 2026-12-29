@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SPKCOR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(176);
+        byte* __state = _context.Heap.AllocateSavedState(176);
         byte* badcor = __state + 0;
         byte* corlst = __state + 30;
         byte* frmlst = __state + 80;

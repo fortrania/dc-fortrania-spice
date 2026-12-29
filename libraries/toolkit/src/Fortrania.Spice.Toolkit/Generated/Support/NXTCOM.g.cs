@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_NXTCOM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(21736);
+        byte* __state = _context.Heap.AllocateSavedState(21736);
         int* first = (int*)(__state + 21724);
         byte* savdlm = __state + 0;
         byte* savpmt = __state + 8;

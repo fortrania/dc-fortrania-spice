@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_META_2()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1856);
+        byte* __state = _context.Heap.AllocateSavedState(1856);
         int* pass1 = (int*)(__state + 1848);
         byte* margns = __state + 1512;
         byte* keynam = __state + 1404;

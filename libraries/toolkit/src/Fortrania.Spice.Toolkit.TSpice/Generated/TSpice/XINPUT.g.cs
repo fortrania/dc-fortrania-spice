@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XINPUT()
     {
-        byte* __state = _stateMemory.Allocate(280);
+        byte* __state = _context.Heap.AllocateSavedState(280);
         double* angles = (double*)(__state + 0);
         int* axes = (int*)(__state + 264);
         double* p231 = (double*)(__state + 48);

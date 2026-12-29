@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_NSPSHO()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(76296);
+        byte* __state = _context.Heap.AllocateSavedState(76296);
         int* first = (int*)(__state + 2544);
         byte* synval = __state + 1024;
         byte* freq = __state + 43392;

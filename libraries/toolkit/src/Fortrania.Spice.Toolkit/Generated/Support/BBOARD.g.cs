@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BBOARD()
     {
-        byte* __state = _stateMemory.Allocate(159768);
+        byte* __state = _context.Heap.AllocateSavedState(159768);
         _state_BBOARD = __state;
         return __state;
     }

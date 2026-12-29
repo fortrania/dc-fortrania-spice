@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TANGPT0()
     {
-        byte* __state = _stateMemory.Allocate(976);
+        byte* __state = _context.Heap.AllocateSavedState(976);
         _state_F_TANGPT0 = __state;
         return __state;
     }

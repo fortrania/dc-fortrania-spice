@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2DAY()
     {
-        byte* __state = _stateMemory.Allocate(1056);
+        byte* __state = _context.Heap.AllocateSavedState(1056);
         int* first = (int*)(__state + 1048);
         first[0] = 1;
         _state_M2DAY = __state;

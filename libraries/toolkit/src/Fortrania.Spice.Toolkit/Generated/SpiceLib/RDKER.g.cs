@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_RDKER()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(392);
+        byte* __state = _context.Heap.AllocateSavedState(392);
         int* frstim = (int*)(__state + 388);
         byte* file = __state + 32;
         frstim[0] = 1;

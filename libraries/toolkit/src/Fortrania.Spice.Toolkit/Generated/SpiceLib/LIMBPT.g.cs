@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_LIMBPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(49216);
+        byte* __state = _context.Heap.AllocateSavedState(49216);
         int* first = (int*)(__state + 48992);
         byte* prvcor = __state + 0;
         byte* prvloc = __state + 8;

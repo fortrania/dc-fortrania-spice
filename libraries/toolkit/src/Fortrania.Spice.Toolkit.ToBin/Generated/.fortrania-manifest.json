@@ -1,6 +1,7 @@
 {
   "sources": {
     "ToBin": [
+      "FortranProject.g.cs",
       "TOBIN.g.cs",
       "ToBinMain.Text.g.cs",
       "ToBinMain.g.cs",

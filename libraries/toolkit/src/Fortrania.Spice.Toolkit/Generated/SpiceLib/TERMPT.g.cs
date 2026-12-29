@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TERMPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(49336);
+        byte* __state = _context.Heap.AllocateSavedState(49336);
         int* first = (int*)(__state + 49020);
         byte* prvcor = __state + 0;
         byte* prvloc = __state + 8;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_GETFOV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(224);
+        byte* __state = _context.Heap.AllocateSavedState(224);
         byte* shapid = __state + 96;
         byte* angshp = __state + 0;
         Assign(shapid, 32, __text + 62440 /* "CIRCLE" */, 6);

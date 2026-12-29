@@ -34,7 +34,7 @@ public unsafe partial class MkSpkMain
     private byte* _load_MKSPK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(698752);
+        byte* __state = _context.Heap.AllocateSavedState(698752);
         byte* itypes = __state + 697512;
         int* otypes = (int*)(__state + 697640);
         int* iotype = (int*)(__state + 697672);

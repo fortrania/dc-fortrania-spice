@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_EKQMGR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(811992);
+        byte* __state = _context.Heap.AllocateSavedState(811992);
         int* lelts = (int*)(__state + 685184);
         int* oelts = (int*)(__state + 737280);
         int* relts = (int*)(__state + 789412);

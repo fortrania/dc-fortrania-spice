@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STRAN()
     {
-        byte* __state = _stateMemory.Allocate(26544);
+        byte* __state = _context.Heap.AllocateSavedState(26544);
         int* first = (int*)(__state + 26532);
         first[0] = 1;
         _state_STRAN = __state;

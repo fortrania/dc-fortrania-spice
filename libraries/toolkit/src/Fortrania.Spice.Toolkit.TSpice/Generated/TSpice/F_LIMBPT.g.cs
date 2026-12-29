@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_LIMBPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2578872);
+        byte* __state = _context.Heap.AllocateSavedState(2578872);
         byte* abcs = __state + 0;
         byte* corlcs = __state + 112;
         byte* refs = __state + 4880;

@@ -33,7 +33,7 @@ public unsafe partial class StatesMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STATES()
     {
-        byte* __state = _stateMemory.Allocate(672);
+        byte* __state = _context.Heap.AllocateSavedState(672);
         _state_STATES = __state;
         return __state;
     }

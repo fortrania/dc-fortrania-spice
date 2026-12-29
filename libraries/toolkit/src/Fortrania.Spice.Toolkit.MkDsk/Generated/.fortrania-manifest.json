@@ -3,6 +3,7 @@
     "MkDsk": [
       "ADDCOM.g.cs",
       "EXTMSI.g.cs",
+      "FortranProject.g.cs",
       "MAKVTX.g.cs",
       "MKDSK.g.cs",
       "MKGRID.base.g.cs",

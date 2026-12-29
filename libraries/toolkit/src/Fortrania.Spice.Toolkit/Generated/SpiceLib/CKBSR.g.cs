@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_CKBSR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(9900176);
+        byte* __state = _context.Heap.AllocateSavedState(9900176);
         byte* status = __state + 9900072;
         Assign(status, 40, __text + 6232 /* "BOGUS ENTRY" */, 11);
         _state_CKBSR = __state;

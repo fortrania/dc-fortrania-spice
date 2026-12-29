@@ -33,7 +33,7 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LDKLST()
     {
-        byte* __state = _stateMemory.Allocate(6144);
+        byte* __state = _context.Heap.AllocateSavedState(6144);
         _state_LDKLST = __state;
         return __state;
     }

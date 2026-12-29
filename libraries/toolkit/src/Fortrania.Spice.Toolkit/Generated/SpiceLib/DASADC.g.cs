@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_DASADC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1024);
+        byte* __state = _context.Heap.AllocateSavedState(1024);
         byte* record = __state + 0;
         Assign(record, 1024, __text + 488 /* " " */, 1);
         _state_DASADC = __state;

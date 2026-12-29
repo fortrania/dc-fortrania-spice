@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TTRANS()
     {
-        byte* __state = _stateMemory.Allocate(4640);
+        byte* __state = _context.Heap.AllocateSavedState(4640);
         int* first = (int*)(__state + 4476);
         int* extra = (int*)(__state + 4492);
         int* dpjan0 = (int*)(__state + 4588);

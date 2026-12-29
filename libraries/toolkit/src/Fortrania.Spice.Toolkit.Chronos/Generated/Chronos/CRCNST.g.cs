@@ -34,7 +34,7 @@ public unsafe partial class ChronosMain
     private byte* _load_CRCNST()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4072);
+        byte* __state = _context.Heap.AllocateSavedState(4072);
         byte* lsystm = __state + 0;
         byte* ltypes = __state + 128;
         byte* ldefty = __state + 448;

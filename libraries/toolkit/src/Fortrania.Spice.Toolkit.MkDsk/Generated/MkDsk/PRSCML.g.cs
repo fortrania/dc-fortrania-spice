@@ -33,7 +33,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRSCML()
     {
-        byte* __state = _stateMemory.Allocate(42344);
+        byte* __state = _context.Heap.AllocateSavedState(42344);
         int* first = (int*)(__state + 42332);
         first[0] = 1;
         _state_PRSCML = __state;

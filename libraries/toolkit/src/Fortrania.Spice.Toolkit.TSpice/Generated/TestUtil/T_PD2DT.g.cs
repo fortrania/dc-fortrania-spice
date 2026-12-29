@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_PD2DT()
     {
-        byte* __state = _stateMemory.Allocate(9808);
+        byte* __state = _context.Heap.AllocateSavedState(9808);
         int* prvdeg = (int*)(__state + 9800);
         prvdeg[0] = -1;
         _state_T_PD2DT = __state;

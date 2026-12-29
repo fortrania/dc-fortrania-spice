@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_XFMSTA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(184);
+        byte* __state = _context.Heap.AllocateSavedState(184);
         byte* cosys = __state + 0;
         Assign(cosys, 30, __text + 217800 /* "RECTANGULAR" */, 11);
         Assign(cosys + 30, 30, __text + 466592 /* "CYLINDRICAL" */, 11);

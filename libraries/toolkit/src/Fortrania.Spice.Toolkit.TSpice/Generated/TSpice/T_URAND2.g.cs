@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_URAND2()
     {
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         int* idum2 = (int*)(__state + 0);
         idum2[0] = 123456789;
         _state_T_URAND2 = __state;

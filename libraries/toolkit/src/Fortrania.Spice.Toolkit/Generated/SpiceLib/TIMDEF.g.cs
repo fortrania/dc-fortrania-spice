@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TIMDEF()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(384);
+        byte* __state = _context.Heap.AllocateSavedState(384);
         byte* defsys = __state + 16;
         byte* defzon = __state + 0;
         byte* defcal = __state + 32;

@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.Brief;
 public unsafe partial class BriefMain : FortranLibrary, IFortranLibrary<BriefMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly global::Fortrania.Spice.Toolkit.SpiceLib _SpiceLib;
@@ -47,10 +46,12 @@ public unsafe partial class BriefMain : FortranLibrary, IFortranLibrary<BriefMai
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.Brief", 25136, 405320, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register(this, 25136, 405320);
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.Brief.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

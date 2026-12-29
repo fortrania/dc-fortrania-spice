@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_GFXCRP()
     {
-        byte* __state = _stateMemory.Allocate(789840);
+        byte* __state = _context.Heap.AllocateSavedState(789840);
         _state_F_GFXCRP = __state;
         return __state;
     }

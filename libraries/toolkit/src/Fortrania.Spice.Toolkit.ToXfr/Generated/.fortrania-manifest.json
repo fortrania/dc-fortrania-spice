@@ -1,6 +1,7 @@
 {
   "sources": {
     "ToXfr": [
+      "FortranProject.g.cs",
       "TOXFR.g.cs",
       "ToXfrMain.Text.g.cs",
       "ToXfrMain.g.cs"

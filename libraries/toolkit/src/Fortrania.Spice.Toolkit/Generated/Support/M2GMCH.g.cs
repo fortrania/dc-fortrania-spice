@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2GMCH()
     {
-        byte* __state = _stateMemory.Allocate(8240);
+        byte* __state = _context.Heap.AllocateSavedState(8240);
         int* pass1 = (int*)(__state + 0);
         pass1[0] = 1;
         _state_M2GMCH = __state;

@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFANA()
     {
-        byte* __state = _stateMemory.Allocate(66200);
+        byte* __state = _context.Heap.AllocateSavedState(66200);
         int* first = (int*)(__state + 66192);
         int* sthead = (int*)(__state + 41760);
         int* stfptr = (int*)(__state + 41764);

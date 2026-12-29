@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_DSKXV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(18448);
+        byte* __state = _context.Heap.AllocateSavedState(18448);
         byte* refs = __state + 7360;
         int* nrefs = (int*)(__state + 17512);
         byte* trgnms = __state + 7808;

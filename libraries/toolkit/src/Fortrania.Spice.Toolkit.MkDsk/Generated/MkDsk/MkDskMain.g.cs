@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.MkDsk;
 public unsafe partial class MkDskMain : FortranLibrary, IFortranLibrary<MkDskMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly int _variant_MKGRID;
@@ -53,9 +52,8 @@ public unsafe partial class MkDskMain : FortranLibrary, IFortranLibrary<MkDskMai
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.MkDsk", 4776, 384960, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register(this, 4776, 384960);
         _variant_MKGRID = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_RDFFPL = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_ZZPSXTNT = context.IsOSPlatform("windows") ? 1 : 0;
@@ -63,6 +61,9 @@ public unsafe partial class MkDskMain : FortranLibrary, IFortranLibrary<MkDskMai
         _variant_ZZVOXSCL = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_ZZWSEG02 = context.IsOSPlatform("windows") ? 1 : 0;
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.MkDsk.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

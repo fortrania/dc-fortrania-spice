@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUBSOL()
     {
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         int* first = (int*)(__state + 132);
         first[0] = 1;
         _state_SUBSOL = __state;

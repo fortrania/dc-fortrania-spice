@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HEADER()
     {
-        byte* __state = _stateMemory.Allocate(640016);
+        byte* __state = _context.Heap.AllocateSavedState(640016);
         int* first = (int*)(__state + 640008);
         first[0] = 1;
         _state_HEADER = __state;

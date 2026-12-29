@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFCOQ()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1032);
+        byte* __state = _context.Heap.AllocateSavedState(1032);
         int* first = (int*)(__state + 1024);
         byte* sysnms = __state + 752;
         byte* crdnms = __state + 0;

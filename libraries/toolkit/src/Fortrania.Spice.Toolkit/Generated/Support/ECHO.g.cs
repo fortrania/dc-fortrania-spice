@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ECHO()
     {
-        byte* __state = _stateMemory.Allocate(520);
+        byte* __state = _context.Heap.AllocateSavedState(520);
         int* first = (int*)(__state + 512);
         first[0] = 1;
         _state_ECHO = __state;

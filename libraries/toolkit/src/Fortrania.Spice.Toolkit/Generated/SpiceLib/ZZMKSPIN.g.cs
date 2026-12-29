@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZMKSPIN()
     {
-        byte* __state = _stateMemory.Allocate(472);
+        byte* __state = _context.Heap.AllocateSavedState(472);
         _state_ZZMKSPIN = __state;
         return __state;
     }

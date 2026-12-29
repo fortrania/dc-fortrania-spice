@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFSPU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(848);
+        byte* __state = _context.Heap.AllocateSavedState(848);
         byte* targt1 = __state + 0;
         byte* targt2 = __state + 304;
         byte* obsrvr = __state + 152;

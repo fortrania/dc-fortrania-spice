@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.TSpice;
 public unsafe partial class TSpiceMain : FortranLibrary, IFortranLibrary<TSpiceMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly int _variant_F_DNEARP;
@@ -51,12 +50,14 @@ public unsafe partial class TSpiceMain : FortranLibrary, IFortranLibrary<TSpiceM
         _SpiceLib = libraryTestUtil.SpiceLib;
         _Support = libraryTestUtil.Support;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.TSpice", 1547344, 1927528, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register(this, 1547344, 1927528);
         _variant_F_DNEARP = context.IsOSPlatform("windows") ? 1 : 0;
         _variant_F_ZZASC2 = context.IsOSPlatform("windows") ? 1 : 0;
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.TSpice.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.TSpice.TestUtil TestUtil => _TestUtil;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZDYNFR0()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(992);
+        byte* __state = _context.Heap.AllocateSavedState(992);
         byte* axes = __state + 0;
         int* first = (int*)(__state + 984);
         byte* itmcof = __state + 136;

@@ -1,6 +1,7 @@
 {
   "sources": {
     "Tictoc": [
+      "FortranProject.g.cs",
       "TICTOC.g.cs",
       "TictocMain.Text.g.cs",
       "TictocMain.g.cs"

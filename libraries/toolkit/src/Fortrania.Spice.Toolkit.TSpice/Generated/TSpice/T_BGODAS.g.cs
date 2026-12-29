@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_BGODAS()
     {
-        byte* __state = _stateMemory.Allocate(48);
+        byte* __state = _context.Heap.AllocateSavedState(48);
         int* next = (int*)(__state + 0);
         int* pass1 = (int*)(__state + 40);
         int* prev = (int*)(__state + 16);

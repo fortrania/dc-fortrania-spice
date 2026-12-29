@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_RC2GRD()
     {
-        byte* __state = _stateMemory.Allocate(16432776);
+        byte* __state = _context.Heap.AllocateSavedState(16432776);
         _state_F_RC2GRD = __state;
         return __state;
     }

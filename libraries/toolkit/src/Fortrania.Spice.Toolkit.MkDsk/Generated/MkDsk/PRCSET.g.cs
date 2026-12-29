@@ -34,7 +34,7 @@ public unsafe partial class MkDskMain
     private byte* _load_PRCSET()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1024);
+        byte* __state = _context.Heap.AllocateSavedState(1024);
         byte* csynms = __state + 0;
         Assign(csynms, 255, __text + 9648 /* "LATITUDINAL" */, 11);
         Assign(csynms + 255, 255, __text + 9664 /* "CYLINDRICAL" */, 11);

@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDBRGAP()
     {
-        byte* __state = _stateMemory.Allocate(18400128);
+        byte* __state = _context.Heap.AllocateSavedState(18400128);
         _state_ZZDBRGAP = __state;
         return __state;
     }

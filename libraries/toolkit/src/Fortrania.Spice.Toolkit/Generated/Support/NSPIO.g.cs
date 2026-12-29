@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_NSPIO()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2848);
+        byte* __state = _context.Heap.AllocateSavedState(2848);
         byte* ports = __state + 2440;
         byte* files = __state + 0;
         int* units = (int*)(__state + 2708);

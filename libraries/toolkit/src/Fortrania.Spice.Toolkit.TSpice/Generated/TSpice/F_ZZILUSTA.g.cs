@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZILUSTA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4152);
+        byte* __state = _context.Heap.AllocateSavedState(4152);
         byte* corrs = __state + 5;
         Assign(corrs, 5, __text + 5248 /* "NONE" */, 4);
         Assign(corrs + 5, 5, __text + 141656 /* "CN" */, 2);

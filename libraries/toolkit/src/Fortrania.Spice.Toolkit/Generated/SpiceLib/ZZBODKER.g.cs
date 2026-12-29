@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZBODKER()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(64);
+        byte* __state = _context.Heap.AllocateSavedState(64);
         byte* nbc = __state + 0;
         byte* nbn = __state + 32;
         Assign(nbc, 32, __text + 154128 /* "NAIF_BODY_CODE" */, 14);

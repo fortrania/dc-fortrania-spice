@@ -33,7 +33,7 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PARAMS()
     {
-        byte* __state = _stateMemory.Allocate(464);
+        byte* __state = _context.Heap.AllocateSavedState(464);
         _state_PARAMS = __state;
         return __state;
     }

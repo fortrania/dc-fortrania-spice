@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_BUILTN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4096);
+        byte* __state = _context.Heap.AllocateSavedState(4096);
         int* first = (int*)(__state + 4056);
         int* dosav = (int*)(__state + 4072);
         int* dodisc = (int*)(__state + 4076);

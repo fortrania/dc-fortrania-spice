@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTATD()
     {
-        byte* __state = _stateMemory.Allocate(2272);
+        byte* __state = _context.Heap.AllocateSavedState(2272);
         int* first = (int*)(__state + 2264);
         first[0] = 1;
         _state_TSTATD = __state;

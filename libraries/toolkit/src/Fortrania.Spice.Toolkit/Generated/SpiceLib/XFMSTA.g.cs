@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_XFMSTA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(296);
+        byte* __state = _context.Heap.AllocateSavedState(296);
         byte* cosys = __state + 0;
         int* first = (int*)(__state + 292);
         Assign(cosys, 40, __text + 149944 /* "RECTANGULAR" */, 11);

@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_BODEUL()
     {
-        byte* __state = _stateMemory.Allocate(14984);
+        byte* __state = _context.Heap.AllocateSavedState(14984);
         int* first = (int*)(__state + 14968);
         first[0] = 1;
         _state_BODEUL = __state;

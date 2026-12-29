@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_PUTLMS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1840);
+        byte* __state = _context.Heap.AllocateSavedState(1840);
         byte* savmsg = __state + 0;
         Assign(savmsg, 1840, __text + 488 /* " " */, 1);
         _state_PUTLMS = __state;

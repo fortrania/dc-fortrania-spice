@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_EDTCOM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(14240);
+        byte* __state = _context.Heap.AllocateSavedState(14240);
         byte* editor = __state + 13128;
         int* first = (int*)(__state + 14180);
         Assign(editor, 132, __text + 34016 /* "emacs" */, 5);

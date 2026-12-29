@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SRFXPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(576);
+        byte* __state = _context.Heap.AllocateSavedState(576);
         byte* abcs = __state + 0;
         byte* refs = __state + 480;
         byte* geoms = __state + 96;

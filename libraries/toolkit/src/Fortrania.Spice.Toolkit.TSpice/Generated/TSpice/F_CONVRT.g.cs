@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_CONVRT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1368);
+        byte* __state = _context.Heap.AllocateSavedState(1368);
         byte* anames = __state + 0;
         byte* dnames = __state + 224;
         byte* tnames = __state + 856;

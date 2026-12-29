@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_NNEK04()
     {
-        byte* __state = _stateMemory.Allocate(67328);
+        byte* __state = _context.Heap.AllocateSavedState(67328);
         _state_F_NNEK04 = __state;
         return __state;
     }

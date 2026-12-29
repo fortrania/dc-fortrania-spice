@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_EK01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(70728);
+        byte* __state = _context.Heap.AllocateSavedState(70728);
         byte* chtyps = __state + 1024;
         byte* tables = __state + 54336;
         Assign(chtyps, 4, __text + 167648 /* "CHR" */, 3);

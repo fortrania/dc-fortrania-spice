@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFWSTS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(32352);
+        byte* __state = _context.Heap.AllocateSavedState(32352);
         byte* ops = __state + 0;
         Assign(ops, 2, __text + 528848 /* "()" */, 2);
         Assign(ops + 2, 2, __text + 528856 /* "[]" */, 2);

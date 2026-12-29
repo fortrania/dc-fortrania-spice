@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_XF2EUL()
     {
-        byte* __state = _stateMemory.Allocate(88);
+        byte* __state = _context.Heap.AllocateSavedState(88);
         double* delta = (double*)(__state + 0);
         int* next = (int*)(__state + 72);
         delta[1] = -1.0;

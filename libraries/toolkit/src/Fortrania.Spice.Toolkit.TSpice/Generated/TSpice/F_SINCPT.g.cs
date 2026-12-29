@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SINCPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(6272);
+        byte* __state = _context.Heap.AllocateSavedState(6272);
         byte* abcs = __state + 0;
         byte* refs = __state + 3576;
         byte* geoms = __state + 336;

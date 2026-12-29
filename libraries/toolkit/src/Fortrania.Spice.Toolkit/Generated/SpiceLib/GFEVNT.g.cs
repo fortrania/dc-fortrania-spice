@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_GFEVNT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(8776);
+        byte* __state = _context.Heap.AllocateSavedState(8776);
         byte* dref = __state + 560;
         int* first = (int*)(__state + 8768);
         byte* qnames = __state + 640;

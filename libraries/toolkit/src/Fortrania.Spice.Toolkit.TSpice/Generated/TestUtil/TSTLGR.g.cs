@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_TSTLGR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2864);
+        byte* __state = _context.Heap.AllocateSavedState(2864);
         int* opnerr = (int*)(__state + 2852);
         byte* extra = __state + 1344;
         byte* seen = __state + 8;

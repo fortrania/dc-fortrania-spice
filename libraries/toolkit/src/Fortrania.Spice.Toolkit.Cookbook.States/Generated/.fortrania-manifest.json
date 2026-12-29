@@ -1,6 +1,7 @@
 {
   "sources": {
     "States": [
+      "FortranProject.g.cs",
       "STATES.g.cs",
       "StatesMain.Text.g.cs",
       "StatesMain.g.cs"

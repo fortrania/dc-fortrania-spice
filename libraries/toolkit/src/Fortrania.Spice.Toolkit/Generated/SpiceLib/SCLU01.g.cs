@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SCLU01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1752);
+        byte* __state = _context.Heap.AllocateSavedState(1752);
         byte* namlst = __state + 960;
         int* lb = (int*)(__state + 1680);
         int* ub = (int*)(__state + 1716);

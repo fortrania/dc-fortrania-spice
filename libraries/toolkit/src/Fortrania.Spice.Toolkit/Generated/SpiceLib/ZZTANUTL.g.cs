@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZTANUTL()
     {
-        byte* __state = _stateMemory.Allocate(96);
+        byte* __state = _context.Heap.AllocateSavedState(96);
         _state_ZZTANUTL = __state;
         return __state;
     }

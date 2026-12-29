@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HX2DP()
     {
-        byte* __state = _stateMemory.Allocate(440);
+        byte* __state = _context.Heap.AllocateSavedState(440);
         double* dpval = (double*)(__state + 0);
         int* first = (int*)(__state + 432);
         dpval[1] = 1.0;

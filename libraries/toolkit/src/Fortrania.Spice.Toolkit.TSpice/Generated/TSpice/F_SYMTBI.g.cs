@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SYMTBI()
     {
-        byte* __state = _stateMemory.Allocate(130776);
+        byte* __state = _context.Heap.AllocateSavedState(130776);
         _state_F_SYMTBI = __state;
         return __state;
     }

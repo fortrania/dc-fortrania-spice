@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRTPKG()
     {
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         int* svshrt = (int*)(__state + 0);
         int* svexpl = (int*)(__state + 4);
         int* svlong = (int*)(__state + 8);

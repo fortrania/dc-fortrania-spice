@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_CHANGU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2512);
+        byte* __state = _context.Heap.AllocateSavedState(2512);
         byte* tclass = __state + 16;
         int* first = (int*)(__state + 2500);
         int* nop = (int*)(__state + 2372);

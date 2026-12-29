@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_WRENCC()
     {
-        byte* __state = _stateMemory.Allocate(40);
+        byte* __state = _context.Heap.AllocateSavedState(40);
         byte* hexdig = __state + 0;
         int* first = (int*)(__state + 32);
         *hexdig = (byte)'0';

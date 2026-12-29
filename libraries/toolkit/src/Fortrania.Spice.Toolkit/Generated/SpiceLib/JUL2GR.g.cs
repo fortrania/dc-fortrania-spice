@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_JUL2GR()
     {
-        byte* __state = _stateMemory.Allocate(224);
+        byte* __state = _context.Heap.AllocateSavedState(224);
         int* first = (int*)(__state + 216);
         int* extra = (int*)(__state + 72);
         int* dpjan0 = (int*)(__state + 168);

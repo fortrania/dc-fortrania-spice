@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_SUMEK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         byte* strtyp = __state + 0;
         Assign(strtyp, 4, __text + 6488 /* "CHR " */, 4);
         Assign(strtyp + 4, 4, __text + 6496 /* "DP  " */, 4);

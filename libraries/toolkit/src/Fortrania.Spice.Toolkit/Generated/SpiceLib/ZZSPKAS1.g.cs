@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZSPKAS1()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         int* first = (int*)(__state + 8);
         byte* prvcor = __state + 0;
         first[0] = 1;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_REPML()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(40);
+        byte* __state = _context.Heap.AllocateSavedState(40);
         byte* casstr = __state + 30;
         byte* valstr = __state + 0;
         *casstr = (byte)'U';

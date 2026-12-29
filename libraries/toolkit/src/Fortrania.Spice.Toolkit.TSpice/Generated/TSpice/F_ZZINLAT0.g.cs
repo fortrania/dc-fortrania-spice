@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZINLAT0()
     {
-        byte* __state = _stateMemory.Allocate(904);
+        byte* __state = _context.Heap.AllocateSavedState(904);
         double* minlat = (double*)(__state + 656);
         double* maxlat = (double*)(__state + 480);
         double* minlon = (double*)(__state + 704);

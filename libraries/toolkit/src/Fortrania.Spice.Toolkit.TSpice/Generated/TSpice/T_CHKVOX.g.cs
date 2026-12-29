@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_CHKVOX()
     {
-        byte* __state = _stateMemory.Allocate(536);
+        byte* __state = _context.Heap.AllocateSavedState(536);
         _state_T_CHKVOX = __state;
         return __state;
     }

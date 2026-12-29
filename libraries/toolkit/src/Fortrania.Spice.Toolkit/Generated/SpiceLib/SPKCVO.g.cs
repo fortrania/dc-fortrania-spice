@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SPKCVO()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(264);
+        byte* __state = _context.Heap.AllocateSavedState(264);
         byte* evlflg = __state + 8;
         int* first = (int*)(__state + 88);
         byte* prvcor = __state + 0;

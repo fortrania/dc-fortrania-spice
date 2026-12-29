@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_POOL()
     {
-        byte* __state = _stateMemory.Allocate(27587792);
+        byte* __state = _context.Heap.AllocateSavedState(27587792);
         int* first = (int*)(__state + 27587288);
         first[0] = 1;
         _state_POOL = __state;

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_PHASEQ()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(552);
+        byte* __state = _context.Heap.AllocateSavedState(552);
         byte* rcorr = __state + 0;
         byte* xcorr = __state + 56;
         byte* target = __state + 96;

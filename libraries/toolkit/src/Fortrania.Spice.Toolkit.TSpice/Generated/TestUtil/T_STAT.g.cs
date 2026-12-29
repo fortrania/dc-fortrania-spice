@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_T_STAT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3448);
+        byte* __state = _context.Heap.AllocateSavedState(3448);
         int* succes = (int*)(__state + 0);
         int* caseok = (int*)(__state + 4);
         byte* myname = __state + 1016;

@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFFA()
     {
-        byte* __state = _stateMemory.Allocate(10305384);
+        byte* __state = _context.Heap.AllocateSavedState(10305384);
         int* first = (int*)(__state + 10305372);
         int* stfptr = (int*)(__state + 10280004);
         int* sthead = (int*)(__state + 10280000);

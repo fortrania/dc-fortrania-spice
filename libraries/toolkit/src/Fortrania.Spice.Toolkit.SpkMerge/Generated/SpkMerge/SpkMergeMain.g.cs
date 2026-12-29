@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.SpkMerge;
 public unsafe partial class SpkMergeMain : FortranLibrary, IFortranLibrary<SpkMergeMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly global::Fortrania.Spice.Toolkit.SpiceLib _SpiceLib;
@@ -47,10 +46,12 @@ public unsafe partial class SpkMergeMain : FortranLibrary, IFortranLibrary<SpkMe
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.SpkMerge", 208, 380392, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register(this, 208, 380392);
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.SpkMerge.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

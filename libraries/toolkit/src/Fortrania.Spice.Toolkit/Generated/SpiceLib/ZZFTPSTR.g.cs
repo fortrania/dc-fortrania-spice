@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZFTPSTR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(48);
+        byte* __state = _context.Heap.AllocateSavedState(48);
         int* first = (int*)(__state + 40);
         byte* locdlm = __state + 0;
         byte* loclnd = __state + 6;

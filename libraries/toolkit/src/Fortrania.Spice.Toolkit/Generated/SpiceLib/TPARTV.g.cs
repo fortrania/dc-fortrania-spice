@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TPARTV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(7424);
+        byte* __state = _context.Heap.AllocateSavedState(7424);
         int* first = (int*)(__state + 7416);
         byte* zones = __state + 7278;
         byte* offset = __state + 7302;

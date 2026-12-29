@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TKFRAM()
     {
-        byte* __state = _stateMemory.Allocate(19048);
+        byte* __state = _context.Heap.AllocateSavedState(19048);
         int* first = (int*)(__state + 19024);
         first[0] = 1;
         _state_TKFRAM = __state;

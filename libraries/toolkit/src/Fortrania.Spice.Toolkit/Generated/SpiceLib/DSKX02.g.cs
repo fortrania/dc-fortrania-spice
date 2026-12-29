@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DSKX02()
     {
-        byte* __state = _stateMemory.Allocate(5078016);
+        byte* __state = _context.Heap.AllocateSavedState(5078016);
         double* grdext = (double*)(__state + 192);
         grdext[0] = -1.0;
         grdext[1] = -1.0;

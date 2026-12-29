@@ -34,7 +34,7 @@ public unsafe partial class ToBinMain
     private byte* _load_TOBIN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1040);
+        byte* __state = _context.Heap.AllocateSavedState(1040);
         byte* binext = __state + 9;
         byte* xfrext = __state + 693;
         Assign(binext, 3, __text /* "BSP" */, 3);

@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_T_ILUMIN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(112);
+        byte* __state = _context.Heap.AllocateSavedState(112);
         int* elipsd = (int*)(__state + 88);
         int* first = (int*)(__state + 92);
         byte* prvcor = __state + 80;

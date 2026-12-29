@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZGFCSLV()
     {
-        byte* __state = _stateMemory.Allocate(305416);
+        byte* __state = _context.Heap.AllocateSavedState(305416);
         _state_F_ZZGFCSLV = __state;
         return __state;
     }

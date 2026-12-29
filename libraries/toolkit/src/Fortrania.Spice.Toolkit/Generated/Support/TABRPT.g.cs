@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_TABRPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(111528);
+        byte* __state = _context.Heap.AllocateSavedState(111528);
         byte* key = __state + 111352;
         byte* hrd = __state + 111384;
         Assign(key, 32, __text + 56192 /* "abort" */, 5);

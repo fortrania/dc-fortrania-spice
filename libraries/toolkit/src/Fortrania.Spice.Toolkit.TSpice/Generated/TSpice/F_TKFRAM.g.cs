@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_TKFRAM()
     {
-        byte* __state = _stateMemory.Allocate(82968);
+        byte* __state = _context.Heap.AllocateSavedState(82968);
         _state_F_TKFRAM = __state;
         return __state;
     }

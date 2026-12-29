@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_DELTET()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(104);
+        byte* __state = _context.Heap.AllocateSavedState(104);
         byte* missed = __state + 0;
         Assign(missed, 20, __text + 36696 /* "DELTET/DELTA_T_A, #" */, 19);
         Assign(missed + 20, 20, __text + 36720 /* "DELTET/K, #" */, 11);

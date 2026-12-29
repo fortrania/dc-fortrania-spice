@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SCLK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2721784);
+        byte* __state = _context.Heap.AllocateSavedState(2721784);
         byte* dlchrs = __state + 770;
         Assign(dlchrs, 5, __text + 311656 /* ".:-, " */, 5);
         _state_F_SCLK = __state;

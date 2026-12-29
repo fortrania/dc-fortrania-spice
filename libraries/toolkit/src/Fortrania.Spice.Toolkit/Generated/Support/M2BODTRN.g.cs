@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_M2BODTRN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(18312);
+        byte* __state = _context.Heap.AllocateSavedState(18312);
         int* codes = (int*)(__state + 13312);
         byte* names = __state + 0;
         int* init = (int*)(__state + 18304);

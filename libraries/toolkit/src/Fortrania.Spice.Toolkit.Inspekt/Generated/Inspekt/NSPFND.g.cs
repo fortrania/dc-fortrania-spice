@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_NSPFND()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(12952);
+        byte* __state = _context.Heap.AllocateSavedState(12952);
         int* first = (int*)(__state + 12904);
         int* thshld = (int*)(__state + 12884);
         byte* rname = __state + 0;

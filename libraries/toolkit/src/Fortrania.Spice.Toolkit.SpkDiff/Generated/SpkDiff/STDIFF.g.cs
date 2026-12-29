@@ -33,7 +33,7 @@ public unsafe partial class SpkDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_STDIFF()
     {
-        byte* __state = _stateMemory.Allocate(4344);
+        byte* __state = _context.Heap.AllocateSavedState(4344);
         _state_STDIFF = __state;
         return __state;
     }

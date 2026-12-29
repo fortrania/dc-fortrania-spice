@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_PGR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1536);
+        byte* __state = _context.Heap.AllocateSavedState(1536);
         byte* body = __state + 0;
         double* rectan = (double*)(__state + 672);
         double* xlon = (double*)(__state + 1392);

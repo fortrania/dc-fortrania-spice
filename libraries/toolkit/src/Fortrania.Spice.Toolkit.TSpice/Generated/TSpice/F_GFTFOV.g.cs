@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_GFTFOV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(801232);
+        byte* __state = _context.Heap.AllocateSavedState(801232);
         byte* abcors = __state + 200;
         byte* instrs = __state + 272;
         Assign(abcors, 5, __text + 5248 /* "NONE" */, 4);

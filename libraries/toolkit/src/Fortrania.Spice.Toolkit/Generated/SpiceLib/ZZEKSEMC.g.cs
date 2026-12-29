@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZEKSEMC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(128);
+        byte* __state = _context.Heap.AllocateSavedState(128);
         byte* typstr = __state + 0;
         Assign(typstr, 32, __text + 188000 /* "CHARACTER" */, 9);
         Assign(typstr + 32, 32, __text + 187976 /* "DOUBLE PRECISION" */, 16);

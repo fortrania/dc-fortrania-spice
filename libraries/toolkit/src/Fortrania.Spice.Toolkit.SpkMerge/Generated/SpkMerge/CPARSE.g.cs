@@ -33,7 +33,7 @@ public unsafe partial class SpkMergeMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CPARSE()
     {
-        byte* __state = _stateMemory.Allocate(21128);
+        byte* __state = _context.Heap.AllocateSavedState(21128);
         _state_CPARSE = __state;
         return __state;
     }

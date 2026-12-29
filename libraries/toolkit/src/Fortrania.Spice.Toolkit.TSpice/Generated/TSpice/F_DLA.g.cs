@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DLA()
     {
-        byte* __state = _stateMemory.Allocate(18688);
+        byte* __state = _context.Heap.AllocateSavedState(18688);
         _state_F_DLA = __state;
         return __state;
     }

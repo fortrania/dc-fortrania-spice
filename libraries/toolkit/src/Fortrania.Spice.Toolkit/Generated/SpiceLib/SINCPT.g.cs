@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SINCPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1160);
+        byte* __state = _context.Heap.AllocateSavedState(1160);
         int* first = (int*)(__state + 916);
         byte* prvcor = __state + 0;
         byte* prvmth = __state + 8;

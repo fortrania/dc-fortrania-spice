@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_M2KEYW()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(688);
+        byte* __state = _context.Heap.AllocateSavedState(688);
         byte* quick = __state + 36;
         int* checks = (int*)(__state + 116);
         int* pntrs = (int*)(__state + 196);

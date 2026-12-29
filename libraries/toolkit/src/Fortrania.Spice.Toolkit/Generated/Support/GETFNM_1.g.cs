@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GETFNM_1()
     {
-        byte* __state = _stateMemory.Allocate(168);
+        byte* __state = _context.Heap.AllocateSavedState(168);
         int* first = (int*)(__state + 164);
         first[0] = 1;
         _state_GETFNM_1 = __state;

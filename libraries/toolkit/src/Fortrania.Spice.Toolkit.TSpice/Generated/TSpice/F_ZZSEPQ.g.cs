@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZSEPQ()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1672);
+        byte* __state = _context.Heap.AllocateSavedState(1672);
         byte* corr = __state + 176;
         byte* frame = __state + 0;
         byte* targ = __state + 1176;

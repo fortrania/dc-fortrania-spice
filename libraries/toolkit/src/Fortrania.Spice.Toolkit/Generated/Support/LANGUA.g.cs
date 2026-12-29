@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_LANGUA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(32);
+        byte* __state = _context.Heap.AllocateSavedState(32);
         byte* lang = __state + 0;
         Assign(lang, 32, __text + 37816 /* "ENGLISH" */, 7);
         _state_LANGUA = __state;

@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_T_SURFPV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(224);
+        byte* __state = _context.Heap.AllocateSavedState(224);
         byte* mssg = __state + 0;
         Assign(mssg, 32, __text + 196736 /* "Axis A was nonpositive." */, 23);
         Assign(mssg + 32, 32, __text + 196760 /* "Axis B was nonpositive." */, 23);

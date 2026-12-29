@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SIGERR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(88);
+        byte* __state = _context.Heap.AllocateSavedState(88);
         byte* defmsg = __state + 0;
         byte* errmsg = __state + 40;
         Assign(defmsg, 40, __text + 107752 /* "SHORT, EXPLAIN, LONG, TRACEBACK, DEFAULT" */, 40);

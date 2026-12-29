@@ -1,6 +1,7 @@
 {
   "sources": {
     "Version": [
+      "FortranProject.g.cs",
       "VERSION.g.cs",
       "VersionMain.Text.g.cs",
       "VersionMain.g.cs"

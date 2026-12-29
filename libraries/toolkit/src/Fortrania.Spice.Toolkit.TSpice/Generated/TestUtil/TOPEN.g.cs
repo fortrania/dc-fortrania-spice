@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_TOPEN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(82920);
+        byte* __state = _context.Heap.AllocateSavedState(82920);
         int* tfamc = (int*)(__state + 82656);
         byte* oldnam = __state + 0;
         int* first = (int*)(__state + 82664);

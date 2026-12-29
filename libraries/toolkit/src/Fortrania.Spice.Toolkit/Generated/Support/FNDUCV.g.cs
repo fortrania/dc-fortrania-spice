@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FNDUCV()
     {
-        byte* __state = _stateMemory.Allocate(4320);
+        byte* __state = _context.Heap.AllocateSavedState(4320);
         int* first = (int*)(__state + 4312);
         first[0] = 1;
         _state_FNDUCV = __state;

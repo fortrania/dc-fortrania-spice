@@ -34,7 +34,7 @@ public unsafe partial class SpkMergeMain
     private byte* _load_RDCMD()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2656);
+        byte* __state = _context.Heap.AllocateSavedState(2656);
         byte* kwds1 = __state + 0;
         byte* kwds2 = __state + 64;
         byte* kwds3 = __state + 224;

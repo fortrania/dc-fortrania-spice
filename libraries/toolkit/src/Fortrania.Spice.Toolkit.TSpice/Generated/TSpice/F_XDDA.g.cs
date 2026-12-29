@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_XDDA()
     {
-        byte* __state = _stateMemory.Allocate(120760);
+        byte* __state = _context.Heap.AllocateSavedState(120760);
         int* next = (int*)(__state + 688);
         next[0] = 2;
         next[1] = 3;

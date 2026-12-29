@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKSCA()
     {
-        byte* __state = _stateMemory.Allocate(10000064);
+        byte* __state = _context.Heap.AllocateSavedState(10000064);
         int* first = (int*)(__state + 10000060);
         first[0] = 1;
         _state_ZZEKSCA = __state;
