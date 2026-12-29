@@ -1,0 +1,88 @@
+# Races the toolkit's own test program built natively by the reference
+# compiler against its translation, on the host: started by hand. Both run
+# every family one after another in one process with their files on disk,
+# and each run's time by the clock, in the program and in the kernel is put
+# on the run's page.
+# tools/translation/src/Fortrania.Spice.TestRunner/race.sh has how.
+name: Race
+
+on:
+  # TEMPORARY, while the workflow is tried on its branch: removed before the pull request is ready.
+  push:
+    branches: [32-race-on-runners]
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: How often each program is run, in turn
+        type: string
+        default: '3'
+      levels:
+        description: The levels of optimization the native build is made at, with blanks between
+        type: string
+        default: 'O2'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROGRAM: tools/translation/src/Fortrania.Spice.TestRunner
+
+jobs:
+  race:
+    name: Native and translated, timed in turn
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Name the processor
+        run: |
+          grep -m 1 'model name' /proc/cpuinfo 2> /dev/null || echo "The processor's name was not found."
+          uname -srm
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      # TEMPORARY: the packages this repository builds against are ci
+      # versions on two registries, which the action writes the two files
+      # for; TODO.md has the entry.
+      - uses: ./.github/actions/read-registry
+      - name: Restore
+        # TEMPORARY, with the step above: a token that only reads packages,
+        # the organization's secret, under the name the file reads.
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: dotnet restore "$PROGRAM" --locked-mode
+      - name: Find the reference compiler and GNU time
+        run: |
+          command -v gfortran > /dev/null 2>&1 && [ -x /usr/bin/time ] || { sudo apt-get update && sudo apt-get install -y gfortran time; }
+          gfortran --version | head -n 1
+      - name: Download NAIF's sources
+        run: dotnet build libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
+      - name: Build
+        run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
+      - name: Race
+        env:
+          ROUNDS: ${{ inputs.rounds || '1' }}
+          LEVELS: ${{ inputs.levels || 'O2' }}
+        run: sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md
+      - name: Put the times on the run's page
+        if: always()
+        run: |
+          {
+            echo '## The test program, native and translated'
+            echo
+            grep -m 1 'model name' /proc/cpuinfo | sed 's/.*: //'
+            echo
+            cat race.md 2> /dev/null || echo 'The race did not finish.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: race
+          path: |
+            race.md
+            cache/race/times.tsv
+            cache/race/*/*/out.txt
+            cache/race/*/*/times.txt
+          retention-days: 14
