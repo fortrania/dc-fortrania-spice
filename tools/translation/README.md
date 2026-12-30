@@ -141,6 +141,16 @@ runs it and the translation in turn, on Linux:
   it ran. The runner says how long both took, and a table takes them
   out of the time in the program: what is left is what to set beside
   the native build's.
+- **Each family's time is set beside the native build's**, the fastest
+  round of each, for the first level named: the families the
+  translation is furthest behind in and furthest ahead in, and how the
+  time is spread over them by how the two compare. The runner writes
+  each family's time and what the platform compiled meanwhile; NAIF's
+  program says when a family begins, which is read as it is said. The
+  translation's time is given whole and less its compiling, which
+  takes too much out where the platform compiled on another thread, so
+  the truth is between the two. Every family is in
+  `cache/race/families.tsv`.
 - **On the host, the workflow `Race` runs it**, started by hand with
   the rounds and the levels, and puts the tables on the run's page.
 

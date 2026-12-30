@@ -82,6 +82,8 @@ jobs:
           path: |
             race.md
             cache/race/times.tsv
+            cache/race/families.tsv
+            cache/race/*/*/families.tsv
             cache/race/*/*/out.txt
             cache/race/*/*/times.txt
           retention-days: 14
