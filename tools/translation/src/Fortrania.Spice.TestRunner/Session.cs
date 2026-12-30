@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
+using System.Runtime;
 using Fortrania.Runtime;
 using Fortrania.Spice.Toolkit.TSpice;
 using static Fortrania.Runtime.Fortran;
@@ -57,6 +58,7 @@ internal static unsafe class Session
         {
             var written = output.GetStringBuilder().Length;
             var started = Stopwatch.GetTimestamp();
+            var compiled = JitInfo.GetCompilationTime();
             var ok = 0;
             if (stopped)
             {
@@ -82,6 +84,7 @@ internal static unsafe class Session
                 family.Name,
                 ok != 0,
                 Stopwatch.GetElapsedTime(started).TotalSeconds,
+                (JitInfo.GetCompilationTime() - compiled).TotalSeconds,
                 output.GetStringBuilder().ToString(written, output.GetStringBuilder().Length - written));
             results.Add(result);
             report?.Invoke(result);

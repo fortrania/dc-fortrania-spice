@@ -25,6 +25,14 @@
 # and to collect, which a table takes out of its time in the program: a
 # native build was compiled before it ran.
 #
+# Each family's time is noted too: the translation's runner writes it, with
+# what the platform compiled meanwhile, and NAIF's program says on its
+# output when a family begins, which is read as it is said. Tables set the
+# fastest round of each family side by side, for the translation and the
+# native build at the first level named: the families furthest behind and
+# ahead, and how the time is spread over them. All of them are in
+# cache/race/families.tsv.
+#
 # It ends with 0 when everything ran, whatever the families found, and 2
 # when something needed is missing or a build fails.
 set -eu
@@ -44,6 +52,7 @@ fail() {
 
 [ -x /usr/bin/time ] || fail "GNU time is not at /usr/bin/time."
 command -v gfortran > /dev/null 2>&1 || fail "gfortran is not on the path."
+command -v perl > /dev/null 2>&1 || fail "perl is not on the path."
 [ -d "$SOURCES/tspice" ] || fail "The toolkit's sources are not in cache/N0067."
 [ -f "$RUNNER" ] || fail "The test runner is not built: dotnet build $PROGRAM -c Release."
 
@@ -74,6 +83,25 @@ build_native() {
         || fail "The test program did not build at -$level."
 }
 
+# Copies NAIF's program's output and notes how long each family took: from
+# the line that says it begins to the next such line, or the end.
+NOTE_FAMILIES='
+use Time::HiRes qw(time);
+open my $families, ">", $ENV{FAMILIES} or die;
+my ($name, $began);
+$| = 1;
+while (my $line = <STDIN>) {
+    print $line;
+    next unless $line =~ /^Testing --- Test Family: (\S+)/;
+    my $now = time;
+    printf $families "%s\t%.3f\n", $name, $now - $began if defined $name;
+    # The program spells two of its names its own way: one in small
+    # letters, one with a full stop behind it.
+    ($name, $began) = (uc $1 =~ s{\.$}{}r, $now);
+}
+printf $families "%s\t%.3f\n", $name, time - $began if defined $name;
+'
+
 # Runs one program in a folder of its own and notes its times: the name it
 # goes by, the round, and the command.
 run_timed() {
@@ -84,7 +112,20 @@ run_timed() {
     rm -rf "$folder"
     mkdir -p "$folder"
     status=0
-    ( cd "$folder" && /usr/bin/time -f '%e\t%U\t%S\t%M' -o times.txt "$@" > out.txt 2>&1 ) || status=$?
+    case "$name" in
+        native-*)
+            # Its output goes through a pipe to what notes when each family
+            # begins, and is told not to wait in the program meanwhile.
+            mkfifo "$folder/pipe"
+            FAMILIES="$folder/families.tsv" perl -e "$NOTE_FAMILIES" < "$folder/pipe" > "$folder/out.txt" &
+            ( cd "$folder" && GFORTRAN_UNBUFFERED_PRECONNECTED=y /usr/bin/time -f '%e\t%U\t%S\t%M' -o times.txt "$@" > pipe 2>&1 ) || status=$?
+            wait
+            rm -f "$folder/pipe"
+            ;;
+        *)
+            ( cd "$folder" && /usr/bin/time -f '%e\t%U\t%S\t%M' -o times.txt "$@" --times families.tsv > out.txt 2>&1 ) || status=$?
+            ;;
+    esac
     printf '%s\t%s\t%s\t%s\n' "$name" "$round" "$(tail -n 1 "$folder/times.txt")" "$status" >> "$OUT/times.tsv"
     echo "$name, round $round: $(tail -n 1 "$folder/times.txt" | tr '\t' ' ') (seconds by the clock, in the program, in the kernel; kilobytes), ended with $status." >&2
 }
@@ -130,6 +171,61 @@ awk -F '\t' '$1 == "translated" { print $2, $4 }' "$OUT/times.tsv" | while read 
     fi
 done
 echo
+# Family by family: the fastest round of each, for the native build at the
+# first level named and for the translation, whose time is also given less
+# what the platform compiled meanwhile. That takes too much out where the
+# platform compiled on another thread as the family ran on, so the truth is
+# between the two.
+first=${LEVELS%% *}
+round=1
+while [ "$round" -le "$ROUNDS" ]; do
+    awk -F '\t' '{ print "native\t" $1 "\t" $2 }' "$OUT/native-$first/$round/families.tsv" 2> /dev/null || true
+    awk -F '\t' '{ print "translated\t" $1 "\t" $3 "\t" $4 }' "$OUT/translated/$round/families.tsv" 2> /dev/null || true
+    round=$((round + 1))
+done | awk -F '\t' '
+    $1 == "native" { if (!($2 in native) || $3 < native[$2]) { native[$2] = $3 } }
+    $1 == "translated" {
+        if (!($2 in translated) || $3 < translated[$2]) { translated[$2] = $3 }
+        less = $3 - $4; if (less < 0) { less = 0 }
+        if (!($2 in apart) || less < apart[$2]) { apart[$2] = less }
+    }
+    END { for (name in native) { if (name in translated) { printf "%s\t%.3f\t%.3f\t%.3f\n", name, native[name], translated[name], apart[name] } } }' \
+    | sort > "$OUT/families.tsv"
+
+if [ -s "$OUT/families.tsv" ]; then
+    row='{ printf "| %s | %.2f s | %.2f s | %.2f s | %s | %+.2f s |\n", $1, $2, $3, $4, ($2 >= 0.05 ? sprintf("%.2f", $4 / $2) : "too short"), $4 - $2 }'
+    echo "| Furthest behind native-$first | Native | Translated | Less its compiling | To native | Apart |"
+    echo "|---|---|---|---|---|---|"
+    awk -F '\t' '{ printf "%.3f\t%s\n", $4 - $2, $0 }' "$OUT/families.tsv" | sort -t "$(printf '\t')" -k1,1nr | head -n 25 | cut -f 2- | awk -F '\t' "$row"
+    echo
+    echo "| Furthest ahead of native-$first | Native | Translated | Less its compiling | To native | Apart |"
+    echo "|---|---|---|---|---|---|"
+    awk -F '\t' '{ printf "%.3f\t%s\n", $4 - $2, $0 }' "$OUT/families.tsv" | sort -t "$(printf '\t')" -k1,1n | head -n 10 | cut -f 2- | awk -F '\t' "$row"
+    echo
+    echo "| Translated less its compiling, to native-$first | Families | Native | Translated | Less its compiling | Apart |"
+    echo "|---|---|---|---|---|---|"
+    awk -F '\t' '
+        function band(before, after,    ratio) {
+            if (before < 0.05) { return 7 }
+            ratio = after / before
+            return ratio < 0.8 ? 1 : ratio < 1 ? 2 : ratio < 1.25 ? 3 : ratio < 1.5 ? 4 : ratio < 2 ? 5 : 6
+        }
+        BEGIN {
+            label[1] = "under 0.8"; label[2] = "0.8 to 1"; label[3] = "1 to 1.25"; label[4] = "1.25 to 1.5"
+            label[5] = "1.5 to 2"; label[6] = "2 and over"; label[7] = "under 0.05 s natively"; label[8] = "all"
+        }
+        {
+            for (at = band($2, $4); at != 0; at = (at == 8 ? 0 : 8)) {
+                families[at]++; native[at] += $2; translated[at] += $3; apart[at] += $4
+            }
+        }
+        END {
+            for (at = 1; at <= 8; at++) {
+                printf "| %s | %d | %.1f s | %.1f s | %.1f s | %+.1f s |\n", label[at], families[at], native[at], translated[at], apart[at], apart[at] - native[at]
+            }
+        }' "$OUT/families.tsv"
+    echo
+fi
 # What each found, in its first round: NAIF's program says it family by
 # family, and the runner of the translation in its last line.
 echo "| Program | What its families found |"

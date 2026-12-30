@@ -71,7 +71,7 @@ internal static class Runner
         {
             File.WriteAllLines(file, results.Select(result => string.Create(
                 CultureInfo.InvariantCulture,
-                $"{result.Name}\t{(result.Passed ? "passed" : "failed")}\t{result.Seconds:F3}")));
+                $"{result.Name}\t{(result.Passed ? "passed" : "failed")}\t{result.Seconds:F3}\t{result.CompilingSeconds:F3}")));
         }
 
         // A family listed as unsteady fails without failing the run: it
