@@ -95,7 +95,9 @@ while (my $line = <STDIN>) {
     next unless $line =~ /^Testing --- Test Family: (\S+)/;
     my $now = time;
     printf $families "%s\t%.3f\n", $name, $now - $began if defined $name;
-    ($name, $began) = ($1, $now);
+    # The program spells two of its names its own way: one in small
+    # letters, one with a full stop behind it.
+    ($name, $began) = (uc $1 =~ s{\.$}{}r, $now);
 }
 printf $families "%s\t%.3f\n", $name, time - $began if defined $name;
 '
