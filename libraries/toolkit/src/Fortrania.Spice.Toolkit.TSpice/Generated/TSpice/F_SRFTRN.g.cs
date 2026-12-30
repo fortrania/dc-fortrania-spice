@@ -274,7 +274,7 @@ public unsafe partial class TSpiceMain
                 nkvar_value = *nkvar;
                 found_value = *found;
 
-                var __writer1 = _io.BeginFormattedWrite(numstr, 11, 1, "(I4.4)"u8);
+                var __writer1 = _io.BeginFormattedWrite(numstr, 11, 1, _format1 ??= FortranFormatSpecification.Parse("(I4.4)"u8));
                 __writer1.Write(*i);
                 _io.Require(__writer1.End());
 

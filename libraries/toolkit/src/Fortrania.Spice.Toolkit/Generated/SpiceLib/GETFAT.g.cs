@@ -951,14 +951,14 @@ public unsafe partial class SpiceLib
                 //
                 // Try to read from the file.
                 //
-                var __reader2 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __reader2.Read(tmpwrd, 12);
                 iostat = __reader2.End();
             }
         }
         else
         {
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, "(A)"u8);
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.GETFAT.Value, number, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader3.Read(tmpwrd, 12);
             iostat = __reader3.End();
         }

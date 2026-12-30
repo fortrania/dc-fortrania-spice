@@ -550,15 +550,15 @@
       "fortrania.spice.translation": {
         "type": "Project",
         "dependencies": {
-          "Fortrania": "[0.1.0-ci.324, )",
+          "Fortrania": "[0.1.0-ci.326, )",
           "Microsoft.CodeAnalysis.CSharp": "[5.12.0, )"
         }
       },
       "Fortrania": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.324, )",
-        "resolved": "0.1.0-ci.324",
-        "contentHash": "3YoR35qjzRZT1asxHzq8EOjSBUtPrkA1cdF+QKCc4ILxj79+p1xF6TZBIQRf5dl/02VsDkoEadnxSxlQ3+BfXQ=="
+        "requested": "[0.1.0-ci.326, )",
+        "resolved": "0.1.0-ci.326",
+        "contentHash": "kUacy0QQjAvYHSPU8Neldfkh282y32yj3tdqBrsEXyBLKgJiqyABEmw5YlfJLShPx6dfKb/LTDMhIgy+glHMNA=="
       },
       "Microsoft.CodeAnalysis.CSharp": {
         "type": "CentralTransitive",

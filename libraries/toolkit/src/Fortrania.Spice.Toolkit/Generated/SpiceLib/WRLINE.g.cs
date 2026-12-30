@@ -612,7 +612,7 @@ public unsafe partial class SpiceLib
         }
         else if (IsEqual(tmpnam, 255, __text + 54544 /* "SCREEN" */, 6))
         {
-            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, 6, "(A)"u8);
+            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, 6, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer1.Write(line, RTRIM(line, line_len));
             iostat = __writer1.End();
             return;
@@ -714,7 +714,7 @@ public unsafe partial class SpiceLib
         //
         // This is the easy part. Write the next line to the file.
         //
-        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, unit, "(A)"u8);
+        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.WRLINE.Value, unit, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __writer10.Write(line, RTRIM(line, line_len));
         iostat = __writer10.End();
 

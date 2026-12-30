@@ -517,7 +517,7 @@ public unsafe partial class SpiceLib
 
         while ((!(bfound != 0)) && (!(eof != 0)))
         {
-            var __reader1 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader1.Read(line, line_len);
             iostat = __reader1.End();
 
@@ -579,7 +579,7 @@ public unsafe partial class SpiceLib
 
         while ((!(efound != 0)) && (!(eof != 0)))
         {
-            var __reader2 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, "(A)"u8);
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.LOCLN.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader2.Read(line, line_len);
             iostat = __reader2.End();
 

@@ -218,7 +218,7 @@ public unsafe partial class TestUtil
             return;
         }
 
-        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, _format4 ??= FortranFormatSpecification.Parse("(1X,I10)"u8));
         __writer1.Write(nv);
         iostat = __writer1.End();
 
@@ -236,7 +236,7 @@ public unsafe partial class TestUtil
         {
             j = 3 * (i - 1);
 
-            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I11,3E26.17)"u8);
+            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, _format5 ??= FortranFormatSpecification.Parse("(1X,I11,3E26.17)"u8));
             __writer2.Write(i);
             for (k = 1; k <= 3; k += 1)
             {
@@ -255,7 +255,7 @@ public unsafe partial class TestUtil
             }
         }
 
-        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,I10)"u8);
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, _format4 ??= FortranFormatSpecification.Parse("(1X,I10)"u8));
         __writer3.Write(np);
         iostat = __writer3.End();
 
@@ -273,7 +273,7 @@ public unsafe partial class TestUtil
         {
             j = 3 * (i - 1);
 
-            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, "(1X,4I10)"u8);
+            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.ZZPSWRIT.Value, unit_value, _format6 ??= FortranFormatSpecification.Parse("(1X,4I10)"u8));
             __writer4.Write(i);
             for (k = 1; k <= 3; k += 1)
             {

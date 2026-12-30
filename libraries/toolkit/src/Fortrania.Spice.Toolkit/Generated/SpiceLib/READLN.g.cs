@@ -197,7 +197,7 @@ public unsafe partial class SpiceLib
         //
         // Read in the next line from the text file attached to UNIT.
         //
-        var __reader1 = _io.BeginFormattedRead(ProgramUnits.READLN.Value, *unit, "(A)"u8);
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.READLN.Value, *unit, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __reader1.Read(line, line_len);
         iostat = __reader1.End();
 

@@ -563,7 +563,7 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file format version information ``word.''
         //
-        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __writer1.Write(__text + 27856 /* "DASETF NAIF DAS ENCODED TRANSFER FILE" */, 37);
         iostat = __writer1.End();
 
@@ -586,7 +586,7 @@ public unsafe partial class SpiceLib
         //
         // Write the DAS ID word to the DAS transfer file.
         //
-        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __writer2.Write(Concat(__s1, 10).Add(__text + 480 /* "'" */, 1).Add(idword, 8).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
         iostat = __writer2.End();
 
@@ -610,7 +610,7 @@ public unsafe partial class SpiceLib
         // Write the internal file name of the DAS file to the DAS transfer
         // file.
         //
-        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __writer3.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
         iostat = __writer3.End();
 
@@ -716,7 +716,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 27952 /* "BEGIN_COMMENT_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer4.Write(line, RTRIM(line, 80));
                 iostat = __writer4.End();
 
@@ -764,7 +764,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 27976 /* "END_COMMENT_BLOCK # #" */, 21);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer5.Write(line, RTRIM(line, 80));
                 iostat = __writer5.End();
 
@@ -798,7 +798,7 @@ public unsafe partial class SpiceLib
             Assign(line, 80, __text + 28000 /* "TOTAL_COMMENT_BLOCKS # #" */, 24);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &ncomc, line, 80);
-            var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer6.Write(line, RTRIM(line, 80));
             iostat = __writer6.End();
 
@@ -879,7 +879,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28032 /* "BEGIN_CHARACTER_BLOCK # #" */, 25);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer7.Write(line, RTRIM(line, 80));
                 iostat = __writer7.End();
 
@@ -933,7 +933,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28064 /* "END_CHARACTER_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer8.Write(line, RTRIM(line, 80));
                 iostat = __writer8.End();
 
@@ -968,7 +968,7 @@ public unsafe partial class SpiceLib
             Assign(line, 80, __text + 28088 /* "TOTAL_CHARACTER_BLOCKS # #" */, 26);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &ncdata, line, 80);
-            var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer9.Write(line, RTRIM(line, 80));
             iostat = __writer9.End();
 
@@ -1019,7 +1019,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28120 /* "BEGIN_DP_BLOCK # #" */, 18);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer10.Write(line, RTRIM(line, 80));
                 iostat = __writer10.End();
 
@@ -1073,7 +1073,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28144 /* "END_DP_BLOCK # #" */, 16);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer11.Write(line, RTRIM(line, 80));
                 iostat = __writer11.End();
 
@@ -1108,7 +1108,7 @@ public unsafe partial class SpiceLib
             Assign(line, 80, __text + 28168 /* "TOTAL_DP_BLOCKS # #" */, 19);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &nddata, line, 80);
-            var __writer12 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            var __writer12 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer12.Write(line, RTRIM(line, 80));
             iostat = __writer12.End();
 
@@ -1159,7 +1159,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28192 /* "BEGIN_INTEGER_BLOCK # #" */, 23);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer13 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer13 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer13.Write(line, RTRIM(line, 80));
                 iostat = __writer13.End();
 
@@ -1213,7 +1213,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 28216 /* "END_INTEGER_BLOCK # #" */, 21);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                var __writer14 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+                var __writer14 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __writer14.Write(line, RTRIM(line, 80));
                 iostat = __writer14.End();
 
@@ -1248,7 +1248,7 @@ public unsafe partial class SpiceLib
             Assign(line, 80, __text + 28240 /* "TOTAL_INTEGER_BLOCKS # #" */, 24);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numblk, line, 80);
             _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &nidata, line, 80);
-            var __writer15 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, "(A)"u8);
+            var __writer15 = _io.BeginFormattedWrite(ProgramUnits.DASBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer15.Write(line, RTRIM(line, 80));
             iostat = __writer15.End();
 
