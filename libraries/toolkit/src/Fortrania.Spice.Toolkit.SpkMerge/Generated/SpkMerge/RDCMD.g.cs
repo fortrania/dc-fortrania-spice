@@ -271,7 +271,7 @@ public unsafe partial class SpkMergeMain
 
         while (!(eof_value != 0) && !(err_value != 0))
         {
-            var __reader1 = _io.BeginFormattedRead(ProgramUnits.RDCMD.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.RDCMD.Value, unit_value, SpecOf("(A)"u8, ref _format1));
             __reader1.Read(line, 350);
             iostat_value = __reader1.End();
             eof_value = iostat_value != 0 ? 1 : 0;

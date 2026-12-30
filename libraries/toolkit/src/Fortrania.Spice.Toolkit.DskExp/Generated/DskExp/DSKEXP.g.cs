@@ -552,7 +552,7 @@ public unsafe partial class DskExpMain
                 {
                     _SpiceLib.TOSTDO(__text + 728 /* "    Writing vertices..." */, 23);
 
-                    var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(1X,I10)"u8));
+                    var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,I10)"u8, ref _format1));
                     __writer2.Write(nv_value);
                     _io.Require(__writer2.End());
 
@@ -570,14 +570,14 @@ public unsafe partial class DskExpMain
 
                     _SpiceLib.TOSTDO(__text + 776 /* "    Writing plates..." */, 21);
 
-                    var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(1X,I10)"u8));
+                    var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,I10)"u8, ref _format1));
                     __writer4.Write(np_value);
                     _io.Require(__writer4.End());
 
                     int __last5 = np_value;
                     for (i_value = 1; i_value <= __last5; i_value += 1)
                     {
-                        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format2 ??= FortranFormatSpecification.Parse("(1X,4I10)"u8));
+                        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,4I10)"u8, ref _format2));
                         __writer5.Write(i_value);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
@@ -612,7 +612,7 @@ public unsafe partial class DskExpMain
                     int __last9 = np_value;
                     for (i_value = 1; i_value <= __last9; i_value += 1)
                     {
-                        var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format3 ??= FortranFormatSpecification.Parse("(1X,A3,3I10)"u8));
+                        var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,A3,3I10)"u8, ref _format3));
                         __writer7.Write(__text + 824 /* " f " */, 3);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {
@@ -627,7 +627,7 @@ public unsafe partial class DskExpMain
                     // Format code 4: Rosetta "ver" format.
                     //
 
-                    var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format4 ??= FortranFormatSpecification.Parse("(1X,2I10)"u8));
+                    var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,2I10)"u8, ref _format4));
                     __writer8.Write(nv_value);
                     __writer8.Write(np_value);
                     _io.Require(__writer8.End());
@@ -650,11 +650,11 @@ public unsafe partial class DskExpMain
                     int __last13 = np_value;
                     for (i_value = 1; i_value <= __last13; i_value += 1)
                     {
-                        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format5 ??= FortranFormatSpecification.Parse("(1X,A1)"u8));
+                        var __writer10 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,A1)"u8, ref _format5));
                         __writer10.Write(__text + 288 /* "3" */, 1);
                         _io.Require(__writer10.End());
 
-                        var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, _format6 ??= FortranFormatSpecification.Parse("(1X,A2,3I10)"u8));
+                        var __writer11 = _io.BeginFormattedWrite(ProgramUnits.DSKEXP.Value, unit_value, SpecOf("(1X,A2,3I10)"u8, ref _format6));
                         __writer11.Write(__text + 840 /* "  " */, 2);
                         for (j_value = 1; j_value <= 3; j_value += 1)
                         {

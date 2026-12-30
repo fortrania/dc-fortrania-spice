@@ -309,7 +309,7 @@ public unsafe partial class Support
             // Read the information line to skip it. We already know the
             // architecture and type of the file.
             //
-            var __reader1 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, SpecOf("(A)"u8, ref _format1));
             __reader1.Read(line, 255);
             iostat = __reader1.End();
 
@@ -500,7 +500,7 @@ public unsafe partial class Support
             // So, we need to look out for and deal with each of these
             // possibilities.
             //
-            var __reader2 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, SpecOf("(A)"u8, ref _format1));
             __reader2.Read(line, 255);
             iostat = __reader2.End();
 
@@ -580,7 +580,7 @@ public unsafe partial class Support
 
             while (!(eoc != 0))
             {
-                var __reader3 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader3 = _io.BeginFormattedRead(ProgramUnits.CONVTB.Value, txtlun, SpecOf("(A)"u8, ref _format1));
                 __reader3.Read(line, 255);
                 iostat = __reader3.End();
 
@@ -608,7 +608,7 @@ public unsafe partial class Support
                 //
                 if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, __text + 3280 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
-                    var __writer4 = _io.BeginFormattedWrite(ProgramUnits.CONVTB.Value, scrlun, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                    var __writer4 = _io.BeginFormattedWrite(ProgramUnits.CONVTB.Value, scrlun, SpecOf("(A)"u8, ref _format1));
                     __writer4.Write(line, _SpiceLib.RTRIM(line, 255));
                     iostat = __writer4.End();
 

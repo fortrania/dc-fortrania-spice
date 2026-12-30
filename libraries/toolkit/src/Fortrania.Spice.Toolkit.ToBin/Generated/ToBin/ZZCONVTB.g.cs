@@ -408,7 +408,7 @@ public unsafe partial class ToBinMain
             // So, we need to look out for and deal with each of these
             // possibilities.
             //
-            var __reader1 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader1 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, SpecOf("(A)"u8, ref _format1));
             __reader1.Read(line, 255);
             iostat = __reader1.End();
 
@@ -488,7 +488,7 @@ public unsafe partial class ToBinMain
 
             while (!(eoc != 0))
             {
-                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZCONVTB.Value, number_value, SpecOf("(A)"u8, ref _format1));
                 __reader2.Read(line, 255);
                 iostat = __reader2.End();
 
@@ -516,7 +516,7 @@ public unsafe partial class ToBinMain
                 //
                 if (!IsEqual(line + _SpiceLib.LTRIM(line, 255) - 1, 255 - _SpiceLib.LTRIM(line, 255) + 1, __text + 976 /* ECMARK = "~NAIF/SPC END COMMENTS~" */, 23))
                 {
-                    var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZCONVTB.Value, scrlun, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                    var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZCONVTB.Value, scrlun, SpecOf("(A)"u8, ref _format1));
                     __writer3.Write(line, _SpiceLib.RTRIM(line, 255));
                     iostat = __writer3.End();
 

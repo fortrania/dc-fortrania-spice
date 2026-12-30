@@ -797,7 +797,7 @@ public unsafe partial class SpiceLib
                 // list directed read statement rather than the format
                 // specifier FMT = '(A)'.
                 //
-                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, SpecOf("(A)"u8, ref _format1));
                 __writer1.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(encchr, 64).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
                 iostat = __writer1.End();
 
@@ -864,7 +864,7 @@ public unsafe partial class SpiceLib
             // list directed read statement rather than the format
             // specifier FMT = '(A)'.
             //
-            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __writer2 = _io.BeginFormattedWrite(ProgramUnits.WRENCC.Value, unit_value, SpecOf("(A)"u8, ref _format1));
             __writer2.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(encchr, 64).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
             iostat = __writer2.End();
 

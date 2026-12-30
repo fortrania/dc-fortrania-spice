@@ -394,7 +394,7 @@ public unsafe partial class SpiceLib
             int __last2 = nitms;
             for (i = 1; i <= __last2; i += 1)
             {
-                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCD.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRENCD.Value, unit_value, SpecOf("(A)"u8, ref _format1));
                 __writer1.Write(Concat(__s1, 66).Add(__text + 480 /* "'" */, 1).Add(work + (i - 1) * 64, length[i - 1]).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
                 iostat = __writer1.End();
 

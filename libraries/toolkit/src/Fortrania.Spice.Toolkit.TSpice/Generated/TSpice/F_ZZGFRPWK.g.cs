@@ -492,7 +492,7 @@ public unsafe partial class TSpiceMain
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var __reader1 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader1 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
                 __reader1.Read(line, 80);
                 iostat_value = __reader1.End();
                 *frac = frac_value;
@@ -535,7 +535,7 @@ public unsafe partial class TSpiceMain
         //
         if (iostat_value == 0)
         {
-            var __reader2 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
             __reader2.Read(line, 80);
             iostat_value = __reader2.End();
             *frac = frac_value;
@@ -859,7 +859,7 @@ public unsafe partial class TSpiceMain
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var __reader3 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader3 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
                 __reader3.Read(line, 80);
                 iostat_value = __reader3.End();
                 *frac = frac_value;
@@ -908,7 +908,7 @@ public unsafe partial class TSpiceMain
                 Assign(qname, 80, __text + 527168 /* "Log file line no. * IOSTAT" */, 26);
                 _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, i_value + 2), qname, 80);
 
-                var __reader4 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader4 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
                 __reader4.Read(line, 80);
                 iostat_value = __reader4.End();
                 *frac = frac_value;
@@ -1104,7 +1104,7 @@ public unsafe partial class TSpiceMain
                 iostat_value = *iostat;
                 xunit_value = *xunit;
 
-                var __reader5 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader5 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
                 __reader5.Read(line, 80);
                 iostat_value = __reader5.End();
                 *frac = frac_value;
@@ -1159,7 +1159,7 @@ public unsafe partial class TSpiceMain
                 Assign(qname, 80, __text + 527168 /* "Log file line no. * IOSTAT" */, 26);
                 _SpiceLib.REPMI(qname, 80, __text + 84000 /* "*" */, 1, Arg(&__i1, i_value + 2), qname, 80);
 
-                var __reader6 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, _format2 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader6 = _io.BeginFormattedRead(ProgramUnits.F_ZZGFRPWK.Value, xunit_value, SpecOf("(A)"u8, ref _format2));
                 __reader6.Read(line, 80);
                 iostat_value = __reader6.End();
                 *frac = frac_value;
