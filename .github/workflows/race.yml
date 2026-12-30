@@ -17,6 +17,10 @@ on:
         description: The levels of optimization the native build is made at, with blanks between; more options after a level behind plus signs, as O3+march=native
         type: string
         default: 'O2'
+      buffer:
+        description: The bytes of the buffer the translation's files are given in a run of its own beside the one with none; empty for no such run
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -62,9 +66,10 @@ jobs:
         env:
           ROUNDS: ${{ inputs.rounds }}
           LEVELS: ${{ inputs.levels }}
+          BUFFER: ${{ inputs.buffer }}
         run: |
           set -o pipefail
-          sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md
+          sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" "$BUFFER" | tee race.md
       - name: Put the times on the run's page
         if: always()
         run: |
@@ -83,6 +88,7 @@ jobs:
             race.md
             cache/race/times.tsv
             cache/race/families.tsv
+            cache/race/buffered.tsv
             cache/race/*/*/families.tsv
             cache/race/*/*/out.txt
             cache/race/*/*/times.txt
