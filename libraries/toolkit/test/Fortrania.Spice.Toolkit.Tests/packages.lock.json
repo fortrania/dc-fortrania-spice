@@ -542,14 +542,14 @@
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.327, )"
+          "Fortrania.Runtime": "[0.1.0-ci.328, )"
         }
       },
       "Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.327, )",
-        "resolved": "0.1.0-ci.327",
-        "contentHash": "7DeTfhLqKwOtwlCFOF+IOQ3Cs22jMuGGmaEWZhx0fWQMf6vhkklbva1i+QkKrjLvuoQxgN7PQAS8qVJmmNXRSQ==",
+        "requested": "[0.1.0-ci.328, )",
+        "resolved": "0.1.0-ci.328",
+        "contentHash": "zVPdiDEKsdLZpOCq7ZfaylO65rJm32dmwIWeJ3M4yntWC438jv/zuVayWQJipdILaO6uuRD84Te9XnfTwQttQw==",
         "dependencies": {
           "Dracocephalum.Numerics": "0.1.0-ci.16"
         }
