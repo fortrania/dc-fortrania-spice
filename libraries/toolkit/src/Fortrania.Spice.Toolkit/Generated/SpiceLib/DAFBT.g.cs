@@ -553,7 +553,7 @@ public unsafe partial class SpiceLib
         // for other purposes. Right now, it simply contains an expanded
         // description of the file type information ``word.''
         //
-        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
         __writer2.Write(__text + 22176 /* "DAFETF NAIF DAF ENCODED TRANSFER FILE" */, 37);
         iostat = __writer2.End();
 
@@ -571,7 +571,7 @@ public unsafe partial class SpiceLib
         //
         // Write the ID word to the DAF transfer file.
         //
-        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
         __writer3.Write(Concat(__s1, 10).Add(__text + 480 /* "'" */, 1).Add(idword, 8).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
         iostat = __writer3.End();
 
@@ -604,7 +604,7 @@ public unsafe partial class SpiceLib
         //
         // Write out the internal file name.
         //
-        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
         __writer4.Write(Concat(__s1, 62).Add(__text + 480 /* "'" */, 1).Add(ifname, 60).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
         iostat = __writer4.End();
 
@@ -710,7 +710,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 22328 /* "BEGIN_ARRAY # #" */, 15);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __writer5 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __writer5.Write(line, RTRIM(line, 80));
                 iostat = __writer5.End();
 
@@ -728,7 +728,7 @@ public unsafe partial class SpiceLib
                 //
                 // Write the name of the current array.
                 //
-                var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __writer6 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __writer6.Write(Concat(__s1, 1002).Add(__text + 480 /* "'" */, 1).Add(name, snmlen).Add(__text + 480 /* "'" */, 1).End(&__i1), __i1);
                 iostat = __writer6.End();
 
@@ -809,7 +809,7 @@ public unsafe partial class SpiceLib
                     //
                     Assign(line, 80, __text + 992 /* "#" */, 1);
                     _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numdta, line, 80);
-                    var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                    var __writer7 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                     __writer7.Write(line, RTRIM(line, 80));
                     iostat = __writer7.End();
 
@@ -850,7 +850,7 @@ public unsafe partial class SpiceLib
                 Assign(line, 80, __text + 22344 /* "END_ARRAY # #" */, 13);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
                 _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &dtacnt, line, 80);
-                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __writer8 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __writer8.Write(line, RTRIM(line, 80));
                 iostat = __writer8.End();
 
@@ -877,7 +877,7 @@ public unsafe partial class SpiceLib
         //
         Assign(line, 80, __text + 22360 /* "TOTAL_ARRAYS #" */, 14);
         _REPMI_core(line, 80, __text + 992 /* "#" */, 1, &numarr, line, 80);
-        var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer9 = _io.BeginFormattedWrite(ProgramUnits.DAFBT.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
         __writer9.Write(line, RTRIM(line, 80));
         iostat = __writer9.End();
 

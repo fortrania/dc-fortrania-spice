@@ -636,7 +636,7 @@ public unsafe partial class TestUtil
             {
                 angle = angles[j + i * 3 - 4] * _SpiceLib.DPR();
 
-                var __writer1 = _io.BeginFormattedWrite(angstr + (j - 1) * 25, 25, 1, _format1 ??= FortranFormatSpecification.Parse("(F18.13)"u8 /* FMT1 */));
+                var __writer1 = _io.BeginFormattedWrite(angstr + (j - 1) * 25, 25, 1, SpecOf("(F18.13)"u8 /* FMT1 */, ref _format1));
                 __writer1.Write(angle);
                 iostat = __writer1.End();
 

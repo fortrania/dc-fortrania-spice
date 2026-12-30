@@ -374,7 +374,7 @@ public unsafe partial class SpiceLib
         // between a text file and the standard output unit, so no leading
         // vertical spacing character is required.
         //
-        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRITLN.Value, *unit, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.WRITLN.Value, *unit, SpecOf("(A)"u8, ref _format1));
         __writer1.Write(line, RTRIM(line, line_len));
         iostat = __writer1.End();
 

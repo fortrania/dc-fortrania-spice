@@ -766,7 +766,7 @@ public unsafe partial class SpiceLib
             {
                 Assign(crecrd, 1024, __text + 488 /* " " */, 1);
 
-                var __reader3 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader3 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __reader3.Read(line, 255);
                 iostat = __reader3.End();
 
@@ -1202,7 +1202,7 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var __reader4 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader4 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __reader4.Read(line, 255);
                 iostat = __reader4.End();
 
@@ -1619,7 +1619,7 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var __reader5 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader5 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __reader5.Read(line, 255);
                 iostat = __reader5.End();
 
@@ -2035,7 +2035,7 @@ public unsafe partial class SpiceLib
 
             while (more != 0)
             {
-                var __reader6 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+                var __reader6 = _io.BeginFormattedRead(ProgramUnits.DASTB.Value, xfrlun_value, SpecOf("(A)"u8, ref _format1));
                 __reader6.Read(line, 255);
                 iostat = __reader6.End();
 

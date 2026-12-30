@@ -3145,10 +3145,10 @@ public unsafe partial class SpiceLib
         //
         // Indicate the beginning of a data section.
         //
-        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format2 ??= FortranFormatSpecification.Parse("(1X,A)"u8));
+        var __writer1 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,A)"u8, ref _format2));
         __writer1.Write(begdat, 10);
         iostat_value = __writer1.End();
-        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format2 ??= FortranFormatSpecification.Parse("(1X,A)"u8));
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,A)"u8, ref _format2));
         iostat_value = __writer2.End();
 
         if (iostat_value != 0)
@@ -3307,7 +3307,7 @@ public unsafe partial class SpiceLib
                     //
                     if (dp_value != 0)
                     {
-                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format3 ??= FortranFormatSpecification.Parse("(1X,A,D25.17,A)"u8));
+                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,A,D25.17,A)"u8, ref _format3));
                         __writer3.Write(line, margin_value);
                         __writer3.Write(dvalue_value);
                         __writer3.Write(finish, 2);
@@ -3315,7 +3315,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format4 ??= FortranFormatSpecification.Parse("(1X,3A)"u8));
+                        var __writer4 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,3A)"u8, ref _format4));
                         __writer4.Write(line, margin_value);
                         __writer4.Write(cvalue, j_value);
                         __writer4.Write(finish, 2);
@@ -3371,9 +3371,9 @@ public unsafe partial class SpiceLib
         // Indicate the beginning of a text section. Data sections and
         // text sections must alternate, even if the text section is blank.
         //
-        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format2 ??= FortranFormatSpecification.Parse("(1X,A)"u8));
+        var __writer5 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,A)"u8, ref _format2));
         iostat_value = __writer5.End();
-        var __writer6 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, _format2 ??= FortranFormatSpecification.Parse("(1X,A)"u8));
+        var __writer6 = _io.BeginFormattedWrite(ProgramUnits.POOL.Value, unit_value, SpecOf("(1X,A)"u8, ref _format2));
         __writer6.Write(begtxt, 10);
         iostat_value = __writer6.End();
 

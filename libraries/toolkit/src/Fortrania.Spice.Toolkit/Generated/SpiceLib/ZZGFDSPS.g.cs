@@ -300,7 +300,7 @@ public unsafe partial class SpiceLib
         int __last1 = *nlead;
         for (i = 1; i <= __last1; i += 1)
         {
-            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __writer1 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, SpecOf("(A)"u8, ref _format1));
             __writer1.Write(__text + 206128 /* "\u001b[B" */, 3);
             _io.Require(__writer1.End());
         }
@@ -312,7 +312,7 @@ public unsafe partial class SpiceLib
         //
         SUFFIX(__text + 206136 /* "\u001b[A" */, 3, Arg(&__i1, 0), tmpstr, 80);
 
-        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, SpecOf("(A)"u8, ref _format1));
         __writer2.Write(tmpstr, RTRIM(tmpstr, 80));
         iostat = __writer2.End();
 
@@ -333,7 +333,7 @@ public unsafe partial class SpiceLib
         int __last2 = *ntrail;
         for (i = 1; i <= __last2; i += 1)
         {
-            var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __writer3 = _io.BeginFormattedWrite(ProgramUnits.ZZGFDSPS.Value, 6, SpecOf("(A)"u8, ref _format1));
             __writer3.Write(__text + 206128 /* "\u001b[B" */, 3);
             _io.Require(__writer3.End());
         }

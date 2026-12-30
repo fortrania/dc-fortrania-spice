@@ -683,7 +683,7 @@ public unsafe partial class SpiceLib
         int __last1 = bline - 1;
         for (l = 1; l <= __last1; l += 1)
         {
-            var __reader2 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader2 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, SpecOf("(A)"u8, ref _format1));
             __reader2.Read(line, 1000);
             iostat = __reader2.End();
 
@@ -707,7 +707,7 @@ public unsafe partial class SpiceLib
         int __last2 = lines;
         for (l = 1; l <= __last2; l += 1)
         {
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCAC.Value, unit_value, SpecOf("(A)"u8, ref _format1));
             __reader3.Read(line, 1000);
             iostat = __reader3.End();
 

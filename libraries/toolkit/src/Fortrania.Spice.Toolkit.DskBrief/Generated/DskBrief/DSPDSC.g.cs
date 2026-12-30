@@ -641,7 +641,7 @@ public unsafe partial class DskBriefMain
                 Concat(outlin, 132).Add(__text + 3144 /* "  Start time:                       " */, 36).Add(begtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                var __writer1 = _io.BeginFormattedWrite(outlin, 132, 1, _format1 ??= FortranFormatSpecification.Parse("(A,(1PE24.16))"u8));
+                var __writer1 = _io.BeginFormattedWrite(outlin, 132, 1, SpecOf("(A,(1PE24.16))"u8, ref _format1));
                 __writer1.Write(__text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
                 __writer1.Write(dskdsc[22]);
                 _io.Require(__writer1.End());
@@ -650,7 +650,7 @@ public unsafe partial class DskBriefMain
                 Concat(outlin, 132).Add(__text + 3232 /* "  Stop time:                        " */, 36).Add(endtim, 35).Pad();
                 _SpiceLib.TOSTDO(outlin, 132);
 
-                var __writer2 = _io.BeginFormattedWrite(outlin, 132, 1, _format1 ??= FortranFormatSpecification.Parse("(A,(1PE24.16))"u8));
+                var __writer2 = _io.BeginFormattedWrite(outlin, 132, 1, SpecOf("(A,(1PE24.16))"u8, ref _format1));
                 __writer2.Write(__text + 3184 /* "    Seconds past J2000 TDB:             " */, 40);
                 __writer2.Write(dskdsc[23]);
                 _io.Require(__writer2.End());
