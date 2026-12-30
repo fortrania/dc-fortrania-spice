@@ -27,6 +27,9 @@ internal sealed record RunnerOptions
     /// <summary>Gets how many families run at once when their files are in memory.</summary>
     public int Jobs { get; init; } = Environment.ProcessorCount;
 
+    /// <summary>Gets the bytes of the buffer a file on disk is given; zero for none.</summary>
+    public int BufferSize { get; init; }
+
     /// <summary>Gets the file each family's time is written to, or null.</summary>
     public string? TimesFile { get; init; }
 
@@ -68,6 +71,11 @@ internal sealed record RunnerOptions
                 case "--jobs" when index + 1 < arguments.Count
                     && int.TryParse(arguments[index + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var jobs) && jobs > 0:
                     options = options with { Jobs = jobs };
+                    index++;
+                    break;
+                case "--buffer-size" when index + 1 < arguments.Count
+                    && int.TryParse(arguments[index + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var bytes):
+                    options = options with { BufferSize = bytes };
                     index++;
                     break;
                 case "--times" when index + 1 < arguments.Count:

@@ -10,12 +10,14 @@
 # takes the options of NAIF's own script and a level of optimization; it is
 # made once and kept in cache/race until its folder is removed.
 #
-#     sh tools/translation/src/Fortrania.Spice.TestRunner/race.sh [rounds] [levels]
+#     sh tools/translation/src/Fortrania.Spice.TestRunner/race.sh [rounds] [levels] [buffer]
 #
 # rounds: how often each is run, in turn, 3 unless said. levels: the levels
 # of optimization the native build is made at, O2 unless said, as "O2 O0".
 # A level takes more of the compiler's options after it, each behind a plus
 # sign and without its hyphen: "O3+march=native" is -O3 -march=native.
+# buffer: the bytes of the buffer the translation's files are given in a
+# run of its own beside the one with none, which is not made unless said.
 #
 # For each run it writes the time by the clock, the processor's time in the
 # program and in the kernel, and the most memory held, as GNU time reads
@@ -39,6 +41,7 @@ set -eu
 
 ROUNDS=${1:-3}
 LEVELS=${2:-O2}
+BUFFER=${3:-}
 ROOT=$(pwd)
 PROGRAM=tools/translation/src/Fortrania.Spice.TestRunner
 SOURCES="$ROOT/cache/N0067/PC_Linux_64bit/src"
@@ -142,6 +145,9 @@ while [ "$round" -le "$ROUNDS" ]; do
         run_timed "native-$level" "$round" "$OUT/native-$level/test-program"
     done
     run_timed translated "$round" dotnet "$RUNNER" --disk --local-buffers balanced
+    if [ -n "$BUFFER" ]; then
+        run_timed translated-buffered "$round" dotnet "$RUNNER" --disk --local-buffers balanced --buffer-size "$BUFFER"
+    fi
     round=$((round + 1))
 done
 
@@ -224,6 +230,25 @@ if [ -s "$OUT/families.tsv" ]; then
                 printf "| %s | %d | %.1f s | %.1f s | %.1f s | %+.1f s |\n", label[at], families[at], native[at], translated[at], apart[at], apart[at] - native[at]
             }
         }' "$OUT/families.tsv"
+    echo
+fi
+# What a buffer is worth to the translation, family by family: the fastest
+# round of each with one and with none.
+if [ -n "$BUFFER" ]; then
+    round=1
+    while [ "$round" -le "$ROUNDS" ]; do
+        awk -F '\t' '{ print "none\t" $1 "\t" $3 }' "$OUT/translated/$round/families.tsv" 2> /dev/null || true
+        awk -F '\t' '{ print "buffer\t" $1 "\t" $3 }' "$OUT/translated-buffered/$round/families.tsv" 2> /dev/null || true
+        round=$((round + 1))
+    done | awk -F '\t' '
+        $1 == "none" { if (!($2 in none) || $3 < none[$2]) { none[$2] = $3 } }
+        $1 == "buffer" { if (!($2 in buffer) || $3 < buffer[$2]) { buffer[$2] = $3 } }
+        END { for (name in none) { if (name in buffer) { printf "%.3f\t%s\t%.3f\t%.3f\n", buffer[name] - none[name], name, none[name], buffer[name] } } }' \
+        | sort -t "$(printf '\t')" -k1,1n > "$OUT/buffered.tsv"
+    echo "| The translation with a buffer of $BUFFER bytes | With none | With it | With it to none | Apart |"
+    echo "|---|---|---|---|---|"
+    { head -n 15 "$OUT/buffered.tsv"; tail -n 5 "$OUT/buffered.tsv"; } | awk -F '\t' '!seen[$2]++ { printf "| %s | %.2f s | %.2f s | %s | %+.2f s |\n", $2, $3, $4, ($3 >= 0.05 ? sprintf("%.2f", $4 / $3) : "too short"), $1 }'
+    awk -F '\t' '{ none += $3; buffer += $4 } END { printf "| all %d | %.1f s | %.1f s | %.2f | %+.1f s |\n", NR, none, buffer, buffer / none, buffer - none }' "$OUT/buffered.tsv"
     echo
 fi
 # What each found, in its first round: NAIF's program says it family by

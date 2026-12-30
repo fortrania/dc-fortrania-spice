@@ -125,7 +125,7 @@ internal static class Runner
     {
         IReadOnlyList<FamilyResult> results = [];
         var thread = new Thread(
-            () => results = Session.Run(families, new DiskFileProvider(), options.LocalBuffers, options.IsVerbose ? Report : null),
+            () => results = Session.Run(families, new DiskFileProvider(), options.LocalBuffers, options.IsVerbose ? Report : null, options.BufferSize),
             GetStackSize(options));
         thread.Start();
         thread.Join();

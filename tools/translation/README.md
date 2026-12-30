@@ -151,6 +151,10 @@ runs it and the translation in turn, on Linux:
   takes too much out where the platform compiled on another thread, so
   the truth is between the two. Every family is in
   `cache/race/families.tsv`.
+- **The translation runs once more with a buffer where a size is given**,
+  a third argument in bytes: the runner's `--buffer-size`, which gives
+  every file on disk blocks held in memory in front of it. A table sets
+  each family's time with it beside its time with none.
 - **On the host, the workflow `Race` runs it**, started by hand with
   the rounds and the levels, and puts the tables on the run's page.
 
