@@ -1,0 +1,61 @@
+# TEMPORARY, on a scratch branch only: two routines of the toolkit timed
+# natively and translated, and the machine code of each.
+name: Scratch compute
+
+on:
+  push:
+    branches: [scratch/compute]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROGRAM: tools/translation/src/Fortrania.Spice.TestRunner
+
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Name the processor
+        run: grep -m 1 'model name' /proc/cpuinfo
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: ./.github/actions/read-registry
+      - name: Build
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: |
+          dotnet restore "$PROGRAM" --locked-mode
+          dotnet build libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
+          dotnet build "$PROGRAM" -c Release --no-restore -v:q
+          dotnet build .github/scratch/compute -c Release -v:q
+          command -v gfortran > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq gfortran time; }
+          gfortran --version | head -n 1
+          sh "$PROGRAM/race.sh" 0 O2 > /dev/null 2>&1 || true
+          gfortran -m64 -std=legacy -w -O2 .github/scratch/compute/compute.f cache/race/native-O2/spicelib.a -o compute
+      - name: Time
+        run: |
+          for round in 1 2 3; do
+            echo "=============== native, round $round"
+            ./compute
+            echo "=============== translated, round $round"
+            dotnet .github/scratch/compute/bin/Release/net10.0/Compute.dll
+          done
+      - name: Machine code
+        run: |
+          mkdir code
+          objdump -d --no-show-raw-insn -M intel cache/race/native-O2/spicelib/stmp03.o > code/native-stmp03.txt
+          objdump -d --no-show-raw-insn -M intel cache/race/native-O2/spicelib/prop2b.o > code/native-prop2b.txt
+          DOTNET_JitDisasm="STMP03 PROP2B _PROP2B_core _PROP2B_scoped" DOTNET_JitStdOutFile="$PWD/code/translated.txt" dotnet .github/scratch/compute/bin/Release/net10.0/Compute.dll > /dev/null
+          wc -l code/*
+          grep -n '^; Assembly listing\|^; Tier\|^; .*Tier\|; Total bytes of code' code/translated.txt | head -40
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: code
+          path: code
+          retention-days: 7
