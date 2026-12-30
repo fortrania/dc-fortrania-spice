@@ -338,7 +338,7 @@ public unsafe partial class SpiceLib
         // is check out, leaving the file pointer where it is, but
         // that's better than signaling an error.
         //
-        var __reader1 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __reader1.Read(line, 1000);
         iostat = __reader1.End();
 
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+        var __writer2 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __writer2.Write(line, RTRIM(line, 1000));
         iostat = __writer2.End();
 
@@ -402,7 +402,7 @@ public unsafe partial class SpiceLib
         //
         while (!IsEqual(line + LTRIM(line, 1000) - 1, 1000 - LTRIM(line, 1000) + 1, __text + 108568 /* EMARK = "~NAIF/SPC END COMMENTS~" */, 23))
         {
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, "(A)"u8);
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.SPCT2B.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader3.Read(line, 1000);
             iostat = __reader3.End();
 
@@ -417,7 +417,7 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, "(A)"u8);
+            var __writer4 = _io.BeginFormattedWrite(ProgramUnits.SPCT2B.Value, scrtch, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __writer4.Write(line, RTRIM(line, 1000));
             iostat = __writer4.End();
 

@@ -606,7 +606,7 @@ public unsafe partial class Support
                 //
                 // Try to read from the file.
                 //
-                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __reader2.Read(tmpwrd, 12);
                 iostat = __reader2.End();
             }
@@ -614,7 +614,7 @@ public unsafe partial class Support
         else
         {
             seqopn = 1;
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader3.Read(tmpwrd, 12);
             iostat = __reader3.End();
         }
@@ -714,7 +714,7 @@ public unsafe partial class Support
                     //
                     if (seqopn != 0)
                     {
-                        var __reader4 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, "(A)"u8);
+                        var __reader4 = _io.BeginFormattedRead(ProgramUnits.ZZGETFAT.Value, number_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                         __reader4.Read(tmpwrd, 12);
                         iostat = __reader4.End();
                     }

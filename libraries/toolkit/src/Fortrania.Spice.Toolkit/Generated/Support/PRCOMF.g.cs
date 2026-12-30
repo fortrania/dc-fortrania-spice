@@ -636,7 +636,7 @@ public unsafe partial class Support
         //
         // Keep trying to read until we run out of files.
         //
-        var __reader1 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+        var __reader1 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
         __reader1.Read(command, command_len);
         iostat_value = __reader1.End();
 
@@ -647,7 +647,7 @@ public unsafe partial class Support
 
             if (nest_value >= 1)
             {
-                var __reader2 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+                var __reader2 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                 __reader2.Read(command, command_len);
                 iostat_value = __reader2.End();
             }
@@ -684,7 +684,7 @@ public unsafe partial class Support
             *(command + j_value - 1) = (byte)' ';
             j_value = j_value + 1;
 
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], "(A)"u8);
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.PRCOMF.Value, units[nest_value - 1], _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader3.Read(command + j_value - 1, command_len - j_value + 1);
             iostat_value = __reader3.End();
 

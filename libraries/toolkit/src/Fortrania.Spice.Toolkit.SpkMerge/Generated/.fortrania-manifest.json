@@ -5,6 +5,7 @@
       "FortranProject.g.cs",
       "RDCMD.g.cs",
       "SPKMERGE.g.cs",
+      "SpkMergeMain.Formats.g.cs",
       "SpkMergeMain.Text.g.cs",
       "SpkMergeMain.g.cs",
       "WRDNLN.g.cs"

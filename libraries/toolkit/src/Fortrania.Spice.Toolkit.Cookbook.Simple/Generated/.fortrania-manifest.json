@@ -3,6 +3,7 @@
     "Simple": [
       "FortranProject.g.cs",
       "SIMPLE.g.cs",
+      "SimpleMain.Formats.g.cs",
       "SimpleMain.Text.g.cs",
       "SimpleMain.g.cs"
     ]

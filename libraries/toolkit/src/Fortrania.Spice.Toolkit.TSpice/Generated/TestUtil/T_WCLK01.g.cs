@@ -1088,7 +1088,7 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        var __writer1 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        var __writer1 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
         __writer1.Write(pstart[0]);
         iostat = __writer1.End();
 
@@ -1125,7 +1125,7 @@ public unsafe partial class TestUtil
             int __last11 = nparts_value - 1;
             for (i = 2; i <= __last11; i += 1)
             {
-                var __writer2 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                var __writer2 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
                 __writer2.Write(pstart[i - 1]);
                 iostat = __writer2.End();
 
@@ -1151,7 +1151,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            var __writer3 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            var __writer3 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
             __writer3.Write(pstart[nparts_value - 1]);
             iostat = __writer3.End();
 
@@ -1231,7 +1231,7 @@ public unsafe partial class TestUtil
         // because the SPICE formatting routines can't handle 16
         // significant digits.
         //
-        var __writer4 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+        var __writer4 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
         __writer4.Write(pstop[0]);
         iostat = __writer4.End();
 
@@ -1268,7 +1268,7 @@ public unsafe partial class TestUtil
             int __last13 = nparts_value - 1;
             for (i = 2; i <= __last13; i += 1)
             {
-                var __writer5 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+                var __writer5 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
                 __writer5.Write(pstop[i - 1]);
                 iostat = __writer5.End();
 
@@ -1294,7 +1294,7 @@ public unsafe partial class TestUtil
                 _SpiceLib.WRITLN(line, 80, &unit);
             }
 
-            var __writer6 = _io.BeginFormattedWrite(numstr, 80, 1, "(F20.1)"u8);
+            var __writer6 = _io.BeginFormattedWrite(numstr, 80, 1, _format2 ??= FortranFormatSpecification.Parse("(F20.1)"u8));
             __writer6.Write(pstop[nparts_value - 1]);
             iostat = __writer6.End();
 
@@ -1427,7 +1427,7 @@ public unsafe partial class TestUtil
             // because the SPICE formatting routines can't handle 16
             // significant digits.
             //
-            var __writer7 = _io.BeginFormattedWrite(line, 80, 1, "(3X,F20.1,2E26.16)"u8);
+            var __writer7 = _io.BeginFormattedWrite(line, 80, 1, _format3 ??= FortranFormatSpecification.Parse("(3X,F20.1,2E26.16)"u8));
             for (j = 1; j <= 3; j += 1)
             {
                 __writer7.Write(coeffs[j + i * 3 - 4]);

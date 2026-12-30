@@ -401,7 +401,7 @@ public unsafe partial class SpiceLib
                     }
                     else
                     {
-                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.SPCEC.Value, unit_value, "(A)"u8);
+                        var __writer3 = _io.BeginFormattedWrite(ProgramUnits.SPCEC.Value, unit_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
                         __writer3.Write(line, pos);
                         iostat = __writer3.End();
                     }

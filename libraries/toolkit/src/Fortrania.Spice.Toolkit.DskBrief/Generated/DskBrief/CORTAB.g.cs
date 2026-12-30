@@ -322,7 +322,7 @@ public unsafe partial class DskBriefMain
                 // Write the value to the output table, starting at
                 // index BCOL.
                 //
-                var __writer1 = _io.BeginFormattedWrite(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new(fmt1, 30));
+                var __writer1 = _io.BeginFormattedWrite(table + (i - 1) * table_len + bcol - 1, table_len - bcol + 1, 1, new ReadOnlySpan<byte>(fmt1, 30));
                 __writer1.Write(dpval);
                 _io.Require(__writer1.End());
 

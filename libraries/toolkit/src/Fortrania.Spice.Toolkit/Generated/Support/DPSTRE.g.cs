@@ -310,7 +310,7 @@ public unsafe partial class Support
             // declared to have enough room for any allowed numbers of
             // significant digits. We should not get any errors.
             //
-            var __writer1 = _io.BeginFormattedWrite(numstr, 40, 1, new(fmtstr, 10));
+            var __writer1 = _io.BeginFormattedWrite(numstr, 40, 1, new ReadOnlySpan<byte>(fmtstr, 10));
             __writer1.Write(*x);
             iostat = __writer1.End();
 

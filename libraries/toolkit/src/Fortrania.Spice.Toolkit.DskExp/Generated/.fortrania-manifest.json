@@ -2,6 +2,7 @@
   "sources": {
     "DskExp": [
       "DSKEXP.g.cs",
+      "DskExpMain.Formats.g.cs",
       "DskExpMain.Text.g.cs",
       "DskExpMain.g.cs",
       "FortranProject.g.cs",

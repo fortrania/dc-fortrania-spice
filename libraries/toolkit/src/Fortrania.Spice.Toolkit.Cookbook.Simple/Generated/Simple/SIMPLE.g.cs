@@ -377,7 +377,7 @@ public unsafe partial class SimpleMain
             for (i = 1; i <= maxpts; i += 1)
             {
                 _SpiceLib.ET2UTC(&x[i - 1], __text + 624 /* "C" */, 1, Arg(&__i1, 0), utctim, 30);
-                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.SIMPLE.Value, 6, "(2X,A20,5X,F15.8,' deg')"u8 /* TBLFMT */);
+                var __writer1 = _io.BeginFormattedWrite(ProgramUnits.SIMPLE.Value, 6, _format1 ??= FortranFormatSpecification.Parse("(2X,A20,5X,F15.8,' deg')"u8 /* TBLFMT */));
                 __writer1.Write(utctim, 20);
                 __writer1.Write(y[i - 1]);
                 _io.Require(__writer1.End());

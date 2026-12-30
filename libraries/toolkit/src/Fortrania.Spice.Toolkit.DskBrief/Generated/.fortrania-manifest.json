@@ -9,6 +9,7 @@
       "DSKI04.g.cs",
       "DSPDSC.g.cs",
       "DSPGAP.g.cs",
+      "DskBriefMain.Formats.g.cs",
       "DskBriefMain.Text.g.cs",
       "DskBriefMain.g.cs",
       "FortranProject.g.cs",

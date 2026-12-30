@@ -601,7 +601,7 @@ public unsafe partial class SpiceLib
         //
         while (more != 0)
         {
-            var __reader3 = _io.BeginFormattedRead(ProgramUnits.DAFTB.Value, xfrlun_value, "(A)"u8);
+            var __reader3 = _io.BeginFormattedRead(ProgramUnits.DAFTB.Value, xfrlun_value, _format1 ??= FortranFormatSpecification.Parse("(A)"u8));
             __reader3.Read(line, 255);
             iostat = __reader3.End();
 
