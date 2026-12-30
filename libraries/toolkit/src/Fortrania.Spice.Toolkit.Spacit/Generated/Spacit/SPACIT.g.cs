@@ -591,7 +591,7 @@ public unsafe partial class SpacitMain
             *i = i_value;
             *contnu = contnu_value;
             *done = done_value;
-            throw new FortranStopException(this, ProgramUnits.SPACIT.Value, 0);
+            throw Stop(_context, this, ProgramUnits.SPACIT.Value, 0);
         }
 
         //

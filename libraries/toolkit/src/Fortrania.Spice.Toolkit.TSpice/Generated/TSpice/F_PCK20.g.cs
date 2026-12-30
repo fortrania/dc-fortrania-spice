@@ -4151,7 +4151,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nterms = nterms_value;
                 *recno = recno_value;
-                throw new FortranStopException(this, ProgramUnits.F_PCK20.Value, 0);
+                throw Stop(_context, this, ProgramUnits.F_PCK20.Value, 0);
             }
         }
 
@@ -4226,7 +4226,7 @@ public unsafe partial class TSpiceMain
                 *k = k_value;
                 *nterms = nterms_value;
                 *recno = recno_value;
-                throw new FortranStopException(this, ProgramUnits.F_PCK20.Value, 0);
+                throw Stop(_context, this, ProgramUnits.F_PCK20.Value, 0);
             }
         }
 

@@ -968,7 +968,7 @@ public unsafe partial class MsopCKMain
             *eulbod = eulbod_value;
             *addtab = addtab_value;
             *chkto = chkto_value;
-            throw new FortranStopException(this, ProgramUnits.MSOPCK.Value, 0);
+            throw Stop(_context, this, ProgramUnits.MSOPCK.Value, 0);
         }
 
         //

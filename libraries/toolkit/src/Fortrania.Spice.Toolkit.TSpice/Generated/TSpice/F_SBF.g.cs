@@ -2344,7 +2344,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *segctr = segctr_value;
                     *ub = ub_value;
-                    throw new FortranStopException(this, ProgramUnits.F_SBF.Value, 0);
+                    throw Stop(_context, this, ProgramUnits.F_SBF.Value, 0);
                 }
 
                 //
@@ -3254,7 +3254,7 @@ public unsafe partial class TSpiceMain
                     *j = j_value;
                     *segctr = segctr_value;
                     *ub = ub_value;
-                    throw new FortranStopException(this, ProgramUnits.F_SBF.Value, 0);
+                    throw Stop(_context, this, ProgramUnits.F_SBF.Value, 0);
                 }
 
                 //
