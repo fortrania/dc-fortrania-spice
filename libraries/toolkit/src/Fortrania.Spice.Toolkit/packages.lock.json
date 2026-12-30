@@ -4,15 +4,15 @@
     "net10.0": {
       "Fortrania.Build": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.330, )",
-        "resolved": "0.1.0-ci.330",
-        "contentHash": "sA2TdUeqBHrA0P9JybJR3w63mloNTn2imodZRCjJb1KgmYC2TZ6OwpmJ54PqqoNCqQSLcTHxqVQnkvOLY5kBMA=="
+        "requested": "[0.1.0-ci.332, )",
+        "resolved": "0.1.0-ci.332",
+        "contentHash": "C88qF19453OS/m1dtdEc80l97OuSlc6cQ/VqSaq2BO8wyaZ4kh93xOteaGTHGge7x5ZBYl5Wph4YPH7cUncjHg=="
       },
       "Fortrania.Runtime": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.330, )",
-        "resolved": "0.1.0-ci.330",
-        "contentHash": "dwzj66533I/k+Rg4MB4Niw2wqJrawbyR6TYkpfPQ06aLSGZPRcJtypmMJVvHUvdUVBtameqPTHHW9HLvN+xKYw==",
+        "requested": "[0.1.0-ci.332, )",
+        "resolved": "0.1.0-ci.332",
+        "contentHash": "MwQk3YSQLVkHJ4xjzkWWenyGsT5c3blMTRxgUzVOJ/bwRrfoQ7sHSWcx8MkM8Tsnp3EduEzbldwppxrV2QvMtg==",
         "dependencies": {
           "Dracocephalum.Numerics": "0.1.0-ci.16"
         }

@@ -127,7 +127,7 @@ public unsafe partial class TestUtil
             _io.Require(__writer2.End());
             var __writer3 = _io.BeginListWrite(ProgramUnits.TSTOPL.Value, 6);
             _io.Require(__writer3.End());
-            throw new FortranStopException(this, ProgramUnits.TSTOPL.Value, 0);
+            throw Stop(_context, this, ProgramUnits.TSTOPL.Value, 0);
         }
 
         //

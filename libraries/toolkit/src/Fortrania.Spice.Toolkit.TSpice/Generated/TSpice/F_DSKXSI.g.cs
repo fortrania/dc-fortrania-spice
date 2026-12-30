@@ -2034,7 +2034,7 @@ public unsafe partial class TSpiceMain
                             *refidx = refidx_value;
                             *segfid = segfid_value;
                             *trgidx = trgidx_value;
-                            throw new FortranStopException(this, ProgramUnits.F_DSKXSI.Value, 0);
+                            throw Stop(_context, this, ProgramUnits.F_DSKXSI.Value, 0);
                         }
 
                         //

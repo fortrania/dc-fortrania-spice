@@ -973,7 +973,7 @@ public unsafe partial class BriefMain
             *gotspk = gotspk_value;
             *gotpck = gotpck_value;
             *sindex = sindex_value;
-            throw new FortranStopException(this, ProgramUnits.BRIEF.Value, 0);
+            throw Stop(_context, this, ProgramUnits.BRIEF.Value, 0);
         }
 
         //
@@ -1755,7 +1755,7 @@ public unsafe partial class BriefMain
             *gotspk = gotspk_value;
             *gotpck = gotpck_value;
             *sindex = sindex_value;
-            throw new FortranStopException(this, ProgramUnits.BRIEF.Value, 0);
+            throw Stop(_context, this, ProgramUnits.BRIEF.Value, 0);
         }
 
         //
@@ -1805,7 +1805,7 @@ public unsafe partial class BriefMain
             *gotspk = gotspk_value;
             *gotpck = gotpck_value;
             *sindex = sindex_value;
-            throw new FortranStopException(this, ProgramUnits.BRIEF.Value, 0);
+            throw Stop(_context, this, ProgramUnits.BRIEF.Value, 0);
         }
 
         //

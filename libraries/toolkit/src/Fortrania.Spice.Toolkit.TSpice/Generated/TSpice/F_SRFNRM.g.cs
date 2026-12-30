@@ -2809,7 +2809,7 @@ public unsafe partial class TSpiceMain
                             *segfid = segfid_value;
                             *trgidx = trgidx_value;
                             *isdsk = isdsk_value;
-                            throw new FortranStopException(this, ProgramUnits.F_SRFNRM.Value, 0);
+                            throw Stop(_context, this, ProgramUnits.F_SRFNRM.Value, 0);
                         }
                     }
                 }

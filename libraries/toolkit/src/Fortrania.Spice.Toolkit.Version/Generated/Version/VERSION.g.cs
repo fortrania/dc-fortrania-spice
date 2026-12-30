@@ -318,7 +318,7 @@ public unsafe partial class VersionMain
         //
         _SpiceLib.BYEBYE(__text + 824 /* "SUCCESS" */, 7);
 
-        throw new FortranStopException(this, ProgramUnits.VERSION.Value, 0);
+        throw Stop(_context, this, ProgramUnits.VERSION.Value, 0);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
