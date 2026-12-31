@@ -17,7 +17,8 @@
 # A level takes more of the compiler's options after it, each behind a plus
 # sign and without its hyphen: "O3+march=native" is -O3 -march=native.
 # buffer: the bytes of the buffer the translation's files are given in a
-# run of its own beside the one with none, which is not made unless said.
+# run of its own, 0 for none, beside the one with the buffer the runtime
+# gives unless told; it is not made unless said.
 #
 # For each run it writes the time by the clock, the processor's time in the
 # program and in the kernel, and the most memory held, as GNU time reads
@@ -232,8 +233,9 @@ if [ -s "$OUT/families.tsv" ]; then
         }' "$OUT/families.tsv"
     echo
 fi
-# What a buffer is worth to the translation, family by family: the fastest
-# round of each with one and with none.
+# What a buffer of another size, or none, is worth to the translation,
+# family by family: the fastest round of each with it and with the
+# runtime's own.
 if [ -n "$BUFFER" ]; then
     round=1
     while [ "$round" -le "$ROUNDS" ]; do
@@ -245,7 +247,7 @@ if [ -n "$BUFFER" ]; then
         $1 == "buffer" { if (!($2 in buffer) || $3 < buffer[$2]) { buffer[$2] = $3 } }
         END { for (name in none) { if (name in buffer) { printf "%.3f\t%s\t%.3f\t%.3f\n", buffer[name] - none[name], name, none[name], buffer[name] } } }' \
         | sort -t "$(printf '\t')" -k1,1n > "$OUT/buffered.tsv"
-    echo "| The translation with a buffer of $BUFFER bytes | With none | With it | With it to none | Apart |"
+    echo "| The translation with a buffer of $BUFFER bytes | With the runtime's own | With it | With it to the runtime's own | Apart |"
     echo "|---|---|---|---|---|"
     { head -n 15 "$OUT/buffered.tsv"; tail -n 5 "$OUT/buffered.tsv"; } | awk -F '\t' '!seen[$2]++ { printf "| %s | %.2f s | %.2f s | %s | %+.2f s |\n", $2, $3, $4, ($3 >= 0.05 ? sprintf("%.2f", $4 / $3) : "too short"), $1 }'
     awk -F '\t' '{ none += $3; buffer += $4 } END { printf "| all %d | %.1f s | %.1f s | %.2f | %+.1f s |\n", NR, none, buffer, buffer / none, buffer - none }' "$OUT/buffered.tsv"

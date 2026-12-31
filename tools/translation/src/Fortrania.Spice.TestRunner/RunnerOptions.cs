@@ -27,8 +27,8 @@ internal sealed record RunnerOptions
     /// <summary>Gets how many families run at once when their files are in memory.</summary>
     public int Jobs { get; init; } = Environment.ProcessorCount;
 
-    /// <summary>Gets the bytes of the buffer a file on disk is given; zero for none.</summary>
-    public int BufferSize { get; init; }
+    /// <summary>Gets the bytes of the buffer a file on disk is given, zero for none; what the runtime gives where it is not said.</summary>
+    public int? BufferSize { get; init; }
 
     /// <summary>Gets the file each family's time is written to, or null.</summary>
     public string? TimesFile { get; init; }

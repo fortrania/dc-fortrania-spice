@@ -18,7 +18,7 @@ on:
         type: string
         default: 'O2'
       buffer:
-        description: The bytes of the buffer the translation's files are given in a run of its own beside the one with none; empty for no such run
+        description: The bytes of the buffer the translation's files are given in a run of its own, 0 for none, beside the one with the runtime's own; empty for no such run
         type: string
         default: ''
 
