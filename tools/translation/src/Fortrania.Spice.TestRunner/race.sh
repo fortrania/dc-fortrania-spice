@@ -147,7 +147,7 @@ while [ "$round" -le "$ROUNDS" ]; do
     done
     run_timed translated "$round" dotnet "$RUNNER" --disk --local-buffers balanced
     if [ -n "$BUFFER" ]; then
-        run_timed translated-buffered "$round" dotnet "$RUNNER" --disk --local-buffers balanced --buffer-size "$BUFFER"
+        run_timed "translated-buffer-$BUFFER" "$round" dotnet "$RUNNER" --disk --local-buffers balanced --buffer-size "$BUFFER"
     fi
     round=$((round + 1))
 done
@@ -240,7 +240,7 @@ if [ -n "$BUFFER" ]; then
     round=1
     while [ "$round" -le "$ROUNDS" ]; do
         awk -F '\t' '{ print "none\t" $1 "\t" $3 }' "$OUT/translated/$round/families.tsv" 2> /dev/null || true
-        awk -F '\t' '{ print "buffer\t" $1 "\t" $3 }' "$OUT/translated-buffered/$round/families.tsv" 2> /dev/null || true
+        awk -F '\t' '{ print "buffer\t" $1 "\t" $3 }' "$OUT/translated-buffer-$BUFFER/$round/families.tsv" 2> /dev/null || true
         round=$((round + 1))
     done | awk -F '\t' '
         $1 == "none" { if (!($2 in none) || $3 < none[$2]) { none[$2] = $3 } }
