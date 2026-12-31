@@ -18,12 +18,16 @@ using Fortrania.Spice.TestRunner;
 //   --buffer-size <bytes>
 //                    the buffer a file on disk is given, 0 for none; the
 //                    runtime's own by default
+//   --file-identity <system|name>
+//                    what a file on disk is known by: what the operating
+//                    system knows it by, or its name; the runtime's own
+//                    by default
 //   --times <file>   writes each family's result, time and compiling time to a file
 //   --verbose        prints each family as it ends
 //   --list           lists the families and runs none
 if (RunnerOptions.Parse(args) is not { } options)
 {
-    Console.Error.WriteLine("Usage: [--quick] [--disk] [--local-buffers <balanced|stack|arena>] [--stack-size <kb>] [--jobs <n>] [--buffer-size <bytes>] [--times <file>] [--verbose] [--list] [family ...]");
+    Console.Error.WriteLine("Usage: [--quick] [--disk] [--local-buffers <balanced|stack|arena>] [--stack-size <kb>] [--jobs <n>] [--buffer-size <bytes>] [--file-identity <system|name>] [--times <file>] [--verbose] [--list] [family ...]");
     return 2;
 }
 

@@ -30,6 +30,9 @@ internal sealed record RunnerOptions
     /// <summary>Gets the bytes of the buffer a file on disk is given, zero for none; what the runtime gives where it is not said.</summary>
     public int? BufferSize { get; init; }
 
+    /// <summary>Gets a value indicating whether a file on disk is known by what the operating system knows it by, or by its name; what the runtime does where it is not said.</summary>
+    public bool? UseSystemFileIdentity { get; init; }
+
     /// <summary>Gets the file each family's time is written to, or null.</summary>
     public string? TimesFile { get; init; }
 
@@ -77,6 +80,9 @@ internal sealed record RunnerOptions
                     && int.TryParse(arguments[index + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var bytes):
                     options = options with { BufferSize = bytes };
                     index++;
+                    break;
+                case "--file-identity" when index + 1 < arguments.Count && arguments[index + 1] is "system" or "name":
+                    options = options with { UseSystemFileIdentity = arguments[++index] == "system" };
                     break;
                 case "--times" when index + 1 < arguments.Count:
                     options = options with { TimesFile = arguments[++index] };

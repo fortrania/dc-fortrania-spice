@@ -156,6 +156,10 @@ runs it and the translation in turn, on Linux:
   `--buffer-size`, in place of the blocks the runtime holds in memory in
   front of every file on disk unless told. A table sets each family's
   time with it beside its time with the runtime's own.
+- **It runs once more with its files known by their names where
+  "name" is given**, a fourth argument: the runner's `--file-identity`,
+  in place of what the operating system knows a file by. A table sets
+  each family's time with it beside its time with the runtime's own.
 - **On the host, the workflow `Race` runs it**, started by hand with
   the rounds and the levels, and puts the tables on the run's page.
 
