@@ -16,7 +16,8 @@ using Fortrania.Spice.TestRunner;
 //                    the stack each family's thread is given, in kilobytes
 //   --jobs <n>       how many run at once; the number of processors by default
 //   --buffer-size <bytes>
-//                    the buffer a file on disk is given; none by default
+//                    the buffer a file on disk is given, 0 for none; the
+//                    runtime's own by default
 //   --times <file>   writes each family's result, time and compiling time to a file
 //   --verbose        prints each family as it ends
 //   --list           lists the families and runs none
