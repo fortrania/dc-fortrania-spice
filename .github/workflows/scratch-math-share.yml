@@ -50,20 +50,18 @@ jobs:
       - name: Count the calls the native program makes to the functions of mathematics
         run: |
           gcc -O2 -shared -fPIC -o count.so .github/scratch/count.c -ldl
-          # The counter tried on a program of three calls first.
-          printf '#include <math.h>\n#include <stdio.h>\nint main (int n, char **a) { double x = n; printf ("%%f\\n", sin (x) + cos (x) + pow (x, 1.5)); return 0; }\n' > three.c
-          gcc -O0 -fno-builtin -o three three.c -lm
-          COUNT_FILE="$GITHUB_WORKSPACE/three.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" ./three
-          grep -v ' 0$' three.txt || true
-          ldd cache/race/native-O2/test-program | grep -i 'libm\|gfortran\|quadmath' || echo "The program names no such library."
+          # The race's program has the C library inside it, where nothing
+          # can be put in front of its functions: the same objects are
+          # linked again with the library left outside.
+          native=cache/race/native-O2
+          gfortran -m64 -o counted-program "$native/main.o" "$native/tspice.a" "$native/testutil.a" "$native/support.a" "$native/spicelib.a"
+          ldd counted-program | grep -i 'libm\|gfortran' || echo "The program names no such library."
           mkdir -p plain counted
           began=$(date +%s.%N)
-          ( cd plain && timeout 600 "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 < /dev/null ) || echo "Plain, the program ended with $?."
+          ( cd plain && timeout 600 "$GITHUB_WORKSPACE/counted-program" > out.txt 2>&1 < /dev/null ) || echo "Plain, the program ended with $?."
           echo "seconds plain $(echo "$(date +%s.%N) - $began" | bc)"
           began=$(date +%s.%N)
-          ( cd counted && COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" timeout 900 "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 < /dev/null ) || echo "Counted, the program ended with $?."
+          ( cd counted && COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" timeout 900 "$GITHUB_WORKSPACE/counted-program" > out.txt 2>&1 < /dev/null ) || echo "Counted, the program ended with $?."
           echo "seconds counted $(echo "$(date +%s.%N) - $began" | bc)"
-          tail -n 2 plain/out.txt | cut -c1-120
-          tail -n 2 counted/out.txt | cut -c1-120
           wc -l plain/out.txt counted/out.txt
           cat calls.txt || echo "No counts were written."
