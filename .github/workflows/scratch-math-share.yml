@@ -61,7 +61,7 @@ jobs:
           ( cd plain && timeout 600 "$GITHUB_WORKSPACE/counted-program" > out.txt 2>&1 < /dev/null ) || echo "Plain, the program ended with $?."
           echo "seconds plain $(echo "$(date +%s.%N) - $began" | bc)"
           began=$(date +%s.%N)
-          ( cd counted && COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" timeout 900 "$GITHUB_WORKSPACE/counted-program" > out.txt 2>&1 < /dev/null ) || echo "Counted, the program ended with $?."
+          ( cd counted && timeout 900 env COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" "$GITHUB_WORKSPACE/counted-program" > out.txt 2>&1 < /dev/null ) || echo "Counted, the program ended with $?."
           echo "seconds counted $(echo "$(date +%s.%N) - $began" | bc)"
           wc -l plain/out.txt counted/out.txt
           cat calls.txt || echo "No counts were written."
