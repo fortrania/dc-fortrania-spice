@@ -50,13 +50,20 @@ jobs:
       - name: Count the calls the native program makes to the functions of mathematics
         run: |
           gcc -O2 -shared -fPIC -o count.so .github/scratch/count.c -ldl
-          mkdir -p counted
-          cd counted
+          # The counter tried on a program of three calls first.
+          printf '#include <math.h>\n#include <stdio.h>\nint main (int n, char **a) { double x = n; printf ("%%f\\n", sin (x) + cos (x) + pow (x, 1.5)); return 0; }\n' > three.c
+          gcc -O0 -fno-builtin -o three three.c -lm
+          COUNT_FILE="$GITHUB_WORKSPACE/three.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" ./three
+          grep -v ' 0$' three.txt || true
+          ldd cache/race/native-O2/test-program | grep -i 'libm\|gfortran\|quadmath' || echo "The program names no such library."
+          mkdir -p plain counted
           began=$(date +%s.%N)
-          COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 || echo "The program ended with $?."
-          ended=$(date +%s.%N)
-          cd ..
-          echo "seconds $(echo "$ended - $began" | bc)"
-          tail -n 3 counted/out.txt
-          cat calls.txt
-          ldd cache/race/native-O2/test-program | grep -i 'libm\|gfortran' || true
+          ( cd plain && timeout 600 "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 < /dev/null ) || echo "Plain, the program ended with $?."
+          echo "seconds plain $(echo "$(date +%s.%N) - $began" | bc)"
+          began=$(date +%s.%N)
+          ( cd counted && COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" timeout 900 "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 < /dev/null ) || echo "Counted, the program ended with $?."
+          echo "seconds counted $(echo "$(date +%s.%N) - $began" | bc)"
+          tail -n 2 plain/out.txt | cut -c1-120
+          tail -n 2 counted/out.txt | cut -c1-120
+          wc -l plain/out.txt counted/out.txt
+          cat calls.txt || echo "No counts were written."
