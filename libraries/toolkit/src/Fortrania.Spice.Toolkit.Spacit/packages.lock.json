@@ -4,15 +4,15 @@
     "net10.0": {
       "Fortrania.Build": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.335, )",
-        "resolved": "0.1.0-ci.335",
-        "contentHash": "uyAhmC0TlPcqi/5o7Zdz/Z3GRHehlnQ3V4+vFgQ8MXNXq68SBiWjd8bZ7KqXd9rVb0eAM2lw0YaFMDseOUWgjA=="
+        "requested": "[0.1.0-ci.336, )",
+        "resolved": "0.1.0-ci.336",
+        "contentHash": "72TGimDbyWv7zizFgpYC1keoEtBIov//1WHkjW0M5x3qetjXRZmKI706Rt+MxWUF2C195k4tfTr8BqJQWqAcWw=="
       },
       "Fortrania.Runtime": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.335, )",
-        "resolved": "0.1.0-ci.335",
-        "contentHash": "n2SOlusJYi7vqRi3oRz05sog/3/OTOpTfH9GhVHpRpTH7LCYKKnUPrixgC+ANxNTkDcDu/svSU/Fj2Xk6J8ofQ==",
+        "requested": "[0.1.0-ci.336, )",
+        "resolved": "0.1.0-ci.336",
+        "contentHash": "cbDXUkjXPoa6vC0KwNno0FdhAzOo8glZIVRjvCsqyAzwugVeKUG+4l7uhKFRNM/66qTDhxO2pBsgdnLdY4n7Rg==",
         "dependencies": {
           "Dracocephalum.Numerics": "0.1.0-ci.16"
         }
@@ -37,7 +37,7 @@
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.335, )"
+          "Fortrania.Runtime": "[0.1.0-ci.336, )"
         }
       }
     }

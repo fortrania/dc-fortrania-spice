@@ -26,13 +26,18 @@ internal static unsafe class Session
     /// <param name="localBuffers">Where the instance's procedures keep their local buffers.</param>
     /// <param name="report">Called with each result as its family ends; may be null.</param>
     /// <returns>A result for each family, in the same order.</returns>
-    public static IReadOnlyList<FamilyResult> Run(IReadOnlyList<MethodInfo> families, IFortranFileProvider provider, BufferPlacement localBuffers, Action<FamilyResult>? report, int? bufferSize = null)
+    public static IReadOnlyList<FamilyResult> Run(IReadOnlyList<MethodInfo> families, IFortranFileProvider provider, BufferPlacement localBuffers, Action<FamilyResult>? report, int? bufferSize = null, bool? useSystemFileIdentity = null)
     {
         using var output = new StringWriter(CultureInfo.InvariantCulture);
         var options = new FortranIOOptions { DefaultProvider = provider.Name };
         if (bufferSize is { } bytes)
         {
             options.BufferSize = bytes;
+        }
+
+        if (useSystemFileIdentity is { } isUsed)
+        {
+            options.UseSystemFileIdentity = isUsed;
         }
 
         using var io = new FortranIO(options, FortranHeap.Native, [provider]);

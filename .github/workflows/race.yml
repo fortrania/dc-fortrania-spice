@@ -21,6 +21,10 @@ on:
         description: The bytes of the buffer the translation's files are given in a run of its own, 0 for none, beside the one with the runtime's own; empty for no such run
         type: string
         default: ''
+      identity:
+        description: Give "name" for a run of its own with the translation's files known by their names and not by what the system knows them by; empty for no such run
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -67,9 +71,10 @@ jobs:
           ROUNDS: ${{ inputs.rounds }}
           LEVELS: ${{ inputs.levels }}
           BUFFER: ${{ inputs.buffer }}
+          IDENTITY: ${{ inputs.identity }}
         run: |
           set -o pipefail
-          sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" "$BUFFER" | tee race.md
+          sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" "$BUFFER" "$IDENTITY" | tee race.md
       - name: Put the times on the run's page
         if: always()
         run: |
@@ -89,6 +94,7 @@ jobs:
             cache/race/times.tsv
             cache/race/families.tsv
             cache/race/buffered.tsv
+            cache/race/identity.tsv
             cache/race/*/*/families.tsv
             cache/race/*/*/out.txt
             cache/race/*/*/times.txt

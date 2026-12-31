@@ -10,7 +10,7 @@
 # takes the options of NAIF's own script and a level of optimization; it is
 # made once and kept in cache/race until its folder is removed.
 #
-#     sh tools/translation/src/Fortrania.Spice.TestRunner/race.sh [rounds] [levels] [buffer]
+#     sh tools/translation/src/Fortrania.Spice.TestRunner/race.sh [rounds] [levels] [buffer] [identity]
 #
 # rounds: how often each is run, in turn, 3 unless said. levels: the levels
 # of optimization the native build is made at, O2 unless said, as "O2 O0".
@@ -18,7 +18,9 @@
 # sign and without its hyphen: "O3+march=native" is -O3 -march=native.
 # buffer: the bytes of the buffer the translation's files are given in a
 # run of its own, 0 for none, beside the one with the buffer the runtime
-# gives unless told; it is not made unless said.
+# gives unless told; it is not made unless said. identity: "name" for a
+# run of its own with the translation's files known by their names and
+# not by what the system knows them by; not made unless said.
 #
 # For each run it writes the time by the clock, the processor's time in the
 # program and in the kernel, and the most memory held, as GNU time reads
@@ -43,6 +45,7 @@ set -eu
 ROUNDS=${1:-3}
 LEVELS=${2:-O2}
 BUFFER=${3:-}
+IDENTITY=${4:-}
 ROOT=$(pwd)
 PROGRAM=tools/translation/src/Fortrania.Spice.TestRunner
 SOURCES="$ROOT/cache/N0067/PC_Linux_64bit/src"
@@ -149,6 +152,9 @@ while [ "$round" -le "$ROUNDS" ]; do
     if [ -n "$BUFFER" ]; then
         run_timed "translated-buffer-$BUFFER" "$round" dotnet "$RUNNER" --disk --local-buffers balanced --buffer-size "$BUFFER"
     fi
+    if [ -n "$IDENTITY" ]; then
+        run_timed "translated-identity-$IDENTITY" "$round" dotnet "$RUNNER" --disk --local-buffers balanced --file-identity "$IDENTITY"
+    fi
     round=$((round + 1))
 done
 
@@ -233,25 +239,31 @@ if [ -s "$OUT/families.tsv" ]; then
         }' "$OUT/families.tsv"
     echo
 fi
-# What a buffer of another size, or none, is worth to the translation,
-# family by family: the fastest round of each with it and with the
-# runtime's own.
-if [ -n "$BUFFER" ]; then
+# What another setting is worth to the translation, family by family: the
+# fastest round of each with it and with the runtime's own.
+#   set_beside <the run's name> <the file to write> <what the setting is>
+set_beside() {
     round=1
     while [ "$round" -le "$ROUNDS" ]; do
-        awk -F '\t' '{ print "none\t" $1 "\t" $3 }' "$OUT/translated/$round/families.tsv" 2> /dev/null || true
-        awk -F '\t' '{ print "buffer\t" $1 "\t" $3 }' "$OUT/translated-buffer-$BUFFER/$round/families.tsv" 2> /dev/null || true
+        awk -F '\t' '{ print "own\t" $1 "\t" $3 }' "$OUT/translated/$round/families.tsv" 2> /dev/null || true
+        awk -F '\t' '{ print "other\t" $1 "\t" $3 }' "$OUT/$1/$round/families.tsv" 2> /dev/null || true
         round=$((round + 1))
     done | awk -F '\t' '
-        $1 == "none" { if (!($2 in none) || $3 < none[$2]) { none[$2] = $3 } }
-        $1 == "buffer" { if (!($2 in buffer) || $3 < buffer[$2]) { buffer[$2] = $3 } }
-        END { for (name in none) { if (name in buffer) { printf "%.3f\t%s\t%.3f\t%.3f\n", buffer[name] - none[name], name, none[name], buffer[name] } } }' \
-        | sort -t "$(printf '\t')" -k1,1n > "$OUT/buffered.tsv"
-    echo "| The translation with a buffer of $BUFFER bytes | With the runtime's own | With it | With it to the runtime's own | Apart |"
+        $1 == "own" { if (!($2 in own) || $3 < own[$2]) { own[$2] = $3 } }
+        $1 == "other" { if (!($2 in other) || $3 < other[$2]) { other[$2] = $3 } }
+        END { for (name in own) { if (name in other) { printf "%.3f\t%s\t%.3f\t%.3f\n", other[name] - own[name], name, own[name], other[name] } } }' \
+        | sort -t "$(printf '\t')" -k1,1n > "$OUT/$2"
+    echo "| The translation $3 | With the runtime's own | With it | With it to the runtime's own | Apart |"
     echo "|---|---|---|---|---|"
-    { head -n 15 "$OUT/buffered.tsv"; tail -n 5 "$OUT/buffered.tsv"; } | awk -F '\t' '!seen[$2]++ { printf "| %s | %.2f s | %.2f s | %s | %+.2f s |\n", $2, $3, $4, ($3 >= 0.05 ? sprintf("%.2f", $4 / $3) : "too short"), $1 }'
-    awk -F '\t' '{ none += $3; buffer += $4 } END { printf "| all %d | %.1f s | %.1f s | %.2f | %+.1f s |\n", NR, none, buffer, buffer / none, buffer - none }' "$OUT/buffered.tsv"
+    { head -n 15 "$OUT/$2"; tail -n 5 "$OUT/$2"; } | awk -F '\t' '!seen[$2]++ { printf "| %s | %.2f s | %.2f s | %s | %+.2f s |\n", $2, $3, $4, ($3 >= 0.05 ? sprintf("%.2f", $4 / $3) : "too short"), $1 }'
+    awk -F '\t' '{ own += $3; other += $4 } END { printf "| all %d | %.1f s | %.1f s | %.2f | %+.1f s |\n", NR, own, other, other / own, other - own }' "$OUT/$2"
     echo
+}
+if [ -n "$BUFFER" ]; then
+    set_beside "translated-buffer-$BUFFER" buffered.tsv "with a buffer of $BUFFER bytes"
+fi
+if [ -n "$IDENTITY" ]; then
+    set_beside "translated-identity-$IDENTITY" identity.tsv "with its files known by their $IDENTITY"
 fi
 # What each found, in its first round: NAIF's program says it family by
 # family, and the runner of the translation in its last line.
