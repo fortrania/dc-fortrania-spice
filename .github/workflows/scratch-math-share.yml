@@ -47,15 +47,16 @@ jobs:
         run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
       - name: Build the native program, by one round of the race
         run: sh "$PROGRAM/race.sh" 1 O2 > /dev/null
-      - name: Profile the native program
+      - name: Count the calls the native program makes to the functions of mathematics
         run: |
-          mkdir -p profile
-          cd profile
-          perf record -F 1999 -o ../perf.data "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > /dev/null 2>&1 || echo "The profiler did not run."
+          gcc -O2 -shared -fPIC -o count.so .github/scratch/count.c -ldl
+          mkdir -p counted
+          cd counted
+          began=$(date +%s.%N)
+          COUNT_FILE="$GITHUB_WORKSPACE/calls.txt" LD_PRELOAD="$GITHUB_WORKSPACE/count.so" "$GITHUB_WORKSPACE/cache/race/native-O2/test-program" > out.txt 2>&1 || echo "The program ended with $?."
+          ended=$(date +%s.%N)
           cd ..
-          echo "== by library"
-          perf report -i perf.data --stdio --sort dso 2> /dev/null | grep -v '^#' | grep . | head -n 12
-          echo "== the C library's mathematics, by function"
-          perf report -i perf.data --stdio --sort dso,symbol 2> /dev/null | grep -v '^#' | grep -i 'libm' | head -n 40
-          echo "== the program's own, the first"
-          perf report -i perf.data --stdio --sort dso,symbol 2> /dev/null | grep -v '^#' | grep -i 'test-program' | head -n 25
+          echo "seconds $(echo "$ended - $began" | bc)"
+          tail -n 3 counted/out.txt
+          cat calls.txt
+          ldd cache/race/native-O2/test-program | grep -i 'libm\|gfortran' || true
