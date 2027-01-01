@@ -1061,9 +1061,14 @@ public unsafe partial class TestUtil
             jd = (114.012305 + 6070.2476 * t) * _SpiceLib.RPD();
             je = (49.511251 + 64.3 * t) * _SpiceLib.RPD();
 
-            a0 = 268.056595 - 0.006499 * t + 0.000117 * Sin(ja) + 0.000938 * Sin(jb) + 0.001432 * Sin(jc) + 3E-05 * Sin(jd) + 0.00215 * Sin(je);
+            var sinCos = SinCos(ja);
+            var sinCos2 = SinCos(jb);
+            var sinCos3 = SinCos(jc);
+            var sinCos4 = SinCos(jd);
+            var sinCos5 = SinCos(je);
+            a0 = 268.056595 - 0.006499 * t + 0.000117 * sinCos.Sin + 0.000938 * sinCos2.Sin + 0.001432 * sinCos3.Sin + 3E-05 * sinCos4.Sin + 0.00215 * sinCos5.Sin;
 
-            d0 = 64.495303 + 0.002413 * t + 5E-05 * Cos(ja) + 0.000404 * Cos(jb) + 0.000617 * Cos(jc) - 1.3E-05 * Cos(jd) + 0.000926 * Cos(je);
+            d0 = 64.495303 + 0.002413 * t + 5E-05 * sinCos.Cos + 0.000404 * sinCos2.Cos + 0.000617 * sinCos3.Cos - 1.3E-05 * sinCos4.Cos + 0.000926 * sinCos5.Cos;
 
             w = 284.95 + 870.536 * d;
         }
@@ -1083,11 +1088,12 @@ public unsafe partial class TestUtil
         {
             n = (357.85 + 52.316 * t) * _SpiceLib.RPD();
 
-            a0 = 299.36 + 0.7 * Sin(n);
+            var sinCos6 = SinCos(n);
+            a0 = 299.36 + 0.7 * sinCos6.Sin;
 
-            d0 = 43.46 - 0.51 * Cos(n);
+            d0 = 43.46 - 0.51 * sinCos6.Cos;
 
-            w = 285.946 + 541.1397757 * d - 0.48 * Sin(n);
+            w = 285.946 + 541.1397757 * d - 0.48 * sinCos6.Sin;
         }
         else if (body_value == 999)
         {
@@ -1111,11 +1117,19 @@ public unsafe partial class TestUtil
             e12 = (239.961 + 0.1643573 * d) * _SpiceLib.RPD();
             e13 = (25.053 + 12.9590088 * d) * _SpiceLib.RPD();
 
-            a0 = 269.9949 + 0.0031 * t - 3.8787 * Sin(e1) - 0.1204 * Sin(e2) + 0.07 * Sin(e3) - 0.0172 * Sin(e4) + 0.0072 * Sin(e6) - 0.0052 * Sin(e10) + 0.0043 * Sin(e13);
+            var sinCos7 = SinCos(e1);
+            var sinCos8 = SinCos(e2);
+            var sinCos9 = SinCos(e3);
+            var sinCos10 = SinCos(e4);
+            var sinCos11 = SinCos(e6);
+            var sinCos12 = SinCos(e10);
+            var sinCos13 = SinCos(e13);
+            a0 = 269.9949 + 0.0031 * t - 3.8787 * sinCos7.Sin - 0.1204 * sinCos8.Sin + 0.07 * sinCos9.Sin - 0.0172 * sinCos10.Sin + 0.0072 * sinCos11.Sin - 0.0052 * sinCos12.Sin + 0.0043 * sinCos13.Sin;
 
-            d0 = 66.5392 + 0.013 * t + 1.5419 * Cos(e1) + 0.0239 * Cos(e2) - 0.0278 * Cos(e3) + 0.0068 * Cos(e4) - 0.0029 * Cos(e6) + 0.0009 * Cos(e7) + 0.0008 * Cos(e10) - 0.0009 * Cos(e13);
+            var sinCos14 = SinCos(e7);
+            d0 = 66.5392 + 0.013 * t + 1.5419 * sinCos7.Cos + 0.0239 * sinCos8.Cos - 0.0278 * sinCos9.Cos + 0.0068 * sinCos10.Cos - 0.0029 * sinCos11.Cos + 0.0009 * sinCos14.Cos + 0.0008 * sinCos12.Cos - 0.0009 * sinCos13.Cos;
 
-            w = 38.3213 + 13.17635815 * d - 1.4E-12 * d * d + 3.561 * Sin(e1) + 0.1208 * Sin(e2) - 0.0642 * Sin(e3) + 0.0158 * Sin(e4) + 0.0252 * Sin(e5) - 0.0066 * Sin(e6) - 0.0047 * Sin(e7) - 0.0046 * Sin(e8) + 0.0028 * Sin(e9) + 0.0052 * Sin(e10) + 0.004 * Sin(e11) + 0.0019 * Sin(e12) - 0.0044 * Sin(e13);
+            w = 38.3213 + 13.17635815 * d - 1.4E-12 * d * d + 3.561 * sinCos7.Sin + 0.1208 * sinCos8.Sin - 0.0642 * sinCos9.Sin + 0.0158 * sinCos10.Sin + 0.0252 * Sin(e5) - 0.0066 * sinCos11.Sin - 0.0047 * sinCos14.Sin - 0.0046 * Sin(e8) + 0.0028 * Sin(e9) + 0.0052 * sinCos12.Sin + 0.004 * Sin(e11) + 0.0019 * Sin(e12) - 0.0044 * sinCos13.Sin;
         }
         else if (body_value / 100 == 4)
         {
@@ -1162,19 +1176,28 @@ public unsafe partial class TestUtil
 
             if (body_value == 401)
             {
-                a0 = 317.67071657 - 0.10844326 * t - 1.78428399 * Sin(m1) + 0.02212824 * Sin(m2) - 0.01028251 * Sin(m3) - 0.00475595 * Sin(m4);
+                var sinCos15 = SinCos(m1);
+                var sinCos16 = SinCos(m2);
+                var sinCos17 = SinCos(m3);
+                var sinCos18 = SinCos(m4);
+                a0 = 317.67071657 - 0.10844326 * t - 1.78428399 * sinCos15.Sin + 0.02212824 * sinCos16.Sin - 0.01028251 * sinCos17.Sin - 0.00475595 * sinCos18.Sin;
 
-                d0 = 52.88627266 - 0.06134706 * t - 1.07516537 * Cos(m1) + 0.00668626 * Cos(m2) - 0.0064874 * Cos(m3) + 0.00281576 * Cos(m4);
+                d0 = 52.88627266 - 0.06134706 * t - 1.07516537 * sinCos15.Cos + 0.00668626 * sinCos16.Cos - 0.0064874 * sinCos17.Cos + 0.00281576 * sinCos18.Cos;
 
-                w = 35.1877444 + 1128.84475928 * d + 12.72192797 * t * t + 1.42421769 * Sin(m1) - 0.02273783 * Sin(m2) + 0.00410711 * Sin(m3) + 0.00631964 * Sin(m4) + 1.73203319 * Sin(m5) + 0.01635407 * Sin(m6) + 0.00021426 * Sin(m7);
+                w = 35.1877444 + 1128.84475928 * d + 12.72192797 * t * t + 1.42421769 * sinCos15.Sin - 0.02273783 * sinCos16.Sin + 0.00410711 * sinCos17.Sin + 0.00631964 * sinCos18.Sin + 1.73203319 * Sin(m5) + 0.01635407 * Sin(m6) + 0.00021426 * Sin(m7);
             }
             else if (body_value == 402)
             {
-                a0 = 316.65705808 - 0.10518014 * t + 3.09217726 * Sin(m8) + 0.22980637 * Sin(m9) + 0.06418655 * Sin(m10) + 0.02533537 * Sin(m11) + 0.00778695 * Sin(m12);
+                var sinCos19 = SinCos(m8);
+                var sinCos20 = SinCos(m9);
+                var sinCos21 = SinCos(m10);
+                var sinCos22 = SinCos(m11);
+                var sinCos23 = SinCos(m12);
+                a0 = 316.65705808 - 0.10518014 * t + 3.09217726 * sinCos19.Sin + 0.22980637 * sinCos20.Sin + 0.06418655 * sinCos21.Sin + 0.02533537 * sinCos22.Sin + 0.00778695 * sinCos23.Sin;
 
-                d0 = 53.50992033 - 0.05979094 * t + 1.83936004 * Cos(m8) + 0.1432532 * Cos(m9) + 0.01911409 * Cos(m10) - 0.0148259 * Cos(m11) + 0.0019243 * Cos(m12);
+                d0 = 53.50992033 - 0.05979094 * t + 1.83936004 * sinCos19.Cos + 0.1432532 * sinCos20.Cos + 0.01911409 * sinCos21.Cos - 0.0148259 * sinCos22.Cos + 0.0019243 * sinCos23.Cos;
 
-                w = 79.39932954 + 285.16188899 * d - 2.73954829 * Sin(m8) - 0.39968606 * Sin(m9) - 0.06563259 * Sin(m10) - 0.0291294 * Sin(m11) + 0.0169916 * Sin(m12) + 0.03080596 * Sin(m13) + 0.01248044 * Sin(m14) - 0.00437509 * Sin(m15);
+                w = 79.39932954 + 285.16188899 * d - 2.73954829 * sinCos19.Sin - 0.39968606 * sinCos20.Sin - 0.06563259 * sinCos21.Sin - 0.0291294 * sinCos22.Sin + 0.0169916 * sinCos23.Sin + 0.03080596 * Sin(m13) + 0.01248044 * Sin(m14) - 0.00437509 * Sin(m15);
             }
             else
             {
@@ -1199,51 +1222,66 @@ public unsafe partial class TestUtil
 
             if (body_value == 501)
             {
-                a0 = 268.05 - 0.009 * t + 0.094 * Sin(j3) + 0.024 * Sin(j4);
+                var sinCos24 = SinCos(j3);
+                var sinCos25 = SinCos(j4);
+                a0 = 268.05 - 0.009 * t + 0.094 * sinCos24.Sin + 0.024 * sinCos25.Sin;
 
-                d0 = 64.5 + 0.003 * t + 0.04 * Cos(j3) + 0.011 * Cos(j4);
+                d0 = 64.5 + 0.003 * t + 0.04 * sinCos24.Cos + 0.011 * sinCos25.Cos;
 
-                w = 200.39 + 203.4889538 * d - 0.085 * Sin(j3) - 0.022 * Sin(j4);
+                w = 200.39 + 203.4889538 * d - 0.085 * sinCos24.Sin - 0.022 * sinCos25.Sin;
             }
             else if (body_value == 502)
             {
-                a0 = 268.08 - 0.009 * t + 1.086 * Sin(j4) + 0.06 * Sin(j5) + 0.015 * Sin(j6) + 0.009 * Sin(j7);
+                var sinCos26 = SinCos(j4);
+                var sinCos27 = SinCos(j5);
+                var sinCos28 = SinCos(j6);
+                var sinCos29 = SinCos(j7);
+                a0 = 268.08 - 0.009 * t + 1.086 * sinCos26.Sin + 0.06 * sinCos27.Sin + 0.015 * sinCos28.Sin + 0.009 * sinCos29.Sin;
 
-                d0 = 64.51 + 0.003 * t + 0.468 * Cos(j4) + 0.026 * Cos(j5) + 0.007 * Cos(j6) + 0.002 * Cos(j7);
+                d0 = 64.51 + 0.003 * t + 0.468 * sinCos26.Cos + 0.026 * sinCos27.Cos + 0.007 * sinCos28.Cos + 0.002 * sinCos29.Cos;
 
-                w = 36.022 + 101.3747235 * d - 0.98 * Sin(j4) - 0.054 * Sin(j5) - 0.014 * Sin(j6) - 0.008 * Sin(j7);
+                w = 36.022 + 101.3747235 * d - 0.98 * sinCos26.Sin - 0.054 * sinCos27.Sin - 0.014 * sinCos28.Sin - 0.008 * sinCos29.Sin;
             }
             else if (body_value == 503)
             {
-                a0 = 268.2 - 0.009 * t - 0.037 * Sin(j4) + 0.431 * Sin(j5) + 0.091 * Sin(j6);
+                var sinCos30 = SinCos(j4);
+                var sinCos31 = SinCos(j5);
+                var sinCos32 = SinCos(j6);
+                a0 = 268.2 - 0.009 * t - 0.037 * sinCos30.Sin + 0.431 * sinCos31.Sin + 0.091 * sinCos32.Sin;
 
-                d0 = 64.57 + 0.003 * t - 0.016 * Cos(j4) + 0.186 * Cos(j5) + 0.039 * Cos(j6);
+                d0 = 64.57 + 0.003 * t - 0.016 * sinCos30.Cos + 0.186 * sinCos31.Cos + 0.039 * sinCos32.Cos;
 
-                w = 44.064 + 50.3176081 * d + 0.033 * Sin(j4) - 0.389 * Sin(j5) - 0.082 * Sin(j6);
+                w = 44.064 + 50.3176081 * d + 0.033 * sinCos30.Sin - 0.389 * sinCos31.Sin - 0.082 * sinCos32.Sin;
             }
             else if (body_value == 504)
             {
-                a0 = 268.72 - 0.009 * t - 0.068 * Sin(j5) + 0.59 * Sin(j6) + 0.01 * Sin(j8);
+                var sinCos33 = SinCos(j5);
+                var sinCos34 = SinCos(j6);
+                var sinCos35 = SinCos(j8);
+                a0 = 268.72 - 0.009 * t - 0.068 * sinCos33.Sin + 0.59 * sinCos34.Sin + 0.01 * sinCos35.Sin;
 
-                d0 = 64.83 + 0.003 * t - 0.029 * Cos(j5) + 0.254 * Cos(j6) - 0.004 * Cos(j8);
+                d0 = 64.83 + 0.003 * t - 0.029 * sinCos33.Cos + 0.254 * sinCos34.Cos - 0.004 * sinCos35.Cos;
 
-                w = 259.51 + 21.5710715 * d + 0.061 * Sin(j5) - 0.533 * Sin(j6) - 0.009 * Sin(j8);
+                w = 259.51 + 21.5710715 * d + 0.061 * sinCos33.Sin - 0.533 * sinCos34.Sin - 0.009 * sinCos35.Sin;
             }
             else if (body_value == 505)
             {
-                a0 = 268.05 - 0.009 * t - 0.84 * Sin(j1) + 0.01 * Sin(2 * j1);
+                var sinCos36 = SinCos(j1);
+                a0 = 268.05 - 0.009 * t - 0.84 * sinCos36.Sin + 0.01 * Sin(2 * j1);
 
-                d0 = 64.49 + 0.003 * t - 0.36 * Cos(j1);
+                d0 = 64.49 + 0.003 * t - 0.36 * sinCos36.Cos;
 
-                w = 231.67 + 722.631456 * d + 0.76 * Sin(j1) - 0.01 * Sin(2 * j1);
+                w = 231.67 + 722.631456 * d + 0.76 * sinCos36.Sin - 0.01 * Sin(2 * j1);
             }
             else if (body_value == 514)
             {
-                a0 = 268.05 - 0.009 * t - 2.11 * Sin(j2) + 0.04 * Sin(2 * j2);
+                var sinCos37 = SinCos(j2);
+                var sinCos38 = SinCos(2 * j2);
+                a0 = 268.05 - 0.009 * t - 2.11 * sinCos37.Sin + 0.04 * sinCos38.Sin;
 
-                d0 = 64.49 + 0.003 * t - 0.91 * Cos(j2) + 0.01 * Cos(2 * j2);
+                d0 = 64.49 + 0.003 * t - 0.91 * sinCos37.Cos + 0.01 * sinCos38.Cos;
 
-                w = 8.56 + 533.70041 * d + 1.91 * Sin(j2) - 0.04 * Sin(2 * j2);
+                w = 8.56 + 533.70041 * d + 1.91 * sinCos37.Sin - 0.04 * sinCos38.Sin;
             }
             else if (body_value == 515)
             {
@@ -1278,11 +1316,12 @@ public unsafe partial class TestUtil
 
             if (body_value == 601)
             {
-                a0 = 40.66 - 0.036 * t + 13.56 * Sin(s3);
+                var sinCos39 = SinCos(s3);
+                a0 = 40.66 - 0.036 * t + 13.56 * sinCos39.Sin;
 
-                d0 = 83.52 - 0.004 * t - 1.53 * Cos(s3);
+                d0 = 83.52 - 0.004 * t - 1.53 * sinCos39.Cos;
 
-                w = 333.46 + 381.994555 * d - 13.48 * Sin(s3) - 44.85 * Sin(s5);
+                w = 333.46 + 381.994555 * d - 13.48 * sinCos39.Sin - 44.85 * Sin(s5);
             }
             else if (body_value == 602)
             {
@@ -1292,11 +1331,12 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 603)
             {
-                a0 = 40.66 - 0.036 * t + 9.66 * Sin(s4);
+                var sinCos40 = SinCos(s4);
+                a0 = 40.66 - 0.036 * t + 9.66 * sinCos40.Sin;
 
-                d0 = 83.52 - 0.004 * t - 1.09 * Cos(s4);
+                d0 = 83.52 - 0.004 * t - 1.09 * sinCos40.Cos;
 
-                w = 8.95 + 190.6979085 * d - 9.6 * Sin(s4) + 2.23 * Sin(s5);
+                w = 8.95 + 190.6979085 * d - 9.6 * sinCos40.Sin + 2.23 * Sin(s5);
             }
             else if (body_value == 604)
             {
@@ -1308,11 +1348,12 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 605)
             {
-                a0 = 40.38 - 0.036 * t + 3.1 * Sin(s6);
+                var sinCos41 = SinCos(s6);
+                a0 = 40.38 - 0.036 * t + 3.1 * sinCos41.Sin;
 
-                d0 = 83.55 - 0.004 * t - 0.35 * Cos(s6);
+                d0 = 83.55 - 0.004 * t - 0.35 * sinCos41.Cos;
 
-                w = 235.16 + 79.6900478 * d - 3.08 * Sin(s6);
+                w = 235.16 + 79.6900478 * d - 3.08 * sinCos41.Sin;
             }
             else if (body_value == 606)
             {
@@ -1336,19 +1377,23 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 610)
             {
-                a0 = 40.58 - 0.036 * t - 1.623 * Sin(s2) + 0.023 * Sin(2 * s2);
+                var sinCos42 = SinCos(s2);
+                var sinCos43 = SinCos(2 * s2);
+                a0 = 40.58 - 0.036 * t - 1.623 * sinCos42.Sin + 0.023 * sinCos43.Sin;
 
-                d0 = 83.52 - 0.004 * t - 0.183 * Cos(s2) + 0.001 * Cos(2 * s2);
+                d0 = 83.52 - 0.004 * t - 0.183 * sinCos42.Cos + 0.001 * sinCos43.Cos;
 
-                w = 58.83 + 518.2359876 * d + 1.613 * Sin(s2) - 0.023 * Sin(2 * s2);
+                w = 58.83 + 518.2359876 * d + 1.613 * sinCos42.Sin - 0.023 * sinCos43.Sin;
             }
             else if (body_value == 611)
             {
-                a0 = 40.58 - 0.036 * t - 3.153 * Sin(s1) + 0.086 * Sin(2 * s1);
+                var sinCos44 = SinCos(s1);
+                var sinCos45 = SinCos(2 * s1);
+                a0 = 40.58 - 0.036 * t - 3.153 * sinCos44.Sin + 0.086 * sinCos45.Sin;
 
-                d0 = 83.52 - 0.004 * t - 0.356 * Cos(s1) + 0.005 * Cos(2 * s1);
+                d0 = 83.52 - 0.004 * t - 0.356 * sinCos44.Cos + 0.005 * sinCos45.Cos;
 
-                w = 293.87 + 518.4907239 * d + 3.133 * Sin(s1) - 0.086 * Sin(2 * s1);
+                w = 293.87 + 518.4907239 * d + 3.133 * sinCos44.Sin - 0.086 * sinCos45.Sin;
             }
             else if (body_value == 612)
             {
@@ -1425,123 +1470,139 @@ public unsafe partial class TestUtil
 
             if (body_value == 701)
             {
-                a0 = 257.43 + 0.29 * Sin(u13);
+                var sinCos46 = SinCos(u13);
+                a0 = 257.43 + 0.29 * sinCos46.Sin;
 
-                d0 = -15.1 + 0.28 * Cos(u13);
+                d0 = -15.1 + 0.28 * sinCos46.Cos;
 
-                w = 156.22 - 142.8356681 * d + 0.05 * Sin(u12) + 0.08 * Sin(u13);
+                w = 156.22 - 142.8356681 * d + 0.05 * Sin(u12) + 0.08 * sinCos46.Sin;
             }
             else if (body_value == 702)
             {
-                a0 = 257.43 + 0.21 * Sin(u14);
+                var sinCos47 = SinCos(u14);
+                a0 = 257.43 + 0.21 * sinCos47.Sin;
 
-                d0 = -15.1 + 0.2 * Cos(u14);
+                d0 = -15.1 + 0.2 * sinCos47.Cos;
 
-                w = 108.05 - 86.8688923 * d - 0.09 * Sin(u12) + 0.06 * Sin(u14);
+                w = 108.05 - 86.8688923 * d - 0.09 * Sin(u12) + 0.06 * sinCos47.Sin;
             }
             else if (body_value == 703)
             {
-                a0 = 257.43 + 0.29 * Sin(u15);
+                var sinCos48 = SinCos(u15);
+                a0 = 257.43 + 0.29 * sinCos48.Sin;
 
-                d0 = -15.1 + 0.28 * Cos(u15);
+                d0 = -15.1 + 0.28 * sinCos48.Cos;
 
-                w = 77.74 - 41.3514316 * d + 0.08 * Sin(u15);
+                w = 77.74 - 41.3514316 * d + 0.08 * sinCos48.Sin;
             }
             else if (body_value == 704)
             {
-                a0 = 257.43 + 0.16 * Sin(u16);
+                var sinCos49 = SinCos(u16);
+                a0 = 257.43 + 0.16 * sinCos49.Sin;
 
-                d0 = -15.1 + 0.16 * Cos(u16);
+                d0 = -15.1 + 0.16 * sinCos49.Cos;
 
-                w = 6.77 - 26.7394932 * d + 0.04 * Sin(u16);
+                w = 6.77 - 26.7394932 * d + 0.04 * sinCos49.Sin;
             }
             else if (body_value == 705)
             {
-                a0 = 257.43 + 4.41 * Sin(u11) - 0.04 * Sin(2 * u11);
+                var sinCos50 = SinCos(u11);
+                var sinCos51 = SinCos(2 * u11);
+                a0 = 257.43 + 4.41 * sinCos50.Sin - 0.04 * sinCos51.Sin;
 
-                d0 = -15.08 + 4.25 * Cos(u11) - 0.02 * Cos(2 * u11);
+                d0 = -15.08 + 4.25 * sinCos50.Cos - 0.02 * sinCos51.Cos;
 
-                w = 30.7 - 254.6906892 * d - 1.27 * Sin(u12) + 0.15 * Sin(2 * u12) + 1.15 * Sin(u11) - 0.09 * Sin(2 * u11);
+                w = 30.7 - 254.6906892 * d - 1.27 * Sin(u12) + 0.15 * Sin(2 * u12) + 1.15 * sinCos50.Sin - 0.09 * sinCos51.Sin;
             }
             else if (body_value == 706)
             {
-                a0 = 257.31 - 0.15 * Sin(u1);
+                var sinCos52 = SinCos(u1);
+                a0 = 257.31 - 0.15 * sinCos52.Sin;
 
-                d0 = -15.18 + 0.14 * Cos(u1);
+                d0 = -15.18 + 0.14 * sinCos52.Cos;
 
-                w = 127.69 - 1074.520573 * d - 0.04 * Sin(u1);
+                w = 127.69 - 1074.520573 * d - 0.04 * sinCos52.Sin;
             }
             else if (body_value == 707)
             {
-                a0 = 257.31 - 0.09 * Sin(u2);
+                var sinCos53 = SinCos(u2);
+                a0 = 257.31 - 0.09 * sinCos53.Sin;
 
-                d0 = -15.18 + 0.09 * Cos(u2);
+                d0 = -15.18 + 0.09 * sinCos53.Cos;
 
-                w = 130.35 - 956.406815 * d - 0.03 * Sin(u2);
+                w = 130.35 - 956.406815 * d - 0.03 * sinCos53.Sin;
             }
             else if (body_value == 708)
             {
-                a0 = 257.31 - 0.16 * Sin(u3);
+                var sinCos54 = SinCos(u3);
+                a0 = 257.31 - 0.16 * sinCos54.Sin;
 
-                d0 = -15.18 + 0.16 * Cos(u3);
+                d0 = -15.18 + 0.16 * sinCos54.Cos;
 
-                w = 105.46 - 828.391476 * d - 0.04 * Sin(u3);
+                w = 105.46 - 828.391476 * d - 0.04 * sinCos54.Sin;
             }
             else if (body_value == 709)
             {
-                a0 = 257.31 - 0.04 * Sin(u4);
+                var sinCos55 = SinCos(u4);
+                a0 = 257.31 - 0.04 * sinCos55.Sin;
 
-                d0 = -15.18 + 0.04 * Cos(u4);
+                d0 = -15.18 + 0.04 * sinCos55.Cos;
 
-                w = 59.16 - 776.581632 * d - 0.01 * Sin(u4);
+                w = 59.16 - 776.581632 * d - 0.01 * sinCos55.Sin;
             }
             else if (body_value == 710)
             {
-                a0 = 257.31 - 0.17 * Sin(u5);
+                var sinCos56 = SinCos(u5);
+                a0 = 257.31 - 0.17 * sinCos56.Sin;
 
-                d0 = -15.18 + 0.16 * Cos(u5);
+                d0 = -15.18 + 0.16 * sinCos56.Cos;
 
-                w = 95.08 - 760.053169 * d - 0.04 * Sin(u5);
+                w = 95.08 - 760.053169 * d - 0.04 * sinCos56.Sin;
             }
             else if (body_value == 711)
             {
-                a0 = 257.31 - 0.06 * Sin(u6);
+                var sinCos57 = SinCos(u6);
+                a0 = 257.31 - 0.06 * sinCos57.Sin;
 
-                d0 = -15.18 + 0.06 * Cos(u6);
+                d0 = -15.18 + 0.06 * sinCos57.Cos;
 
-                w = 302.56 - 730.125366 * d - 0.02 * Sin(u6);
+                w = 302.56 - 730.125366 * d - 0.02 * sinCos57.Sin;
             }
             else if (body_value == 712)
             {
-                a0 = 257.31 - 0.09 * Sin(u7);
+                var sinCos58 = SinCos(u7);
+                a0 = 257.31 - 0.09 * sinCos58.Sin;
 
-                d0 = -15.18 + 0.09 * Cos(u7);
+                d0 = -15.18 + 0.09 * sinCos58.Cos;
 
-                w = 25.03 - 701.486587 * d - 0.02 * Sin(u7);
+                w = 25.03 - 701.486587 * d - 0.02 * sinCos58.Sin;
             }
             else if (body_value == 713)
             {
-                a0 = 257.31 - 0.29 * Sin(u8);
+                var sinCos59 = SinCos(u8);
+                a0 = 257.31 - 0.29 * sinCos59.Sin;
 
-                d0 = -15.18 + 0.28 * Cos(u8);
+                d0 = -15.18 + 0.28 * sinCos59.Cos;
 
-                w = 314.9 - 644.631126 * d - 0.08 * Sin(u8);
+                w = 314.9 - 644.631126 * d - 0.08 * sinCos59.Sin;
             }
             else if (body_value == 714)
             {
-                a0 = 257.31 - 0.03 * Sin(u9);
+                var sinCos60 = SinCos(u9);
+                a0 = 257.31 - 0.03 * sinCos60.Sin;
 
-                d0 = -15.18 + 0.03 * Cos(u9);
+                d0 = -15.18 + 0.03 * sinCos60.Cos;
 
-                w = 297.46 - 577.362817 * d - 0.01 * Sin(u9);
+                w = 297.46 - 577.362817 * d - 0.01 * sinCos60.Sin;
             }
             else if (body_value == 715)
             {
-                a0 = 257.31 - 0.33 * Sin(u10);
+                var sinCos61 = SinCos(u10);
+                a0 = 257.31 - 0.33 * sinCos61.Sin;
 
-                d0 = -15.18 + 0.31 * Cos(u10);
+                d0 = -15.18 + 0.31 * sinCos61.Cos;
 
-                w = 91.24 - 472.545069 * d - 0.09 * Sin(u10);
+                w = 91.24 - 472.545069 * d - 0.09 * sinCos61.Sin;
             }
             else
             {
@@ -1566,59 +1627,79 @@ public unsafe partial class TestUtil
 
             if (body_value == 801)
             {
-                a0 = 299.36 - 32.35 * Sin(n7) - 6.28 * Sin(2 * n7) - 2.08 * Sin(3 * n7) - 0.74 * Sin(4 * n7) - 0.28 * Sin(5 * n7) - 0.11 * Sin(6 * n7) - 0.07 * Sin(7 * n7) - 0.02 * Sin(8 * n7) - 0.01 * Sin(9 * n7);
+                var sinCos62 = SinCos(n7);
+                var sinCos63 = SinCos(2 * n7);
+                var sinCos64 = SinCos(3 * n7);
+                var sinCos65 = SinCos(4 * n7);
+                var sinCos66 = SinCos(5 * n7);
+                var sinCos67 = SinCos(6 * n7);
+                var sinCos68 = SinCos(7 * n7);
+                a0 = 299.36 - 32.35 * sinCos62.Sin - 6.28 * sinCos63.Sin - 2.08 * sinCos64.Sin - 0.74 * sinCos65.Sin - 0.28 * sinCos66.Sin - 0.11 * sinCos67.Sin - 0.07 * sinCos68.Sin - 0.02 * Sin(8 * n7) - 0.01 * Sin(9 * n7);
 
-                d0 = 41.17 + 22.55 * Cos(n7) + 2.1 * Cos(2 * n7) + 0.55 * Cos(3 * n7) + 0.16 * Cos(4 * n7) + 0.05 * Cos(5 * n7) + 0.02 * Cos(6 * n7) + 0.01 * Cos(7 * n7);
+                d0 = 41.17 + 22.55 * sinCos62.Cos + 2.1 * sinCos63.Cos + 0.55 * sinCos64.Cos + 0.16 * sinCos65.Cos + 0.05 * sinCos66.Cos + 0.02 * sinCos67.Cos + 0.01 * sinCos68.Cos;
 
-                w = 296.53 - 61.2572637 * d + 22.25 * Sin(n7) + 6.73 * Sin(2 * n7) + 2.05 * Sin(3 * n7) + 0.74 * Sin(4 * n7) + 0.28 * Sin(5 * n7) + 0.11 * Sin(6 * n7) + 0.05 * Sin(7 * n7) + 0.02 * Sin(8 * n7) + 0.01 * Sin(9 * n7);
+                w = 296.53 - 61.2572637 * d + 22.25 * sinCos62.Sin + 6.73 * sinCos63.Sin + 2.05 * sinCos64.Sin + 0.74 * sinCos65.Sin + 0.28 * sinCos66.Sin + 0.11 * sinCos67.Sin + 0.05 * sinCos68.Sin + 0.02 * Sin(8 * n7) + 0.01 * Sin(9 * n7);
             }
             else if (body_value == 803)
             {
-                a0 = 299.36 + 0.7 * Sin(n) - 6.49 * Sin(n1) + 0.25 * Sin(2 * n1);
+                var sinCos69 = SinCos(n);
+                var sinCos70 = SinCos(n1);
+                var sinCos71 = SinCos(2 * n1);
+                a0 = 299.36 + 0.7 * sinCos69.Sin - 6.49 * sinCos70.Sin + 0.25 * sinCos71.Sin;
 
-                d0 = 43.36 - 0.51 * Cos(n) - 4.75 * Cos(n1) + 0.09 * Cos(2 * n1);
+                d0 = 43.36 - 0.51 * sinCos69.Cos - 4.75 * sinCos70.Cos + 0.09 * sinCos71.Cos;
 
-                w = 254.06 + 1222.8441209 * d - 0.48 * Sin(n) + 4.4 * Sin(n1) - 0.27 * Sin(2 * n1);
+                w = 254.06 + 1222.8441209 * d - 0.48 * sinCos69.Sin + 4.4 * sinCos70.Sin - 0.27 * sinCos71.Sin;
             }
             else if (body_value == 804)
             {
-                a0 = 299.36 + 0.7 * Sin(n) - 0.28 * Sin(n2);
+                var sinCos72 = SinCos(n);
+                var sinCos73 = SinCos(n2);
+                a0 = 299.36 + 0.7 * sinCos72.Sin - 0.28 * sinCos73.Sin;
 
-                d0 = 43.45 - 0.51 * Cos(n) - 0.21 * Cos(n2);
+                d0 = 43.45 - 0.51 * sinCos72.Cos - 0.21 * sinCos73.Cos;
 
-                w = 102.06 + 1155.7555612 * d - 0.48 * Sin(n) + 0.19 * Sin(n2);
+                w = 102.06 + 1155.7555612 * d - 0.48 * sinCos72.Sin + 0.19 * sinCos73.Sin;
             }
             else if (body_value == 805)
             {
-                a0 = 299.36 + 0.7 * Sin(n) - 0.09 * Sin(n3);
+                var sinCos74 = SinCos(n);
+                var sinCos75 = SinCos(n3);
+                a0 = 299.36 + 0.7 * sinCos74.Sin - 0.09 * sinCos75.Sin;
 
-                d0 = 43.45 - 0.51 * Cos(n) - 0.07 * Cos(n3);
+                d0 = 43.45 - 0.51 * sinCos74.Cos - 0.07 * sinCos75.Cos;
 
-                w = 306.51 + 1075.7341562 * d - 0.49 * Sin(n) + 0.06 * Sin(n3);
+                w = 306.51 + 1075.7341562 * d - 0.49 * sinCos74.Sin + 0.06 * sinCos75.Sin;
             }
             else if (body_value == 806)
             {
-                a0 = 299.36 + 0.7 * Sin(n) - 0.07 * Sin(n4);
+                var sinCos76 = SinCos(n);
+                var sinCos77 = SinCos(n4);
+                a0 = 299.36 + 0.7 * sinCos76.Sin - 0.07 * sinCos77.Sin;
 
-                d0 = 43.43 - 0.51 * Cos(n) - 0.05 * Cos(n4);
+                d0 = 43.43 - 0.51 * sinCos76.Cos - 0.05 * sinCos77.Cos;
 
-                w = 258.09 + 839.6597686 * d - 0.48 * Sin(n) + 0.05 * Sin(n4);
+                w = 258.09 + 839.6597686 * d - 0.48 * sinCos76.Sin + 0.05 * sinCos77.Sin;
             }
             else if (body_value == 807)
             {
-                a0 = 299.36 + 0.7 * Sin(n) - 0.27 * Sin(n5);
+                var sinCos78 = SinCos(n);
+                var sinCos79 = SinCos(n5);
+                a0 = 299.36 + 0.7 * sinCos78.Sin - 0.27 * sinCos79.Sin;
 
-                d0 = 43.41 - 0.51 * Cos(n) - 0.2 * Cos(n5);
+                d0 = 43.41 - 0.51 * sinCos78.Cos - 0.2 * sinCos79.Cos;
 
-                w = 179.41 + 649.053447 * d - 0.48 * Sin(n) + 0.19 * Sin(n5);
+                w = 179.41 + 649.053447 * d - 0.48 * sinCos78.Sin + 0.19 * sinCos79.Sin;
             }
             else if (body_value == 808)
             {
-                a0 = 299.27 + 0.7 * Sin(n) - 0.05 * Sin(n6);
+                var sinCos80 = SinCos(n);
+                var sinCos81 = SinCos(n6);
+                a0 = 299.27 + 0.7 * sinCos80.Sin - 0.05 * sinCos81.Sin;
 
-                d0 = 42.91 - 0.51 * Cos(n) - 0.04 * Cos(n6);
+                d0 = 42.91 - 0.51 * sinCos80.Cos - 0.04 * sinCos81.Cos;
 
-                w = 93.38 + 320.7654228 * d - 0.48 * Sin(n) + 0.04 * Sin(n6);
+                w = 93.38 + 320.7654228 * d - 0.48 * sinCos80.Sin + 0.04 * sinCos81.Sin;
             }
             else
             {

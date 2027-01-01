@@ -343,8 +343,9 @@ public unsafe partial class TSpiceMain
             //
             z = Math.Sqrt(x);
 
-            xc0 = Cos(z);
-            xc1 = Sin(z) / z;
+            var sinCos = SinCos(z);
+            xc0 = sinCos.Cos;
+            xc1 = sinCos.Sin / z;
             xc2 = (1.0 - xc0) / x;
             xc3 = (1.0 - xc1) / x;
 
@@ -381,8 +382,9 @@ public unsafe partial class TSpiceMain
             // Generate expected results.
             //
             z = Math.Sqrt(x);
-            xc0 = Cos(z);
-            xc1 = Sin(z) / z;
+            var sinCos2 = SinCos(z);
+            xc0 = sinCos2.Cos;
+            xc1 = sinCos2.Sin / z;
 
             _TestUtil._CHCKSD_core(__text + 372576 /* "C0" */, 2, &c0, __text + 3440 /* "~/" */, 2, &xc0, Arg(&__d1, tight), ok);
             _TestUtil._CHCKSD_core(__text + 372584 /* "C1" */, 2, &c1, __text + 3440 /* "~/" */, 2, &xc1, Arg(&__d1, tight), ok);

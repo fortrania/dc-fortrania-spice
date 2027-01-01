@@ -229,18 +229,21 @@ public unsafe partial class TSpiceMain
         quats[2] = 0.0;
         quats[3] = 0.0;
 
-        quats[4] = Cos(0.1);
-        quats[5] = Sin(0.1);
+        var sinCos = SinCos(0.1);
+        quats[4] = sinCos.Cos;
+        quats[5] = sinCos.Sin;
         quats[6] = 0.0;
         quats[7] = 0.0;
 
-        quats[8] = Cos(0.15);
-        quats[9] = Sin(0.15);
+        var sinCos2 = SinCos(0.15);
+        quats[8] = sinCos2.Cos;
+        quats[9] = sinCos2.Sin;
         quats[10] = 0.0;
         quats[11] = 0.0;
 
-        quats[12] = Cos(0.25);
-        quats[13] = Sin(0.25);
+        var sinCos3 = SinCos(0.25);
+        quats[12] = sinCos3.Cos;
+        quats[13] = sinCos3.Sin;
         quats[14] = 0.0;
         quats[15] = 0.0;
 

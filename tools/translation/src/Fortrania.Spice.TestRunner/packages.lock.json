@@ -22,21 +22,21 @@
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.338, )"
+          "Fortrania.Runtime": "[0.1.0-ci.339, )"
         }
       },
       "fortrania.spice.toolkit.tspice": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.338, )",
+          "Fortrania.Runtime": "[0.1.0-ci.339, )",
           "Fortrania.Spice.Toolkit": "[67.0.0-dev, )"
         }
       },
       "Fortrania.Runtime": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.338, )",
-        "resolved": "0.1.0-ci.338",
-        "contentHash": "B6RomR4jWFApDpPps6WmRxsH/XdVxaUDTrBLNNg66vHhtt8N6CL/B92a1251A7LvL2YYPOVaAZ002hCkky0TpA==",
+        "requested": "[0.1.0-ci.339, )",
+        "resolved": "0.1.0-ci.339",
+        "contentHash": "AaPfnSTEIxPBKZTlJg7YtBM1b4spmuDeMMLRa2zFQ4FFE6JzkVNdmHiu4+NUiZG4gWyd0tIxbWO4z8Em909Z0w==",
         "dependencies": {
           "Dracocephalum.Numerics": "0.1.0-ci.25"
         }

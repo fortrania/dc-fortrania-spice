@@ -408,12 +408,15 @@ public unsafe partial class SpiceLib
         // First construct the orthonormal basis vectors that span the orbit
         // plane.
         //
-        cosi = Cos(inc);
-        sini = Sin(inc);
-        cosn = Cos(lnode);
-        sinn = Sin(lnode);
-        cosw = Cos(argp);
-        sinw = Sin(argp);
+        var sinCos = SinCos(inc);
+        cosi = sinCos.Cos;
+        sini = sinCos.Sin;
+        var sinCos2 = SinCos(lnode);
+        cosn = sinCos2.Cos;
+        sinn = sinCos2.Sin;
+        var sinCos3 = SinCos(argp);
+        cosw = sinCos3.Cos;
+        sinw = sinCos3.Sin;
 
         snci = sinn * cosi;
         cnci = cosn * cosi;

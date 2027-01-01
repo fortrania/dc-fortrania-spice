@@ -1175,8 +1175,9 @@ public unsafe partial class SpiceLib
             // Compute all of the intermediate items needed.
             // First, the inclination dependent constants.
             //
-            cosio_value = Cos(xincl_value);
-            sinio_value = Sin(xincl_value);
+            var sinCos = SinCos(xincl_value);
+            cosio_value = sinCos.Cos;
+            sinio_value = sinCos.Sin;
             theta2_value = cosio_value * cosio_value;
 
             theta4_value = theta2_value * theta2_value;
@@ -1404,8 +1405,9 @@ public unsafe partial class SpiceLib
         //
         temp_value = 1.0 / (a_value * (1.0 - e_value * e_value));
         aynl_value = temp_value * aycof_value;
-        ayn_value = e_value * Sin(omega_value) + aynl_value;
-        axn_value = e_value * Cos(omega_value);
+        var sinCos2 = SinCos(omega_value);
+        ayn_value = e_value * sinCos2.Sin + aynl_value;
+        axn_value = e_value * sinCos2.Cos;
 
         xll_value = temp_value * xlcof_value * axn_value;
         xlt_value = xl_value + xll_value;
@@ -1824,7 +1826,8 @@ public unsafe partial class SpiceLib
                 return;
             }
 
-            epwnxt_value = capu_value - axn_value * Sin(epw_value) + ayn_value * Cos(epw_value);
+            var sinCos3 = SinCos(epw_value);
+            epwnxt_value = capu_value - axn_value * sinCos3.Sin + ayn_value * sinCos3.Cos;
             est_value = mov1m_value * Math.Abs(epwnxt_value - epw_value);
             epw_value = epwnxt_value;
         }
@@ -1846,8 +1849,9 @@ public unsafe partial class SpiceLib
             //
             for (i_value = 1; i_value <= 5; i_value += 1)
             {
-                sinepw_value = Sin(epw_value);
-                cosepw_value = Cos(epw_value);
+                var sinCos4 = SinCos(epw_value);
+                sinepw_value = sinCos4.Sin;
+                cosepw_value = sinCos4.Cos;
 
                 f_value = epw_value - capu_value - axn_value * sinepw_value + ayn_value * cosepw_value;
                 fprime_value = 1.0 - axn_value * cosepw_value - ayn_value * sinepw_value;
@@ -1883,8 +1887,9 @@ public unsafe partial class SpiceLib
         // or subtracting it from EPW.
         //
 
-        sinepw_value = Sin(epw_value);
-        cosepw_value = Cos(epw_value);
+        var sinCos5 = SinCos(epw_value);
+        sinepw_value = sinCos5.Sin;
+        cosepw_value = sinCos5.Cos;
 
         f_value = epw_value - capu_value - axn_value * sinepw_value + ayn_value * cosepw_value;
         epsiln_value = Math.Max(Math.Abs(f_value), epsiln_value);
@@ -1904,7 +1909,8 @@ public unsafe partial class SpiceLib
             while (f_value > 0 && *lower != *upper)
             {
                 epw_value = epw_value - epsiln_value;
-                f_value = epw_value - capu_value - axn_value * Sin(epw_value) + ayn_value * Cos(epw_value);
+                var sinCos6 = SinCos(epw_value);
+                f_value = epw_value - capu_value - axn_value * sinCos6.Sin + ayn_value * sinCos6.Cos;
                 epsiln_value = epsiln_value * 2.0;
             }
 
@@ -1926,7 +1932,8 @@ public unsafe partial class SpiceLib
             while (f_value < 0 && *lower != *upper)
             {
                 epw_value = epw_value + epsiln_value;
-                f_value = epw_value - capu_value - axn_value * Sin(epw_value) + ayn_value * Cos(epw_value);
+                var sinCos7 = SinCos(epw_value);
+                f_value = epw_value - capu_value - axn_value * sinCos7.Sin + ayn_value * sinCos7.Cos;
                 epsiln_value = epsiln_value * 2.0;
             }
 
@@ -1969,7 +1976,8 @@ public unsafe partial class SpiceLib
             }
             else
             {
-                f_value = epw_value - capu_value - axn_value * Sin(epw_value) + ayn_value * Cos(epw_value);
+                var sinCos8 = SinCos(epw_value);
+                f_value = epw_value - capu_value - axn_value * sinCos8.Sin + ayn_value * sinCos8.Cos;
 
                 if (f_value > 0)
                 {
@@ -1993,8 +2001,9 @@ public unsafe partial class SpiceLib
         // Short period preliminary quantities
         //
 
-        sinepw_value = Sin(epw_value);
-        cosepw_value = Cos(epw_value);
+        var sinCos9 = SinCos(epw_value);
+        sinepw_value = sinCos9.Sin;
+        cosepw_value = sinCos9.Cos;
 
         temp3_value = axn_value * sinepw_value;
         temp4_value = ayn_value * cosepw_value;
@@ -2056,14 +2065,17 @@ public unsafe partial class SpiceLib
         //
         // Orientation vectors
         //
-        sinuk_value = Sin(uk_value);
-        cosuk_value = Cos(uk_value);
+        var sinCos10 = SinCos(uk_value);
+        sinuk_value = sinCos10.Sin;
+        cosuk_value = sinCos10.Cos;
 
-        sinik_value = Sin(xinck_value);
-        cosik_value = Cos(xinck_value);
+        var sinCos11 = SinCos(xinck_value);
+        sinik_value = sinCos11.Sin;
+        cosik_value = sinCos11.Cos;
 
-        sinnok_value = Sin(xnodek_value);
-        cosnok_value = Cos(xnodek_value);
+        var sinCos12 = SinCos(xnodek_value);
+        sinnok_value = sinCos12.Sin;
+        cosnok_value = sinCos12.Cos;
 
         xmx_value = -(sinnok_value * cosik_value);
         xmy_value = cosnok_value * cosik_value;

@@ -476,11 +476,13 @@ public unsafe partial class SpiceLib
         // Form the transformation from planetary equator to the inertial
         // reference frame.
         //
-        sa = Sin(rapol_value);
-        ca = Cos(rapol_value);
+        var sinCos = SinCos(rapol_value);
+        sa = sinCos.Sin;
+        ca = sinCos.Cos;
 
-        sd = Sin(decpol_value);
-        cd = Cos(decpol_value);
+        var sinCos2 = SinCos(decpol_value);
+        sd = sinCos2.Sin;
+        cd = sinCos2.Cos;
 
         trans[0] = -sa;
         trans[3] = -(ca * sd);
@@ -544,8 +546,9 @@ public unsafe partial class SpiceLib
         dlpdt = eqel[6];
         dlp = dt * dlpdt;
 
-        can = Cos(dlp);
-        san = Sin(dlp);
+        var sinCos3 = SinCos(dlp);
+        can = sinCos3.Cos;
+        san = sinCos3.Sin;
 
         h = eqel[1] * can + eqel[2] * san;
         k = eqel[2] * can - eqel[1] * san;
@@ -575,8 +578,9 @@ public unsafe partial class SpiceLib
         nodedt = eqel[8];
         node = dt * nodedt;
 
-        cn = Cos(node);
-        sn = Sin(node);
+        var sinCos4 = SinCos(node);
+        cn = sinCos4.Cos;
+        sn = sinCos4.Sin;
 
         p = eqel[4] * cn + eqel[5] * sn;
         q = eqel[5] * cn - eqel[4] * sn;
@@ -622,8 +626,9 @@ public unsafe partial class SpiceLib
         //
         // Trigonometric functions of the eccentric longitude
         //
-        sf = Sin(eecan);
-        cf = Cos(eecan);
+        var sinCos5 = SinCos(eecan);
+        sf = sinCos5.Sin;
+        cf = sinCos5.Cos;
 
         //
         // Position in the orbit plane

@@ -539,10 +539,12 @@ public unsafe partial class SpiceLib
         // coordinates of a point with altitude 0 but the same geodetic
         // latitude and longitude as the input point.
         //
-        cphi = Cos(lat_value);
-        sphi = Sin(lat_value);
-        clmbda = Cos(lon_value);
-        slmbda = Sin(lon_value);
+        var sinCos = SinCos(lat_value);
+        cphi = sinCos.Cos;
+        sphi = sinCos.Sin;
+        var sinCos2 = SinCos(lon_value);
+        clmbda = sinCos2.Cos;
+        slmbda = sinCos2.Sin;
 
         big = Math.Max(Math.Abs(re_value * cphi), Math.Abs(rp * sphi));
 

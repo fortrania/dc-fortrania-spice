@@ -112,7 +112,8 @@ public unsafe partial class TSpiceMain
             //
             // This is the derivative of (X**2)*SIN(X).
             //
-            *value = 2 * et_value * Sin(et_value) + (et_value * et_value) * Cos(et_value);
+            var sinCos = SinCos(et_value);
+            *value = 2 * et_value * sinCos.Sin + (et_value * et_value) * sinCos.Cos;
         }
         else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
@@ -120,7 +121,8 @@ public unsafe partial class TSpiceMain
             // This is the 2nd derivative of (X**2)*SIN(X).
             //
             //
-            *value = 2 * Sin(et_value) + 2 * et_value * Cos(et_value) + 2 * et_value * Cos(et_value) + et_value * et_value * (-Sin(et_value));
+            var sinCos2 = SinCos(et_value);
+            *value = 2 * sinCos2.Sin + 2 * et_value * sinCos2.Cos + 2 * et_value * sinCos2.Cos + et_value * et_value * (-sinCos2.Sin);
         }
         else
         {
@@ -185,14 +187,16 @@ public unsafe partial class TSpiceMain
             //
             // This is the derivative of (X**2)*SIN(X)
             //
-            fval = 2 * et_value * Sin(et_value) + (et_value * et_value) * Cos(et_value);
+            var sinCos = SinCos(et_value);
+            fval = 2 * et_value * sinCos.Sin + (et_value * et_value) * sinCos.Cos;
         }
         else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X)
             //
-            fval = 2 * Sin(et_value) + 2 * et_value * Cos(et_value) + 2 * et_value * Cos(et_value) + et_value * et_value * (-Sin(et_value));
+            var sinCos2 = SinCos(et_value);
+            fval = 2 * sinCos2.Sin + 2 * et_value * sinCos2.Cos + 2 * et_value * sinCos2.Cos + et_value * et_value * (-sinCos2.Sin);
         }
         else
         {
@@ -234,7 +238,8 @@ public unsafe partial class TSpiceMain
         }
         else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
-            dfval = (2 * et_value * Sin(et_value)) + ((et_value * et_value) * Cos(et_value));
+            var sinCos = SinCos(et_value);
+            dfval = (2 * et_value * sinCos.Sin) + ((et_value * et_value) * sinCos.Cos);
         }
         else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
@@ -247,7 +252,8 @@ public unsafe partial class TSpiceMain
             //
             //    2*X*SIN(X) +  (X**2)*COS(X)
             //
-            dfval = (2 * Sin(et_value)) + (2 * et_value * Cos(et_value)) + (2 * et_value * Cos(et_value)) + (et_value * et_value * (-Sin(et_value)));
+            var sinCos2 = SinCos(et_value);
+            dfval = (2 * sinCos2.Sin) + (2 * et_value * sinCos2.Cos) + (2 * et_value * sinCos2.Cos) + (et_value * et_value * (-sinCos2.Sin));
         }
         else
         {

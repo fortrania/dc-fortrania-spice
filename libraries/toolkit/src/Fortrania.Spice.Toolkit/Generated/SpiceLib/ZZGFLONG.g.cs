@@ -1720,8 +1720,9 @@ public unsafe partial class SpiceLib
             // Note that if the original reference value is not in the
             // standard range, this presents no problem.
             //
-            cv = Cos(xrfval);
-            sv = Sin(xrfval);
+            var sinCos = SinCos(xrfval);
+            cv = sinCos.Cos;
+            sv = sinCos.Sin;
 
             //
             // Decide which proxy function to use.
@@ -2445,8 +2446,9 @@ public unsafe partial class SpiceLib
             //
             // We'll need the sine and cosine of the reference value.
             //
-            cv = Cos(xrfval);
-            sv = Sin(xrfval);
+            var sinCos2 = SinCos(xrfval);
+            cv = sinCos2.Cos;
+            sv = sinCos2.Sin;
 
             //
             // Determine the quadrant QUAD of the reference value.

@@ -522,8 +522,9 @@ public unsafe partial class SpiceLib
         // Convert to cylindrical coordinates, storing the results in
         // temporary variables.
         //
-        rr = radius_value * Sin(colat_value);
-        zz = radius_value * Cos(colat_value);
+        var sinCos = SinCos(colat_value);
+        rr = radius_value * sinCos.Sin;
+        zz = radius_value * sinCos.Cos;
 
         //
         // Move the results to the output variables.
