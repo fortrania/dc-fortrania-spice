@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int maxrow = 20;
         const int chr = 1;
-        const int maxval = 20;
+        const int maxval = 20 /* MAXENT */;
         const int ntabs = 6;
         const int ftsize = 20;
         const int sclkid = -9;

@@ -215,8 +215,8 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int btsize = 100;
         const int stsize = 10000;
-        const int dskdsz = 24;
-        const int dladsz = 8;
+        const int dskdsz = 24 /* ETMIDX */;
+        const int dladsz = 8 /* CSZIDX */;
         const int mnbtsz = 3;
         const int mnstsz = 6;
         const int nsites = 3;

@@ -339,20 +339,20 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int nkitem = 8;
-        const int ibufsz = 1000;
-        const int nivals = 10;
-        const int dbufsz = 320018;
+        const int nkitem = 8 /* SYSIDX */;
+        const int ibufsz = 1000 /* NIVALS * MXNCLK */;
+        const int nivals = 10 /* IXBOFF */;
+        const int dbufsz = 320018 /* (3 * MXCOEF) + (2 * MXPART) + (2 * MXNFLD) */;
         const int ixnfld = 1;
-        const int ixdlim = 2;
-        const int ixtsys = 3;
+        const int ixdlim = 2 /* IXNFLD + 1 */;
+        const int ixtsys = 3 /* IXDLIM + 1 */;
         const int tdb = 1;
-        const int ndp = 5;
+        const int ndp = 5 /* MODIDX */;
         const int cofidx = 1;
-        const int prsidx = 2;
-        const int preidx = 3;
-        const int ixncof = 4;
-        const int ixnprt = 5;
+        const int prsidx = 2 /* COFIDX + 1 */;
+        const int preidx = 3 /* PRSIDX + 1 */;
+        const int ixncof = 4 /* IXTSYS + 1 */;
+        const int ixnprt = 5 /* IXNCOF + 1 */;
         byte* __state = _state_ZZSCAD01;
         if (__state == null)
         {

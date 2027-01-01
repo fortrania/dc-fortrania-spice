@@ -431,10 +431,10 @@ public unsafe partial class SpiceLib
         const int size66 = 36;
         const int d3 = 3;
         const int d6 = 6;
-        const int ck = 3;
-        const int tk = 4;
+        const int ck = 3 /* PCK + 1 */;
+        const int tk = 4 /* CK + 1 */;
         const int size33 = 9;
-        const int pck = 2;
+        const int pck = 2 /* INERTL + 1 */;
         const int j2code = 1;
         const int inertl = 1;
         byte* __state = _state_ZZSWFXFM;

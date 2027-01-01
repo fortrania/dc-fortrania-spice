@@ -213,7 +213,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int n = 3;
         const int seed0 = 19920810;
-        const int ne = 9;
+        const int ne = 9 /* N * N */;
         const double vtight = 1E-15;
         const double tight = 1E-14;
         int i = 0;

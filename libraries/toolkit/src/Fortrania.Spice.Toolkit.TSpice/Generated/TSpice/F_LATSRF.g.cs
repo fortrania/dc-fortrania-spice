@@ -198,7 +198,7 @@ public unsafe partial class TSpiceMain
         const double vtight = 1E-14;
         const int latsys = 1;
         const int nsypar = 10;
-        const int ixplat = 11;
+        const int ixplat = 11 /* IXVTLS + 1 */;
         byte* __state = _state_F_LATSRF;
         if (__state == null)
         {

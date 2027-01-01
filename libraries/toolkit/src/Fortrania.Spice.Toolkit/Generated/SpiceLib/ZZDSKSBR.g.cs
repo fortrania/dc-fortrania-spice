@@ -293,8 +293,8 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int dskdsz = 24;
-        const int dladsz = 8;
+        const int dskdsz = 24 /* ETMIDX */;
+        const int dladsz = 8 /* CSZIDX */;
         int avail = 0;
         int i = 0;
         int j = 0;

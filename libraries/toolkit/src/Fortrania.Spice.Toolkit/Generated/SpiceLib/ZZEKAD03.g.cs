@@ -199,7 +199,7 @@ public unsafe partial class SpiceLib
         const int itrue = 1;
         const int ifalse = -1;
         const int dptbas = 2;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int cpsize = 1014;
         const int encsiz = 5;
         const int chr = 1;

@@ -171,7 +171,7 @@ public unsafe partial class SpiceLib
         const int cdoff = 24;
         const int cdscsz = 11;
         const int clsidx = 1;
-        const int metidx = 10;
+        const int metidx = 10 /* ORDIDX + 1 */;
         const int mdsz07 = 2;
         const int mdsz08 = 2;
         const int mdsz09 = 2;

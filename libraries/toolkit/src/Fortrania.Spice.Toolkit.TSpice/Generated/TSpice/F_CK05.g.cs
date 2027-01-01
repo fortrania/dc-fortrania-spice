@@ -186,7 +186,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int bign = 200;
-        const int c05tp1 = 1;
+        const int c05tp1 = 1 /* C05TP0 + 1 */;
         const double tight = 1E-14;
         byte* __state = _state_F_CK05;
         if (__state == null)

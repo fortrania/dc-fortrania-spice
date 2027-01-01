@@ -373,7 +373,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int kwnv = 1;
-        const int kwnp = 2;
+        const int kwnp = 2 /* KWNV + 1 */;
         int n = 0;
         int __i1 = 0;
         int __i2 = 0;

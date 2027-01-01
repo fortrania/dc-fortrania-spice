@@ -270,8 +270,8 @@ public unsafe partial class Support
 
 
         byte* __text = _textBlock;
-        const int nlines = 51;
-        const int ptrsiz = 804;
+        const int nlines = 51 /* MAXCHR / MAXL + 1 */;
+        const int ptrsiz = 804 /* MAXN * 4 + 4 */;
         const int maxn = 200;
         const int nres = 12;
         byte* __state = _state_STRAN;

@@ -246,11 +246,11 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int mw = 40000;
+        const int mw = 40000 /* MAXWIN */;
         const int nlnsys = 7;
         const double cnvtol = 1E-06;
-        const int nw = 15;
-        const double timtol = 1E-06;
+        const int nw = 15 /* NWMAX */;
+        const double timtol = 1E-06 /* 1 * CNVTOL */;
         byte* __state = _state_F_ZZGFLNG3;
         if (__state == null)
         {

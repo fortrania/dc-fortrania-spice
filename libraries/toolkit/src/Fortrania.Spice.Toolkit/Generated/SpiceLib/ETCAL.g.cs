@@ -402,9 +402,9 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int dp400y = 146097;
-        const int dp100y = 36524;
-        const int dp4y = 1461;
+        const int dp400y = 146097 /* 365 * 400 + 97 */;
+        const int dp100y = 36524 /* 365 * 100 + 24 */;
+        const int dp4y = 1461 /* 365 * 4 + 1 */;
         const int dp1y = 365;
         byte* __state = _state_ETCAL;
         if (__state == null)

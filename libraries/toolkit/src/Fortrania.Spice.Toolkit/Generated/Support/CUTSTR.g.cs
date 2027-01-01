@@ -329,12 +329,12 @@ public unsafe partial class Support
 
         byte* __text = _textBlock;
         const int space = 1;
-        const int fail = 6;
-        const int finsh = 7;
-        const int pref = 2;
-        const int punc = 3;
-        const int quot = 4;
-        const int othr = 5;
+        const int fail = 6 /* OTHR + 1 */;
+        const int finsh = 7 /* FAIL + 1 */;
+        const int pref = 2 /* SPACE + 1 */;
+        const int punc = 3 /* PREF + 1 */;
+        const int quot = 4 /* PUNC + 1 */;
+        const int othr = 5 /* QUOT + 1 */;
         int a = 0;
         int b = 0;
         int blank = 0;

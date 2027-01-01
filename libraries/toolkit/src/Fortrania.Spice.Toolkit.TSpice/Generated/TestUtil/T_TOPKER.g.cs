@@ -259,8 +259,8 @@ public unsafe partial class TestUtil
         byte* __text = _textBlock;
         const int lmarg = 4;
         const int eqidx = 40;
-        const int validx = 43;
-        const int numidx = 45;
+        const int validx = 43 /* EQIDX + 3 */;
+        const int numidx = 45 /* VALIDX + 2 */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

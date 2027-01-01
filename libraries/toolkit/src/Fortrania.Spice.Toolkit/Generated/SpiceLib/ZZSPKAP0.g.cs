@@ -815,14 +815,14 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int nflags = 9;
-        const int ixcns = 5;
-        const int ixlt = 2;
-        const int ixlts = 3;
-        const int ixxlt = 6;
-        const int ixxlts = 7;
-        const int ixcn = 4;
-        const int ixxcn = 8;
-        const int ixxcns = 9;
+        const int ixcns = 5 /* IXCN + 1 */;
+        const int ixlt = 2 /* IXNONE + 1 */;
+        const int ixlts = 3 /* IXLT + 1 */;
+        const int ixxlt = 6 /* IXCNS + 1 */;
+        const int ixxlts = 7 /* IXXLT + 1 */;
+        const int ixcn = 4 /* IXLTS + 1 */;
+        const int ixxcn = 8 /* IXXLTS + 1 */;
+        const int ixxcns = 9 /* IXXCN + 1 */;
         byte* __state = _state_ZZSPKAP0;
         if (__state == null)
         {

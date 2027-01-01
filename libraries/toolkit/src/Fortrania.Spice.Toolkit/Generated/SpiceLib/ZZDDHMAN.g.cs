@@ -365,7 +365,7 @@ public unsafe partial class SpiceLib
         const int numamh = 4;
         const int numarc = 2;
         const int scrtch = 3;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         const int rsvunt = 2;
         const int @new = 4;
         const int read = 1;
@@ -1938,7 +1938,7 @@ public unsafe partial class SpiceLib
         const int write = 2;
         const int recl = 1024;
         const int read = 1;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         const int rsvunt = 2;
         const int scrunt = 1;
         byte* __state = _state_ZZDDHMAN;

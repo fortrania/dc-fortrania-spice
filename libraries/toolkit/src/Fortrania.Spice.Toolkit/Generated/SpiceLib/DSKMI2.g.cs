@@ -787,9 +787,9 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int maxvrt = 16000002;
-        const int maxplt = 32000000;
-        const int ixifix = 100007;
-        const int sicgrd = 8;
+        const int maxplt = 32000000 /* 2 * (MAXVRT - 2) */;
+        const int ixifix = 100007 /* MAXCGR + 7 */;
+        const int sicgrd = 8 /* SIVTNL + 1 */;
         const int maxcgr = 100000;
         int i = 0;
         int j = 0;

@@ -248,8 +248,8 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ifalse = -1;
-        const int tkid = 2;
-        const int tkdot = 9;
+        const int tkid = 2 /* TKKEY + 1 */;
+        const int tkdot = 9 /* TKCOMA + 1 */;
         byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {

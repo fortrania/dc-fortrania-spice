@@ -320,7 +320,7 @@ public unsafe partial class SpiceLib
         const int bufsiz = 1024;
         const int cbflen = 4;
         const int bcbpos = 1;
-        const int ecbpos = 4;
+        const int ecbpos = 4 /* CBFLEN */;
         byte* __locals = _region.Start + 264;
         if (_region.CurrentSource == BufferSource.Stack)
         {

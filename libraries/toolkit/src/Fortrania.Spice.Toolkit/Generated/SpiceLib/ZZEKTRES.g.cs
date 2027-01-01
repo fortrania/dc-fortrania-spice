@@ -226,23 +226,23 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ifalse = -1;
-        const int eqvbas = 19;
+        const int eqvbas = 19 /* EQBORD */;
         const int eqvdsz = 6;
-        const int eqcdsz = 26;
+        const int eqcdsz = 26 /* 2 + 4 * EQVDSZ */;
         const int eqctyp = 1;
-        const int eqopcd = 14;
+        const int eqopcd = 14 /* EQLCOL + EQVDSZ */;
         const int eqval = 2;
-        const int isnull = 9;
-        const int notnul = 10;
-        const int eqltab = 2;
-        const int eqtord = 6;
-        const int eqlcol = 8;
-        const int eqcidx = 6;
+        const int isnull = 9 /* UNLIKE + 1 */;
+        const int notnul = 10 /* ISNULL + 1 */;
+        const int eqltab = 2 /* EQCTYP + 1 */;
+        const int eqtord = 6 /* EQVDSZ */;
+        const int eqlcol = 8 /* EQLTAB + EQVDSZ */;
+        const int eqcidx = 6 /* EQVDSZ */;
         const int time = 4;
-        const int eqbval = 15;
-        const int eqblex = 2;
-        const int eqbstr = 4;
-        const int eqestr = 5;
+        const int eqbval = 15 /* EQOPCD + 1 */;
+        const int eqblex = 2 /* EQDTYP + 1 */;
+        const int eqbstr = 4 /* EQELEX + 1 */;
+        const int eqestr = 5 /* EQBSTR + 1 */;
         const int itrue = 1;
         byte* __locals = _region.Start + 131152;
         if (_region.CurrentSource == BufferSource.Stack)

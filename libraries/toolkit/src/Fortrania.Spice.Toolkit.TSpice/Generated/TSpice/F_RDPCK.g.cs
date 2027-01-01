@@ -250,7 +250,7 @@ public unsafe partial class TSpiceMain
         const int maxset = 1000;
         const double tight = 1E-12;
         const double medium = 2E-10;
-        const int maxbuf = 800;
+        const int maxbuf = 800 /* MAXANG * (MAXDEG + 1) */;
         const double vtight = 1E-14;
         byte* __state = _state_F_RDPCK;
         if (__state == null)

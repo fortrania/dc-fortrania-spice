@@ -186,7 +186,7 @@ public unsafe partial class MkDskMain
 
         byte* __text = _textBlock;
         const int maxvrt = 16000002;
-        const int maxplt = 32000000;
+        const int maxplt = 32000000 /* 2 * (MAXVRT - 2) */;
         byte* __locals = _region.Start + 3120;
         if (_region.CurrentSource == BufferSource.Stack)
         {

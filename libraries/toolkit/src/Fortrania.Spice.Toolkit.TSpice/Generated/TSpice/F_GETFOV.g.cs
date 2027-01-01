@@ -175,7 +175,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int buflen = 2;
-        const double vtight = 1E-15;
+        const double vtight = 1E-15 /* MINCOS */;
         const double mincos = 1E-15;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)

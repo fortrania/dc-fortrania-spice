@@ -180,7 +180,7 @@ public unsafe partial class SpiceLib
         const int ifalse = -1;
         const int @int = 3;
         const int uninit = -1;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         int @base = 0;
         int datptr = 0;
         int idxtyp = 0;

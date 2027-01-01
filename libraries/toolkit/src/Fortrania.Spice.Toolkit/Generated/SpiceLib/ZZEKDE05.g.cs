@@ -181,9 +181,9 @@ public unsafe partial class SpiceLib
         const int uninit = -1;
         const int dp = 2;
         const int dpsize = 126;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int staidx = 1;
-        const int update = 2;
+        const int update = 2 /* OLD + 1 */;
         double dpnelt = 0;
         int @base = 0;
         int datptr = 0;

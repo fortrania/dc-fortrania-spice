@@ -292,11 +292,11 @@ public unsafe partial class TestUtil
     internal void _T_WRTPLT_core(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, int* nv, int* np, double* usrvrt, int* usrplt, int* makvtl, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int ixifix = 100007;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int ixifix = 100007 /* MAXCGR + 7 */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int dclass = 2;
         byte* __state = _state_T_WRDSK2;
         if (__state == null)
@@ -648,10 +648,10 @@ public unsafe partial class TestUtil
     internal void _T_WRTPLZ_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* nv, int* np, double* usrvrt, int* usrplt, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
@@ -981,13 +981,13 @@ public unsafe partial class TestUtil
     internal void _T_ELDSK2_core(int* bodyid, int* surfid, byte* frname, int frname_len, double* first, double* last, int* corsys, double* corpar, double* bounds, double* a, double* b, double* c, int* nlon, int* nlat, int* makvtl, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int maxv = 2000000;
-        const int maxp = 4000000;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int ixifix = 100007;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int maxv = 2000000 /* MAXVRT / 8 */;
+        const int maxp = 4000000 /* MAXPLT / 8 */;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int ixifix = 100007 /* MAXCGR + 7 */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int dclass = 2;
         byte* __state = _state_T_WRDSK2;
         if (__state == null)
@@ -1370,12 +1370,12 @@ public unsafe partial class TestUtil
     internal void _T_ELDS2Z_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* nlon, int* nlat, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int maxv = 2000000;
-        const int maxp = 4000000;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int maxv = 2000000 /* MAXVRT / 8 */;
+        const int maxp = 4000000 /* MAXPLT / 8 */;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
@@ -1745,7 +1745,7 @@ public unsafe partial class TestUtil
         byte* __text = _textBlock;
         const int smlisz = 100100;
         const int nsypar = 10;
-        const int worksz = 8000000;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int dclass = 2;
         const int latsys = 1;
         byte* __state = _state_T_WRDSK2;
@@ -2057,10 +2057,10 @@ public unsafe partial class TestUtil
     internal void _T_CG_core(int* bodyid, int* surfid, byte* frname, int frname_len, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;
@@ -2380,13 +2380,13 @@ public unsafe partial class TestUtil
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
-        const int maxv = 2000000;
-        const int maxp = 4000000;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int ixifix = 100007;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int maxv = 2000000 /* MAXVRT / 8 */;
+        const int maxp = 4000000 /* MAXPLT / 8 */;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int ixifix = 100007 /* MAXCGR + 7 */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int dclass = 2;
         byte* __state = _state_T_WRDSK2;
         if (__state == null)
@@ -3034,12 +3034,12 @@ public unsafe partial class TestUtil
     internal void _T_TORUS_core(int* bodyid, int* surfid, byte* frname, int frname_len, int* npolyv, int* ncross, double* r, double* rcross, double* center, double* normal, byte* dsk, int dsk_len)
     {
         byte* __text = _textBlock;
-        const int maxv = 2000000;
-        const int maxp = 4000000;
-        const int voxpsz = 4000000;
-        const int voxlsz = 16000000;
-        const int mxixsz = 20100007;
-        const int worksz = 8000000;
+        const int maxv = 2000000 /* MAXVRT / 8 */;
+        const int maxp = 4000000 /* MAXPLT / 8 */;
+        const int voxpsz = 4000000 /* MAXP */;
+        const int voxlsz = 16000000 /* 4 * MAXP */;
+        const int mxixsz = 20100007 /* IXIFIX + VOXPSZ + VOXLSZ */;
+        const int worksz = 8000000 /* 2 * MAXP */;
         const int latsys = 1;
         const int nsypar = 10;
         const int dclass = 2;

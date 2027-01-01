@@ -449,7 +449,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int total = 31;
+        const int total = 31 /* TME + 7 */;
         byte* __state = _state_CONVRT;
         if (__state == null)
         {

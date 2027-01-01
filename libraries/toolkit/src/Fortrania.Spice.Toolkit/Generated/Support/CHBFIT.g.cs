@@ -375,8 +375,8 @@ public unsafe partial class Support
 
         byte* __text = _textBlock;
         const int maxsiz = 25;
-        const int max2 = 625;
-        const int max3 = 15625;
+        const int max2 = 625 /* MAXSIZ * MAXSIZ */;
+        const int max3 = 15625 /* MAXSIZ * MAX2 */;
         byte* __state = _state_CHBFIT;
         if (__state == null)
         {

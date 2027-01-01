@@ -666,7 +666,7 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int nknown = 3;
         const int filsiz = 255;
-        const int maxfil = 5300;
+        const int maxfil = 5300 /* FTSIZE + MAXTXT */;
         byte* __state = _state_KEEPER;
         if (__state == null)
         {

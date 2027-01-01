@@ -248,7 +248,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int dirsiz = 100;
-        const int bufsiz = 101;
+        const int bufsiz = 101 /* DIRSIZ + 1 */;
         const int statsz = 6;
         byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)

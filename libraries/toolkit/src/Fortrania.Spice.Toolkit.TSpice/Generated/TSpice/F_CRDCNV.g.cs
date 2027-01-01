@@ -358,8 +358,8 @@ public unsafe partial class TSpiceMain
         const int ngrid = 5;
         const double med = 1E-11;
         const double ae = 6378.137;
-        const double f = 0.0033528131778969143;
-        const double be = 6356.752298215968;
+        const double f = 0.0033528131778969143 /* 1.0D0 / 298.257D0 */;
+        const double be = 6356.752298215968 /* AE * (1.0D0 - F) */;
         const double lse = 1E-09;
         const int nb = 6;
         const double tgh = 1E-15;

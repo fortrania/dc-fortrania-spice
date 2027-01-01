@@ -314,15 +314,15 @@ public unsafe partial class SpiceLib
         const int sdscsz = 24;
         const int cdscsz = 11;
         const int eq = 1;
-        const int lt = 5;
-        const int le = 4;
-        const int gt = 3;
-        const int ge = 2;
-        const int ne = 6;
-        const int like = 7;
+        const int lt = 5 /* LE + 1 */;
+        const int le = 4 /* GT + 1 */;
+        const int gt = 3 /* GE + 1 */;
+        const int ge = 2 /* EQ + 1 */;
+        const int ne = 6 /* LT + 1 */;
+        const int like = 7 /* NE + 1 */;
         const int chr = 1;
         const int maxstr = 1024;
-        const int unlike = 8;
+        const int unlike = 8 /* LIKE + 1 */;
         int zzekvmch = 0;
         byte* __locals = _region.Start + 131240;
         if (_region.CurrentSource == BufferSource.Stack)

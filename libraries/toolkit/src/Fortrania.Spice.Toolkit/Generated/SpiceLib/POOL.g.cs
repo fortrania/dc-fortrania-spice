@@ -936,7 +936,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -1368,7 +1368,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -1893,7 +1893,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -2280,7 +2280,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -3440,7 +3440,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -4133,7 +4133,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -4532,7 +4532,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -5026,7 +5026,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -5513,7 +5513,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -6054,7 +6054,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -6502,7 +6502,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -7143,7 +7143,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -7783,7 +7783,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -8422,7 +8422,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -8734,7 +8734,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxchr = 80;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         const int maxlen = 32;
         const int maxagt = 1000;
 
@@ -8971,7 +8971,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -9317,7 +9317,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -9742,7 +9742,7 @@ public unsafe partial class SpiceLib
         const int maxval = 400000;
         const int maxlin = 15000;
         const int maxagt = 1000;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {
@@ -10140,7 +10140,7 @@ public unsafe partial class SpiceLib
     public void ZZVUPOOL(byte* uwvars, int uwvars_len, int* uwptrs, int* uwpool, byte* uwagnt, int uwagnt_len)
     {
         byte* __text = _textBlock;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         byte* __state = _state_POOL;
         if (__state == null)
         {

@@ -215,8 +215,8 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int mxkeyc = 62;
-        const int mnkeyc = 41;
+        const int mxkeyc = 62 /* MXKIDC - 1 */;
+        const int mnkeyc = 41 /* MNKIDC - 1 */;
         int lnkeys = 0;
         int rnkeys = 0;
         int root = 0;

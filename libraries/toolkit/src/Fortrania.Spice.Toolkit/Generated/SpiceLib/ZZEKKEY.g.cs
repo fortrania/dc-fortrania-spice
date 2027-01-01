@@ -355,11 +355,11 @@ public unsafe partial class SpiceLib
         const int maxcon = 1000;
         const int ifalse = -1;
         const int chr = 1;
-        const int lt = 5;
-        const int le = 4;
+        const int lt = 5 /* LE + 1 */;
+        const int le = 4 /* GT + 1 */;
         const int eq = 1;
-        const int gt = 3;
-        const int ge = 2;
+        const int gt = 3 /* GE + 1 */;
+        const int ge = 2 /* EQ + 1 */;
         const int cdscsz = 11;
         int b = 0;
         int best = 0;

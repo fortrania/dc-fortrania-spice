@@ -471,7 +471,7 @@ public unsafe partial class SpiceLib
         const int dafbff = 89;
         const int das = 2;
         const int dasbff = 85;
-        const int nullid = 5;
+        const int nullid = 5 /* NUMBFF + 1 */;
         const int nipos = 13;
         const int bigi3e = 1;
         const int fdrpos = 77;

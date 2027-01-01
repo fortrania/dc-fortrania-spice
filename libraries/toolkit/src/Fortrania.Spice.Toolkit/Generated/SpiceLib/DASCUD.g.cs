@@ -359,10 +359,10 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int dp = 2;
         const int nwd = 128;
-        const int dprng = 5;
+        const int dprng = 5 /* CHRRNG + 2 */;
         const int @int = 3;
         const int nwi = 256;
-        const int intrng = 7;
+        const int intrng = 7 /* DPRNG + 2 */;
         const int @char = 1;
         const int nwc = 1024;
         const int chrrng = 3;

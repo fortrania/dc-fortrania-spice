@@ -259,9 +259,9 @@ public unsafe partial class SpiceLib
         const int ifalse = -1;
         const int @int = 3;
         const int pgsizi = 256;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int ipsize = 254;
-        const int bufsiz = 254;
+        const int bufsiz = 254 /* IPSIZE */;
         byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {

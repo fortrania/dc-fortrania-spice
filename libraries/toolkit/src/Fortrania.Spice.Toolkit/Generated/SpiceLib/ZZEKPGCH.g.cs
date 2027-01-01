@@ -176,9 +176,9 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int eparch = 1;
         const int archid = 8;
-        const int epnpc = 4;
-        const int epnpd = 9;
-        const int epnpi = 14;
+        const int epnpc = 4 /* EPBASC + 1 */;
+        const int epnpd = 9 /* EPBASD + 1 */;
+        const int epnpi = 14 /* EPBASI + 1 */;
         const int pgsizc = 1024;
         const int pgsizd = 128;
         const int pgsizi = 256;

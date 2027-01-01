@@ -1665,7 +1665,7 @@ public unsafe partial class Support
     public void M2BODDEF(byte* name, int name_len, int* code)
     {
         byte* __text = _textBlock;
-        const int maxe = 415;
+        const int maxe = 415 /* MAXP + NPERM */;
         byte* __state = _state_M2BODTRN;
         if (__state == null)
         {

@@ -210,7 +210,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int bufsiz = 82;
         const int ncase = 5;
-        const int ck = 3;
+        const int ck = 3 /* PCK + 1 */;
         byte* __state = _state_F_ZZNOFCON;
         if (__state == null)
         {

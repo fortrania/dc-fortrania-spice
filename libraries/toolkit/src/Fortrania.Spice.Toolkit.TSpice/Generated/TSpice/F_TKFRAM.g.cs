@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int bufsiz = 200;
-        const int maxsiz = 405;
+        const int maxsiz = 405 /* BUFSIZ * 2 + 5 */;
         byte* __state = _state_F_TKFRAM;
         if (__state == null)
         {

@@ -221,7 +221,7 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int maxwin = 200;
+        const int maxwin = 200 /* 2 * MAXIVL */;
         const int nwilum = 5;
         const double timtol = 1E-06;
         const int txtsiz = 25;

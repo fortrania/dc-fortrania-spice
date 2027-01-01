@@ -3751,7 +3751,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int dirsiz = 100;
-        const int mxmeta = 17;
+        const int mxmeta = 17 /* NMETA */;
         byte* __state = _state_SGSEQW;
         if (__state == null)
         {

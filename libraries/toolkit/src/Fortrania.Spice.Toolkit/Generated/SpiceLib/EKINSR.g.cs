@@ -330,10 +330,10 @@ public unsafe partial class SpiceLib
         const int dptbas = 2;
         const int ipsize = 254;
         const int uninit = -1;
-        const int @new = 3;
+        const int @new = 3 /* UPDATE + 1 */;
         const int old = 1;
         const int @int = 3;
-        const int ilcidx = 256;
+        const int ilcidx = 256 /* IFPIDX + 1 */;
         int @base = 0;
         byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)

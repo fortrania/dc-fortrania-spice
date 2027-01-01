@@ -621,7 +621,7 @@ public unsafe partial class SpiceLib
     public void IRFROT(int* refa, int* refb, double* rotab)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF;
         if (__state == null)
         {
@@ -1036,7 +1036,7 @@ public unsafe partial class SpiceLib
     public void IRFNUM(byte* name, int name_len, int* index)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF;
         if (__state == null)
         {
@@ -1291,7 +1291,7 @@ public unsafe partial class SpiceLib
     public void IRFNAM(int* index, byte* name, int name_len)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF;
         if (__state == null)
         {
@@ -1536,7 +1536,7 @@ public unsafe partial class SpiceLib
     public void IRFDEF(int* index)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF;
         if (__state == null)
         {

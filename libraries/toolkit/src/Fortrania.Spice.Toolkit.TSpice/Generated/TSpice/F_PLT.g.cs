@@ -171,7 +171,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxv = 1000;
-        const int maxp = 2000;
+        const int maxp = 2000 /* 2 * MAXV */;
         const double vtight = 1E-14;
         byte* __state = _state_F_PLT;
         if (__state == null)

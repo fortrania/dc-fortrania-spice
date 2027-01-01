@@ -159,7 +159,7 @@ public unsafe partial class SpiceLib
         // -&
 
 
-        const double third = 0.3333333333333333;
+        const double third = 0.3333333333333333 /* 1.D0 / 3.D0 */;
         double dcbrt = 0;
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double x_value = *x;

@@ -214,8 +214,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int eq = 1;
         const int @int = 3;
-        const int lt = 5;
-        const int gt = 3;
+        const int lt = 5 /* LE + 1 */;
+        const int gt = 3 /* GE + 1 */;
         const int dp = 2;
         const int time = 4;
         const int chr = 1;

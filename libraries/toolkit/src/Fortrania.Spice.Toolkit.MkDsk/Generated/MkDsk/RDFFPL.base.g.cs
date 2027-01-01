@@ -349,7 +349,7 @@ public unsafe partial class MkDskMain
 
         byte* __text = _textBlock;
         const int maxvrt = 16000002;
-        const int maxplt = 32000000;
+        const int maxplt = 32000000 /* 2 * (MAXVRT - 2) */;
         const int maxq = 1024;
         byte* __state = _state_RDFFPL_base;
         if (__state == null)

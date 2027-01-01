@@ -250,12 +250,12 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ifalse = -1;
-        const int eqbstr = 4;
-        const int eqestr = 5;
-        const int eqblex = 2;
+        const int eqbstr = 4 /* EQELEX + 1 */;
+        const int eqestr = 5 /* EQBSTR + 1 */;
+        const int eqblex = 2 /* EQDTYP + 1 */;
         const int eqvdsz = 6;
-        const int eqtord = 6;
-        const int eqcidx = 6;
+        const int eqtord = 6 /* EQVDSZ */;
+        const int eqcidx = 6 /* EQVDSZ */;
         byte* __locals = _region.Start + 132536;
         if (_region.CurrentSource == BufferSource.Stack)
         {

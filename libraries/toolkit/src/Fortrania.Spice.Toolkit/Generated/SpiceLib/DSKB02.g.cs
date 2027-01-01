@@ -391,7 +391,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ibfsiz = 10;
-        const int ixvtbd = 25;
+        const int ixvtbd = 25 /* IXDSCR + DSCSZ2 */;
         const int dbfsiz = 10;
         const int vtbsiz = 6;
         byte* __locals = _region.Start + 105592;

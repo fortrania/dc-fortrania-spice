@@ -562,15 +562,15 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int ngeocn = 8;
+        const int ngeocn = 8 /* KAE */;
         const int nmodl = 6;
-        const int nelems = 10;
+        const int nelems = 10 /* KEPOCH */;
         const int nil = 0;
         const double half = 0.5;
-        const double f3ov8 = 0.375;
+        const double f3ov8 = 0.375 /* 3.0D0 / 8.0D0 */;
         const double one = 1.0;
-        const double tothrd = 0.6666666666666666;
-        const double onethd = 0.3333333333333333;
+        const double tothrd = 0.6666666666666666 /* 2.0D0 / 3.0D0 */;
+        const double onethd = 0.3333333333333333 /* 1.0D0 / 3.0D0 */;
         const double f3ov2 = 1.5;
         const int mxloop = 20;
         byte* __state = _state_EV2LIN;

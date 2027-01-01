@@ -215,8 +215,8 @@ public unsafe partial class SpiceLib
         const int dbix09 = 1;
         const int sdscsz = 24;
         const int cdscsz = 11;
-        const int ixpidx = 7;
-        const int ixtidx = 6;
+        const int ixpidx = 7 /* IXTIDX + 1 */;
+        const int ixtidx = 6 /* NAMIDX + 1 */;
         const int nfix09 = 2;
         byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)

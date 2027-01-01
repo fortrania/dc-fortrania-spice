@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxtkn = 64;
-        const int piclen = 320;
+        const int piclen = 320 /* MAXTKN * 5 */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

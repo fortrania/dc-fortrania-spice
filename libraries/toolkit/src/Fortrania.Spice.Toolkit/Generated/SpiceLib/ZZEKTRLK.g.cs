@@ -223,12 +223,12 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int trdatr = 172;
-        const int trdatc = 128;
-        const int trkeyr = 5;
-        const int trkidr = 88;
-        const int trkeyc = 1;
-        const int trkidc = 64;
+        const int trdatr = 172 /* TRKIDR + MXKIDR + 1 */;
+        const int trdatc = 128 /* TRKIDC + MXKIDC + 1 */;
+        const int trkeyr = 5 /* TRNKR */;
+        const int trkidr = 88 /* TRKEYR + MXKEYR + 1 */;
+        const int trkeyc = 1 /* TRNKC */;
+        const int trkidc = 64 /* TRKEYC + MXKEYC + 1 */;
         byte* __state = _state_ZZEKTRLK;
         if (__state == null)
         {

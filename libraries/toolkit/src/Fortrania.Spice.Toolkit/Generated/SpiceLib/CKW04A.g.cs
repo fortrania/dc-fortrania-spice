@@ -538,7 +538,7 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int ck4rsz = 143;
+        const int ck4rsz = 143 /* (CK4MXD + 1) * QAVSIZ + CK4SFT */;
         const int qavsiz = 7;
         const double ck4pcd = 128.0;
         const int shftad = 6;

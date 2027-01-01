@@ -208,15 +208,15 @@ public unsafe partial class SpiceLib
         const int pgbasi = 256;
         const int eparch = 1;
         const int archid = 8;
-        const int eppszc = 2;
+        const int eppszc = 2 /* EPARCH + 1 */;
         const int pgsizc = 1024;
-        const int eppszd = 7;
-        const int eppszi = 12;
-        const int epbasc = 3;
+        const int eppszd = 7 /* EPPSZC + EPNIPT */;
+        const int eppszi = 12 /* EPPSZD + EPNIPT */;
+        const int epbasc = 3 /* EPPSZC + 1 */;
         const int pgbasc = 0;
-        const int epbasd = 8;
+        const int epbasd = 8 /* EPPSZD + 1 */;
         const int pgbasd = 0;
-        const int epbasi = 13;
+        const int epbasi = 13 /* EPPSZI + 1 */;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
         {
@@ -428,13 +428,13 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int chr = 1;
         const int pgsizc = 1024;
-        const int epnpc = 4;
+        const int epnpc = 4 /* EPBASC + 1 */;
         const int dp = 2;
         const int pgsizd = 128;
-        const int epnpd = 9;
+        const int epnpd = 9 /* EPBASD + 1 */;
         const int @int = 3;
         const int pgsizi = 256;
-        const int epnpi = 14;
+        const int epnpi = 14 /* EPBASI + 1 */;
         const int pgbasi = 256;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
@@ -664,21 +664,21 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int chr = 1;
-        const int epfpc = 6;
+        const int epfpc = 6 /* EPNFPC + 1 */;
         const int pgsizc = 1024;
-        const int epnfpc = 5;
-        const int epnpc = 4;
+        const int epnfpc = 5 /* EPNPC + 1 */;
+        const int epnpc = 4 /* EPBASC + 1 */;
         const int dp = 2;
-        const int epfpd = 11;
+        const int epfpd = 11 /* EPNFPD + 1 */;
         const int pgsizd = 128;
-        const int epnfpd = 10;
-        const int epnpd = 9;
+        const int epnfpd = 10 /* EPNPD + 1 */;
+        const int epnpd = 9 /* EPBASD + 1 */;
         const int @int = 3;
-        const int epfpi = 16;
+        const int epfpi = 16 /* EPNFPI + 1 */;
         const int pgsizi = 256;
         const int pgbasi = 256;
-        const int epnfpi = 15;
-        const int epnpi = 14;
+        const int epnfpi = 15 /* EPNPI + 1 */;
+        const int epnpi = 14 /* EPBASI + 1 */;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
         {
@@ -1056,19 +1056,19 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int chr = 1;
-        const int epnpc = 4;
-        const int epfpc = 6;
-        const int epnfpc = 5;
+        const int epnpc = 4 /* EPBASC + 1 */;
+        const int epfpc = 6 /* EPNFPC + 1 */;
+        const int epnfpc = 5 /* EPNPC + 1 */;
         const int pgsizc = 1024;
         const int dp = 2;
-        const int epnpd = 9;
-        const int epfpd = 11;
-        const int epnfpd = 10;
+        const int epnpd = 9 /* EPBASD + 1 */;
+        const int epfpd = 11 /* EPNFPD + 1 */;
+        const int epnfpd = 10 /* EPNPD + 1 */;
         const int pgsizd = 128;
         const int @int = 3;
-        const int epnpi = 14;
-        const int epfpi = 16;
-        const int epnfpi = 15;
+        const int epnpi = 14 /* EPBASI + 1 */;
+        const int epfpi = 16 /* EPNFPI + 1 */;
+        const int epnfpi = 15 /* EPNPI + 1 */;
         const int pgsizi = 256;
         const int pgbasi = 256;
         byte* __state = _state_ZZEKPAGE;
@@ -1373,7 +1373,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGRC(int* handle, int* p, byte* pagec, int pagec_len)
     {
         byte* __text = _textBlock;
-        const int epnpc = 4;
+        const int epnpc = 4 /* EPBASC + 1 */;
         const int pgsizc = 1024;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
@@ -1557,7 +1557,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGRD(int* handle, int* p, double* paged)
     {
         byte* __text = _textBlock;
-        const int epnpd = 9;
+        const int epnpd = 9 /* EPBASD + 1 */;
         const int pgsizd = 128;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
@@ -1717,7 +1717,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGRI(int* handle, int* p, int* pagei)
     {
         byte* __text = _textBlock;
-        const int epnpi = 14;
+        const int epnpi = 14 /* EPBASI + 1 */;
         const int pgbasi = 256;
         const int pgsizi = 256;
         byte* __state = _state_ZZEKPAGE;
@@ -1878,7 +1878,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGWC(int* handle, int* p, byte* pagec, int pagec_len)
     {
         byte* __text = _textBlock;
-        const int epnpc = 4;
+        const int epnpc = 4 /* EPBASC + 1 */;
         const int pgsizc = 1024;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
@@ -2071,7 +2071,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGWD(int* handle, int* p, double* paged)
     {
         byte* __text = _textBlock;
-        const int epnpd = 9;
+        const int epnpd = 9 /* EPBASD + 1 */;
         const int pgsizd = 128;
         byte* __state = _state_ZZEKPAGE;
         if (__state == null)
@@ -2247,7 +2247,7 @@ public unsafe partial class SpiceLib
     public void ZZEKPGWI(int* handle, int* p, int* pagei)
     {
         byte* __text = _textBlock;
-        const int epnpi = 14;
+        const int epnpi = 14 /* EPBASI + 1 */;
         const int pgbasi = 256;
         const int pgsizi = 256;
         byte* __state = _state_ZZEKPAGE;
@@ -2753,12 +2753,12 @@ public unsafe partial class SpiceLib
     public void ZZEKPGST(int* handle, byte* stat, int stat_len, int* value)
     {
         byte* __text = _textBlock;
-        const int epnpc = 4;
-        const int epnpd = 9;
-        const int epnpi = 14;
-        const int epnfpc = 5;
-        const int epnfpd = 10;
-        const int epnfpi = 15;
+        const int epnpc = 4 /* EPBASC + 1 */;
+        const int epnpd = 9 /* EPBASD + 1 */;
+        const int epnpi = 14 /* EPBASI + 1 */;
+        const int epnfpc = 5 /* EPNPC + 1 */;
+        const int epnfpd = 10 /* EPNPD + 1 */;
+        const int epnfpi = 15 /* EPNPI + 1 */;
         int __i1 = 0;
         int __i2 = 0;
 

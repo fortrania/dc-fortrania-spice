@@ -192,7 +192,7 @@ public unsafe partial class FrmDiffMain
         //
 
         byte* __text = _textBlock;
-        const int winsiz = 1000000;
+        const int winsiz = 1000000 /* MAXITR */;
         const int maxitr = 1000000;
         const double stppad = 0.5;
         const int ninert = 21;

@@ -335,7 +335,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int ck = 3;
+        const int ck = 3 /* PCK + 1 */;
         byte* __locals = _region.Start + 148608;
         if (_region.CurrentSource == BufferSource.Stack)
         {

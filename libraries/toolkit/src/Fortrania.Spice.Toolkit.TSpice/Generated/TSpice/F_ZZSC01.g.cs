@@ -182,9 +182,9 @@ public unsafe partial class TSpiceMain
         const int nclock = 3;
         const int tdb = 1;
         const int mxcoef = 100000;
-        const int dvalsz = 11;
-        const int ibufsz = 1000;
-        const int dbufsz = 320018;
+        const int dvalsz = 11 /* MXNFLD + 1 */;
+        const int ibufsz = 1000 /* NIVALS * MXNCLK */;
+        const int dbufsz = 320018 /* (3 * MXCOEF) + (2 * MXPART) + (2 * MXNFLD) */;
         byte* __state = _state_F_ZZSC01;
         if (__state == null)
         {

@@ -168,10 +168,10 @@ public unsafe partial class TSpiceMain
         const int pdtsys = 4;
         const int recsys = 3;
         const int maxv = 5000;
-        const int maxp = 10000;
+        const int maxp = 10000 /* 2 * MAXV */;
         const int maxsrf = 100;
         const double vtight = 1E-13;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         byte* __state = _state_F_ZZDSKSPH;
         if (__state == null)
         {

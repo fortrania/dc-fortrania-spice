@@ -497,7 +497,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const double invbas = 0.0625;
+        const double invbas = 0.0625 /* 1.0D0 / BASE */;
         const int maxman = 31;
         const double @base = 16.0;
         byte* __state = _state_HX2DP;

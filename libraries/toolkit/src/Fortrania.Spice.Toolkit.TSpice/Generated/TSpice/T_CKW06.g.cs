@@ -686,7 +686,7 @@ public unsafe partial class TSpiceMain
         const int nd = 2;
         const int ni = 6;
         const int c06tp0 = 0;
-        const int c06tp3 = 3;
+        const int c06tp3 = 3 /* C06TP2 + 1 */;
         const int dirsiz = 100;
         const int itrue = 1;
         const int ifalse = -1;

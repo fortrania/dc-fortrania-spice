@@ -155,10 +155,10 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int keyptm = 4;
+        const int keyptm = 4 /* KEYSPM + 1 */;
         const int keyxfr = 1;
         const double xfract = 1E-10;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         const int latsys = 1;
         byte* __state = _state_F_ZZPTPL02;
         if (__state == null)

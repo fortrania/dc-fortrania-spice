@@ -919,7 +919,7 @@ public unsafe partial class SpiceLib
         const int maxsrf = 100;
         const int ellshp = 1;
         const int dskshp = 2;
-        const int keyptm = 4;
+        const int keyptm = 4 /* KEYSPM + 1 */;
         byte* __state = _state_SRFNRM;
         if (__state == null)
         {

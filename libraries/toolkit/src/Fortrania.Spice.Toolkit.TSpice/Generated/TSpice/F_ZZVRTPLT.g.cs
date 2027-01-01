@@ -160,9 +160,9 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxv = 10000;
-        const int maxp = 20000;
-        const int mxlist = 70000;
-        const int mxcel = 60000;
+        const int maxp = 20000 /* 2 * MAXV */;
+        const int mxlist = 70000 /* 3 * MAXP + MAXV */;
+        const int mxcel = 60000 /* 3 * MAXP */;
         byte* __state = _state_F_ZZVRTPLT;
         if (__state == null)
         {

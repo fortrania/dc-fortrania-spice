@@ -963,11 +963,11 @@ public unsafe partial class SpiceLib
         const double angmrg = 1E-12;
         const int recsys = 3;
         const int maxvrt = 16000002;
-        const int maxplt = 32000000;
-        const int sicgrd = 8;
+        const int maxplt = 32000000 /* 2 * (MAXVRT - 2) */;
+        const int sicgrd = 8 /* SIVTNL + 1 */;
         const int maxcgr = 100000;
         const int maxvox = 100000000;
-        const int dskdsz = 24;
+        const int dskdsz = 24 /* ETMIDX */;
         const int nsypar = 10;
         double a = 0;
         double altlim = 0;

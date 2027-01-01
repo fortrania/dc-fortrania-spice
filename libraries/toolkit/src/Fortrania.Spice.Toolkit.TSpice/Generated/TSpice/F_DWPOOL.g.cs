@@ -162,7 +162,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxvar = 26003;
-        const int mxnote = 130015;
+        const int mxnote = 130015 /* MAXVAR * 5 */;
         const int maxagt = 1000;
         byte* __state = _state_F_DWPOOL;
         if (__state == null)

@@ -251,7 +251,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int s18tp1 = 1;
+        const int s18tp1 = 1 /* S18TP0 + 1 */;
         const int poldeg = 3;
         const int ndscrt = 9;
         const double tight = 1E-14;

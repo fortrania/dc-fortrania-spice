@@ -256,9 +256,9 @@ public unsafe partial class TestUtil
 
         byte* __text = _textBlock;
         const int maxdeg = 23;
-        const int mdasiz = 25;
-        const int mdaoff = 32;
-        const int maxdim = 25;
+        const int mdasiz = 25 /* MAXTRM */;
+        const int mdaoff = 32 /* MAXTRM + 7 */;
+        const int maxdim = 25 /* MAXTRM */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

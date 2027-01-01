@@ -190,7 +190,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int eqimin = 27869;
+        const int eqimin = 27869 /* EQVBAS + 10 * EQVDSZ * 2 + 1000 * EQCDSZ + 1000 + 10 * EQODSZ + 50 * EQSDSZ */;
         const int maxqnm = 100;
         const int maxtok = 500;
         byte* __locals = _region.Start + 114488;

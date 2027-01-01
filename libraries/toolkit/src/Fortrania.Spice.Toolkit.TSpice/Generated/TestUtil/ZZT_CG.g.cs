@@ -175,8 +175,8 @@ public unsafe partial class TestUtil
 
 
         byte* __text = _textBlock;
-        const int maxv = 1500;
-        const int maxp = 3000;
+        const int maxv = 1500 /* 3 * 500 */;
+        const int maxp = 3000 /* 2 * MAXV */;
         const double scale = 5.0;
         double a = 0;
         byte* __locals = _region.Start + 1184;

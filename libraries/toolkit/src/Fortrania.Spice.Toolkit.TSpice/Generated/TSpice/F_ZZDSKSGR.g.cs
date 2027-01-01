@@ -157,7 +157,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int dskdsz = 24;
+        const int dskdsz = 24 /* ETMIDX */;
         const int pdtsys = 4;
         const int latsys = 1;
         const int recsys = 3;

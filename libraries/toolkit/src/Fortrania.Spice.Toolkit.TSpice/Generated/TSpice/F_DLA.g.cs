@@ -179,14 +179,14 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int veridx = 1;
         const int fmtver = 1000000;
-        const int llbidx = 2;
+        const int llbidx = 2 /* VERIDX + 1 */;
         const int nulptr = -1;
-        const int lleidx = 3;
+        const int lleidx = 3 /* LLBIDX + 1 */;
         const int ibufsz = 100;
         const int dbufsz = 100;
         const int cbufsz = 100;
         const int cbufln = 80;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         byte* __state = _state_F_DLA;
         if (__state == null)
         {

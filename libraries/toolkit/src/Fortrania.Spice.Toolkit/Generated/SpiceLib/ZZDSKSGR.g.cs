@@ -250,7 +250,7 @@ public unsafe partial class SpiceLib
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
-        const int mn1idx = 17;
+        const int mn1idx = 17 /* PARIDX + NSYPAR */;
         double zzdsksgr = 0;
         byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)

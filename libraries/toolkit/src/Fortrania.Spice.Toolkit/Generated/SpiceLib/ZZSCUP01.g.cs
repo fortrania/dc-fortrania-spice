@@ -412,15 +412,15 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ixnfld = 1;
-        const int ixdlim = 2;
-        const int ixtsys = 3;
-        const int ixncof = 4;
-        const int ixnprt = 5;
-        const int ixbcof = 6;
-        const int ixbstr = 7;
-        const int ixbend = 8;
-        const int ixbmod = 9;
-        const int ixboff = 10;
+        const int ixdlim = 2 /* IXNFLD + 1 */;
+        const int ixtsys = 3 /* IXDLIM + 1 */;
+        const int ixncof = 4 /* IXTSYS + 1 */;
+        const int ixnprt = 5 /* IXNCOF + 1 */;
+        const int ixbcof = 6 /* IXNPRT + 1 */;
+        const int ixbstr = 7 /* IXBCOF + 1 */;
+        const int ixbend = 8 /* IXBSTR + 1 */;
+        const int ixbmod = 9 /* IXBEND + 1 */;
+        const int ixboff = 10 /* IXBMOD + 1 */;
         int ibase = 0;
         int sclkat = 0;
         int samclk = 0;

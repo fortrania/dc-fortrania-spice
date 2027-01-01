@@ -88,7 +88,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int c06tp0 = 0;
-        const int c06tp2 = 2;
+        const int c06tp2 = 2 /* C06TP1 + 1 */;
         byte* __state = _state_T_GENCSM;
         if (__state == null)
         {

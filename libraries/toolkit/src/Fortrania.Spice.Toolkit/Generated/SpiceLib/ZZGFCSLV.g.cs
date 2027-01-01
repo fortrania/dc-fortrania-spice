@@ -874,7 +874,7 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int nwmax = 15;
         const int nc = 7;
-        const int exwidx = 13;
+        const int exwidx = 13 /* NWREL + NWLONG + 1 */;
         const double cntrct = 1.0;
         byte* __state = _state_ZZGFCSLV;
         if (__state == null)

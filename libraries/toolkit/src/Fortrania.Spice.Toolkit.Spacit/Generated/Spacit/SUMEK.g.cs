@@ -303,9 +303,9 @@ public unsafe partial class SpacitMain
         const int mynlid = 72;
         const int chr = 1;
         const int ifalse = -1;
-        const int dp = 2;
-        const int @int = 3;
-        const int time = 4;
+        const int dp = 2 /* CHR + 1 */;
+        const int @int = 3 /* DP + 1 */;
+        const int time = 4 /* INT + 1 */;
         const int linppg = 22;
         byte* __state = _state_SUMEK;
         if (__state == null)

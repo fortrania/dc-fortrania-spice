@@ -233,7 +233,7 @@ public unsafe partial class TSpiceMain
         const int c05ps1 = 4;
         const int c05ps2 = 14;
         const int c05ps3 = 7;
-        const int maxpkt = 14;
+        const int maxpkt = 14 /* C05PS2 */;
         const int c06ps0 = 8;
         const int c06ps1 = 4;
         const int c06ps2 = 14;

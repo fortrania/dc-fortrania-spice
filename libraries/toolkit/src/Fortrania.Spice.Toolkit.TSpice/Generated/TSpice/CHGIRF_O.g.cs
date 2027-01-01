@@ -603,7 +603,7 @@ public unsafe partial class TSpiceMain
     public void IRFROT_O(int* refa, int* refb, double* rotab)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF_O;
         if (__state == null)
         {
@@ -977,7 +977,7 @@ public unsafe partial class TSpiceMain
     public void IRFNUM_O(byte* name, int name_len, int* index)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF_O;
         if (__state == null)
         {
@@ -1193,7 +1193,7 @@ public unsafe partial class TSpiceMain
     public void IRFNAM_O(int* index, byte* name, int name_len)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF_O;
         if (__state == null)
         {
@@ -1406,7 +1406,7 @@ public unsafe partial class TSpiceMain
     public void IRFDEF_O(int* index)
     {
         byte* __text = _textBlock;
-        const int maxf = 21;
+        const int maxf = 21 /* NINERT */;
         byte* __state = _state_CHGIRF_O;
         if (__state == null)
         {

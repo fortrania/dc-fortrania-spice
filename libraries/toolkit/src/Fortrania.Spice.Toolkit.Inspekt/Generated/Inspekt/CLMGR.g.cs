@@ -261,7 +261,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int time = 4;
         const int @int = 3;
         const int dp = 2;
@@ -577,7 +577,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int time = 4;
         const int @int = 3;
         const int dp = 2;
@@ -785,7 +785,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int ch = 1;
         const int @int = 3;
         const int time = 4;
@@ -1111,7 +1111,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -1227,7 +1227,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -1320,7 +1320,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -1436,7 +1436,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int time = 4;
         const int @int = 3;
         const int dp = 2;
@@ -1642,7 +1642,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -1774,7 +1774,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -1925,8 +1925,8 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
-        const int maxcol = 400;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
+        const int maxcol = 400 /* MAXNAM */;
         const int nkeep = 1;
         const int lastrd = 0;
         byte* __state = _state_CLMGR;
@@ -2443,7 +2443,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         byte* __state = _state_CLMGR;
         if (__state == null)
         {
@@ -2638,7 +2638,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int var = -1;
         byte* __state = _state_CLMGR;
         if (__state == null)
@@ -2774,7 +2774,7 @@ public unsafe partial class InspektMain
     {
         byte* __text = _textBlock;
         const int maxnam = 400;
-        const int maxhdl = 8000;
+        const int maxhdl = 8000 /* 20 * MAXNAM */;
         const int time = 4;
         const int ch = 1;
         const int dp = 2;

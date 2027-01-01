@@ -221,15 +221,15 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ifalse = -1;
         const int chr = 1;
-        const int clcidx = 1020;
+        const int clcidx = 1020 /* CFPIDX + ENCSIZ */;
         const int encsiz = 5;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int cpsize = 1014;
-        const int cfpidx = 1015;
-        const int bufsiz = 1014;
+        const int cfpidx = 1015 /* CPSIZE + 1 */;
+        const int bufsiz = 1014 /* CPSIZE */;
         const int sdscsz = 24;
         const int cdscsz = 11;
-        const int ixpidx = 7;
+        const int ixpidx = 7 /* IXTIDX + 1 */;
         byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {

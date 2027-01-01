@@ -259,8 +259,8 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int reclen = 64;
-        const int midlen = 64;
+        const int reclen = 64 /* LNGLEN / 2 */;
+        const int midlen = 64 /* LNGLEN / 2 */;
         const int nfiles = 12;
         int iostat = 0;
         int number = 0;

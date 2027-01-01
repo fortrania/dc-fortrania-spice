@@ -589,7 +589,7 @@ public unsafe partial class SpiceLib
         const int latsys = 1;
         const int recsys = 3;
         const int pdtsys = 4;
-        const double third = 0.3333333333333333;
+        const double third = 0.3333333333333333 /* 1.D0 / 3.D0 */;
         byte* __state = _state_DSKRB2;
         if (__state == null)
         {

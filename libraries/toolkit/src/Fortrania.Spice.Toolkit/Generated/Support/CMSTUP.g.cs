@@ -171,7 +171,7 @@ public unsafe partial class Support
 
 
         byte* __text = _textBlock;
-        const int combuf = 1;
+        const int combuf = 1 /* NONE + 1 */;
         byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {

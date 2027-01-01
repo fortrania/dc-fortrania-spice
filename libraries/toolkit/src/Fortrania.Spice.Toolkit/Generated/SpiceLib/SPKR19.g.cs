@@ -314,10 +314,10 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int maxrec = 198;
-        const int maxrsz = 198;
+        const int maxrsz = 198 /* 2 + (MAXDEG + 1) * (S19PS1 + 1) */;
         const int itrue = 1;
         const int dirsiz = 100;
-        const int bufsiz = 101;
+        const int bufsiz = 101 /* DIRSIZ + 1 */;
         const int ctrlsz = 3;
         const int s19nst = 3;
         byte* __state = _state_SPKR19;

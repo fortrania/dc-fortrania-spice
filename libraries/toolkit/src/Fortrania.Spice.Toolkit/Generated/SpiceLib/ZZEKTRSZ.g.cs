@@ -146,7 +146,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        const int trnkey = 3;
+        const int trnkey = 3 /* TRNNOD + 1 */;
         int zzektrsz = 0;
         int addrss = 0;
 

@@ -160,7 +160,7 @@ public unsafe partial class MkDskMain
         const double nplim = 1000000.0;
         const int maxcgr = 100000;
         const double fs0 = 12000000.0;
-        const double fac0 = 0.6451612903225806;
+        const double fac0 = 0.6451612903225806 /* (MAXPLT - FS0) / (MAXPLT - NPLIM) */;
         const int maxvox = 100000000;
         double frac = 0;
         int __i1 = 0;

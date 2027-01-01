@@ -272,7 +272,7 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int numarc = 2;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         const int rsvunt = 2;
         const int daf = 1;
         const int recl = 1024;

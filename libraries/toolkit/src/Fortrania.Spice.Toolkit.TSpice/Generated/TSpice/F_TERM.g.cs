@@ -170,7 +170,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const double tol = 1E-13;
+        const double tol = 1E-13 /* TIGHT */;
         const int maxpt = 1000;
         const double tight = 1E-13;
         byte* __locals = _region.Start + 1024;

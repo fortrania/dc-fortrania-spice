@@ -208,10 +208,10 @@ public unsafe partial class TSpiceMain
         const int ntilew = 6;
         const int ntileh = 3;
         const int nlayer = 3;
-        const int maxv = 10000;
+        const int maxv = 10000 /* MAXP / 2 */;
         const int maxp = 20000;
         const double tight = 1E-12;
-        const int dskdsz = 24;
+        const int dskdsz = 24 /* ETMIDX */;
         byte* __state = _state_F_ZZDSKBUX;
         if (__state == null)
         {

@@ -556,9 +556,9 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int npairs = 20;
-        const int lpair3 = 20;
-        const int lpair2 = 19;
+        const int npairs = 20 /* 2 * TRUNC - 2 */;
+        const int lpair3 = 20 /* NPAIRS */;
+        const int lpair2 = 19 /* NPAIRS - 1 */;
         byte* __state = _state_STMP03;
         if (__state == null)
         {

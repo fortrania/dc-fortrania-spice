@@ -180,12 +180,12 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int numfil = 28;
+        const int numfil = 28 /* UTSIZE + 5 */;
         const int recl = 1024;
         const int read = 1;
         const int daf = 1;
         const int bigi3e = 1;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         int nft = 0;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)

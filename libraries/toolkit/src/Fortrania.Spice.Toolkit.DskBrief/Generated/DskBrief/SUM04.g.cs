@@ -180,33 +180,33 @@ public unsafe partial class DskBriefMain
 
 
         byte* __text = _textBlock;
-        const int kwfmtv = 2;
+        const int kwfmtv = 2 /* KWDSC + 1 */;
         const int maxdsz = 7;
-        const int kwnumf = 12;
-        const int numi16 = 2;
+        const int kwnumf = 12 /* KWHSCL + 1 */;
+        const int numi16 = 2 /* NUMI32 + 1 */;
         const int numi32 = 1;
-        const int kwprjd = 26;
+        const int kwprjd = 26 /* KWREFD + 1 */;
         const int prjeqr = 1;
-        const int prjste = 2;
-        const int kwrefd = 25;
-        const int refinh = 3;
+        const int prjste = 2 /* PRJEQR + 1 */;
+        const int kwrefd = 25 /* KWCGD + 1 */;
+        const int refinh = 3 /* REFELL + 1 */;
         const int refsph = 1;
         const int ixndim = 1;
-        const int ixgdim = 2;
+        const int ixgdim = 2 /* IXNDIM + 1 */;
         const int latsys = 1;
         const int pdtsys = 4;
         const int recsys = 3;
-        const int kwhscl = 11;
+        const int kwhscl = 11 /* KWNULL + 1 */;
         const double itpno = 1.0;
         const double itpbil = 2.0;
         const double itpnn3 = 3.0;
         const double xcastp = 1.0;
         const double xcpstp = 2.0;
         const double xcelbd = 3.0;
-        const int kwaccd = 27;
+        const int kwaccd = 27 /* KWPRJD + 1 */;
         const int accno = 1;
-        const int accbig = 2;
-        const double nv1par = 2.0;
+        const int accbig = 2 /* ACCNO + 1 */;
+        const double nv1par = 2.0 /* NVBCPT + 1 */;
         const double nvbcpt = 1.0;
         byte* __locals = _region.Start + 272;
         if (_region.CurrentSource == BufferSource.Stack)

@@ -257,11 +257,11 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ifalse = -1;
         const int chr = 1;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int encsiz = 5;
         const int cpsize = 1014;
-        const int bufsiz = 1014;
-        const int clcidx = 1020;
+        const int bufsiz = 1014 /* CPSIZE */;
+        const int clcidx = 1020 /* CFPIDX + ENCSIZ */;
         byte* __locals = _region.Start + 144;
         if (_region.CurrentSource == BufferSource.Stack)
         {

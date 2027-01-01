@@ -201,22 +201,22 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int mxkeyr = 82;
-        const int mxkidr = 83;
+        const int mxkeyr = 82 /* MXKIDR - 1 */;
+        const int mxkidr = 83 /* 2 * ((2 * MXKIDC - 2) / 3) + 1 */;
         const int mxkidc = 63;
-        const int mxkeyc = 62;
+        const int mxkeyc = 62 /* MXKIDC - 1 */;
         const int trmxdp = 10;
-        const int trkeyr = 5;
-        const int trdatr = 172;
+        const int trkeyr = 5 /* TRNKR */;
+        const int trdatr = 172 /* TRKIDR + MXKIDR + 1 */;
         const int @int = 3;
-        const int trkidr = 88;
+        const int trkidr = 88 /* TRKEYR + MXKEYR + 1 */;
         const int pgsizi = 256;
-        const int mnkeyc = 41;
-        const int mnkidc = 42;
-        const int trkeyc = 1;
-        const int trdatc = 128;
-        const int trkidc = 64;
-        const int trnnod = 2;
+        const int mnkeyc = 41 /* MNKIDC - 1 */;
+        const int mnkidc = 42 /* (2 * MXKIDC + 1) / 3 */;
+        const int trkeyc = 1 /* TRNKC */;
+        const int trdatc = 128 /* TRKIDC + MXKIDC + 1 */;
+        const int trkidc = 64 /* TRKEYC + MXKEYC + 1 */;
+        const int trnnod = 2 /* TRTYPE + 1 */;
         int @base = 0;
         int basidx = 0;
         int bigsiz = 0;

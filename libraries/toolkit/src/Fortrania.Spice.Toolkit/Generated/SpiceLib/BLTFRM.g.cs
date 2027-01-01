@@ -383,9 +383,9 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int nframe = 145;
-        const int maxbfr = 146;
-        const int swtch = 6;
+        const int nframe = 145 /* NINERT + NNINRT */;
+        const int maxbfr = 146 /* NFRAME + 1 */;
+        const int swtch = 6 /* DYN + 1 */;
         const int all = -1;
         byte* __state = _state_BLTFRM;
         if (__state == null)

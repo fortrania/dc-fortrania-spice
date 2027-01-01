@@ -270,7 +270,7 @@ public unsafe partial class SpiceLib
         const int ctrlsz = 3;
         const int s18tp0 = 0;
         const int s18ps0 = 12;
-        const int s18tp1 = 1;
+        const int s18tp1 = 1 /* S18TP0 + 1 */;
         const int s18ps1 = 6;
         const int maxdeg = 15;
         const int dirsiz = 100;

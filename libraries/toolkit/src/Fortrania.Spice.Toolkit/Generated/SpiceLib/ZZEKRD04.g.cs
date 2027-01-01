@@ -223,8 +223,8 @@ public unsafe partial class SpiceLib
         const int dptbas = 2;
         const int @int = 3;
         const int ipsize = 254;
-        const int ifpidx = 255;
-        const int @null = -2;
+        const int ifpidx = 255 /* IPSIZE + 1 */;
+        const int @null = -2 /* UNINIT - 1 */;
         const int uninit = -1;
         int @base = 0;
         int colidx = 0;

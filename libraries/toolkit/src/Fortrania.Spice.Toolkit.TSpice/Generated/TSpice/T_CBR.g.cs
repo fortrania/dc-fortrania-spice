@@ -1666,7 +1666,7 @@ public unsafe partial class TSpiceMain
     public void T_CUF(int* handle)
     {
         byte* __text = _textBlock;
-        const int dscsiz = 5;
+        const int dscsiz = 5 /* ND + (NI + 1) / 2 */;
         byte* __state = _state_T_CBR;
         if (__state == null)
         {
@@ -2440,7 +2440,7 @@ public unsafe partial class TSpiceMain
     internal void _T_CSN_core(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
         byte* __text = _textBlock;
-        const int dscsiz = 5;
+        const int dscsiz = 5 /* ND + (NI + 1) / 2 */;
         const int itsize = 100;
         const int nd = 2;
         const int ni = 6;

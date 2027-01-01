@@ -205,7 +205,7 @@ public unsafe partial class Support
 
 
         byte* __text = _textBlock;
-        const int nsyn = 5;
+        const int nsyn = 5 /* NUPPER */;
         const int nsp = 2;
         byte* __state = _state_BUILTN;
         if (__state == null)

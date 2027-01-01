@@ -220,7 +220,7 @@ public unsafe partial class TSpiceMain
         const double loose = 5E-06;
         const double vtight = 1E-14;
         const int maxv = 100;
-        const int maxp = 200;
+        const int maxp = 200 /* 2 * MAXV */;
         const int ntimes = 10;
         byte* __state = _state_F_ILLUMF;
         if (__state == null)

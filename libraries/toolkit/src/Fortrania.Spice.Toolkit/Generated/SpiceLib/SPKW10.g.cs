@@ -588,7 +588,7 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int spktyp = 10;
         const int nconst = 8;
-        const int pktsiz = 14;
+        const int pktsiz = 14 /* DNULON */;
         const int expcls = 4;
         const int nelems = 10;
         byte* __locals = _region.Start;

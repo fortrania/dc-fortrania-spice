@@ -652,11 +652,11 @@ public unsafe partial class SpiceLib
         const int lprint = 126;
         const int c05tp0 = 0;
         const int c05ps0 = 8;
-        const int c05tp1 = 1;
+        const int c05tp1 = 1 /* C05TP0 + 1 */;
         const int c05ps1 = 4;
-        const int c05tp2 = 2;
+        const int c05tp2 = 2 /* C05TP1 + 1 */;
         const int c05ps2 = 14;
-        const int c05tp3 = 3;
+        const int c05tp3 = 3 /* C05TP2 + 1 */;
         const int c05ps3 = 7;
         const int qidx = 1;
         const int maxdeg = 23;

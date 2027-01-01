@@ -212,9 +212,9 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int refbas = 6;
-        const int rdrtyp = 5;
-        const int nref = 7;
+        const int refbas = 6 /* RDRTYP + 1 */;
+        const int rdrtyp = 5 /* NRDR + 1 */;
+        const int nref = 7 /* REFBAS + 1 */;
         const int imple = 0;
         const int impcls = 1;
         const int exple = 3;

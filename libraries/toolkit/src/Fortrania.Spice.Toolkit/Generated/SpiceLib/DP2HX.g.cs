@@ -414,9 +414,9 @@ public unsafe partial class SpiceLib
         const int expin2 = 4;
         const double @base = 16.0;
         const int expinb = 1;
-        const double invfc1 = 2.3283064365386963E-10;
-        const double invfc2 = 1.52587890625E-05;
-        const double invbas = 0.0625;
+        const double invfc1 = 2.3283064365386963E-10 /* 1.0D0 / FACTR1 */;
+        const double invfc2 = 1.52587890625E-05 /* 1.0D0 / FACTR2 */;
+        const double invbas = 0.0625 /* 1.0D0 / BASE */;
         byte* __state = _state_DP2HX;
         if (__state == null)
         {

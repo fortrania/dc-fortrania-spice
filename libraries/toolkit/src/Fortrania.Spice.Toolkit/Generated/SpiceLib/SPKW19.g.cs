@@ -450,14 +450,14 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int maxrec = 198;
-        const int maxrsz = 198;
+        const int maxrsz = 198 /* 2 + (MAXDEG + 1) * (S19PS1 + 1) */;
         const int sidlen = 40;
         const int fprint = 32;
         const int lprint = 126;
         const int s19nst = 3;
         const int s19tp0 = 0;
-        const int s19tp1 = 1;
-        const int s19tp2 = 2;
+        const int s19tp1 = 1 /* S19TP0 + 1 */;
+        const int s19tp2 = 2 /* S19TP1 + 1 */;
         const int maxdeg = 27;
         const int dtype = 19;
         const int nd = 2;

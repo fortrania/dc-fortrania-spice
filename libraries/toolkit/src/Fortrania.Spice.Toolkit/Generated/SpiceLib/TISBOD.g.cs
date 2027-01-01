@@ -916,7 +916,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int maxbod = 157;
-        const int pck = 2;
+        const int pck = 2 /* INERTL + 1 */;
         const int mxpoly = 3;
         const int mxphas = 4;
         const int maxang = 200;

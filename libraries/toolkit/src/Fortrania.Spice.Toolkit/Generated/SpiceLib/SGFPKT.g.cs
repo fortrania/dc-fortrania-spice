@@ -259,13 +259,13 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int npkt = 12;
-        const int pdrtyp = 10;
-        const int pktoff = 16;
-        const int pktsz = 15;
-        const int pktbas = 11;
-        const int pdrbas = 8;
-        const int npdr = 9;
+        const int npkt = 12 /* PKTBAS + 1 */;
+        const int pdrtyp = 10 /* NPDR + 1 */;
+        const int pktoff = 16 /* PKTSZ + 1 */;
+        const int pktsz = 15 /* NRSV + 1 */;
+        const int pktbas = 11 /* PDRTYP + 1 */;
+        const int pdrbas = 8 /* NREF + 1 */;
+        const int npdr = 9 /* PDRBAS + 1 */;
         byte* __locals = _region.Start + 152664;
         if (_region.CurrentSource == BufferSource.Stack)
         {

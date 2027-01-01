@@ -312,11 +312,11 @@ public unsafe partial class SpiceLib
         const int cdscsz = 11;
         const int sdscsz = 24;
         const int eqdsnd = 1;
-        const int lt = 5;
-        const int gt = 3;
-        const int le = 4;
-        const int ge = 2;
-        const int ne = 6;
+        const int lt = 5 /* LE + 1 */;
+        const int gt = 3 /* GE + 1 */;
+        const int le = 4 /* GT + 1 */;
+        const int ge = 2 /* EQ + 1 */;
+        const int ne = 6 /* LT + 1 */;
         int zzekvcmp = 0;
         byte* __locals = _region.Start + 131496;
         if (_region.CurrentSource == BufferSource.Stack)

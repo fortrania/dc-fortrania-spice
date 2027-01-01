@@ -947,16 +947,16 @@ public unsafe partial class SpiceLib
         const int bufsiz = 200;
         const double vtxtol = 1E-12;
         const int maxcgr = 100000;
-        const int kwcgpt = 14;
-        const int dladsz = 8;
+        const int kwcgpt = 14 /* KWVTPL + 1 */;
+        const int dladsz = 8 /* CSZIDX */;
         const int keyxfr = 1;
         const int nvxlst = 50000;
-        const int maxpl = 256000;
-        const int kwvxpt = 10;
-        const int kwvxpl = 11;
-        const int kwplat = 9;
-        const int kwvert = 19;
-        const int keysgr = 2;
+        const int maxpl = 256000 /* MAXPLT / 125 */;
+        const int kwvxpt = 10 /* KWPLAT + 1 */;
+        const int kwvxpl = 11 /* KWVXPT + 1 */;
+        const int kwplat = 9 /* KWVTLS + 1 */;
+        const int kwvert = 19 /* KWVXSZ + 1 */;
+        const int keysgr = 2 /* KEYXFR + 1 */;
         const int none = 0;
         byte* __state = _state_DSKX02;
         if (__state == null)

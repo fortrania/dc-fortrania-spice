@@ -187,7 +187,7 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int cofsiz = 1980000;
+        const int cofsiz = 1980000 /* MXNREC * MAXREC */;
         const double tight = 1E-11;
         const double medtol = 5E-11;
         const int nd = 2;

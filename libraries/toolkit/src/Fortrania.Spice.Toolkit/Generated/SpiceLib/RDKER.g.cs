@@ -412,8 +412,8 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int tabcde = 9;
-        const int endoff = 3;
-        const int indata = 2;
+        const int endoff = 3 /* INDATA + 1 */;
+        const int indata = 2 /* INTEXT + 1 */;
         const int intext = 1;
         byte* __state = _state_RDKER;
         if (__state == null)
@@ -727,10 +727,10 @@ public unsafe partial class SpiceLib
     public void RDKDAT(byte* line, int line_len, int* eof)
     {
         byte* __text = _textBlock;
-        const int endoff = 3;
+        const int endoff = 3 /* INDATA + 1 */;
         const int intext = 1;
         const int tabcde = 9;
-        const int indata = 2;
+        const int indata = 2 /* INTEXT + 1 */;
         byte* __state = _state_RDKER;
         if (__state == null)
         {

@@ -192,16 +192,16 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int mxnvox = 2100;
         const int maxcgr = 100000;
-        const int sicgrd = 8;
+        const int sicgrd = 8 /* SIVTNL + 1 */;
         const int recsys = 3;
         const double vtight = 1E-14;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         const int nsys = 3;
         const int latsys = 1;
         const int nsypar = 10;
         const int pdtsys = 4;
-        const int worksz = 200000;
-        const int spaisz = 148100010;
+        const int worksz = 200000 /* MAXP * 100 */;
+        const int spaisz = 148100010 /* IXIFIX + MAXVXP + MXNVLS + MAXVRT + MAXNPV */;
         byte* __state = _state_F_DSKX02;
         if (__state == null)
         {

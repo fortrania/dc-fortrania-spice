@@ -194,15 +194,15 @@ public unsafe partial class SpiceLib
         const int @int = 3;
         const int staidx = 1;
         const int old = 1;
-        const int rcpidx = 2;
+        const int rcpidx = 2 /* STAIDX + 1 */;
         const int uninit = -1;
-        const int rtidx = 7;
-        const int nridx = 6;
-        const int lcwidx = 19;
+        const int rtidx = 7 /* NRIDX + 1 */;
+        const int nridx = 6 /* NCIDX + 1 */;
+        const int lcwidx = 19 /* LIPIDX + 1 */;
         const int cpsize = 1014;
-        const int ldwidx = 20;
+        const int ldwidx = 20 /* LCWIDX + 1 */;
         const int dpsize = 126;
-        const int liwidx = 21;
+        const int liwidx = 21 /* LDWIDX + 1 */;
         int addrss = 0;
         byte* __locals = _region.Start + 96;
         if (_region.CurrentSource == BufferSource.Stack)
