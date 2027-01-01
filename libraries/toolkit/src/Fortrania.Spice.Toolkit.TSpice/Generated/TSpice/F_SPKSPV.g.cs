@@ -255,12 +255,12 @@ public unsafe partial class TSpiceMain
         gm = 398600.44770326116;
 
         tp[0] = 0.0;
-        tp[1] = Math.Cos(_SpiceLib.PI() / 6.0);
-        tp[2] = Math.Sin(_SpiceLib.PI() / 6.0);
+        tp[1] = Cos(_SpiceLib.PI() / 6.0);
+        tp[2] = Sin(_SpiceLib.PI() / 6.0);
 
         pa[0] = 0.0;
-        pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
-        pa[2] = -Math.Cos(_SpiceLib.PI() / 6.0);
+        pa[1] = Sin(_SpiceLib.PI() / 6.0);
+        pa[2] = -Cos(_SpiceLib.PI() / 6.0);
 
         pv[0] = 0.0;
         pv[1] = 0.0;

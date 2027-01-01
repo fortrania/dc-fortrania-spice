@@ -768,7 +768,7 @@ public unsafe partial class SpiceLib
         {
             theta = i * delta;
 
-            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Math.Cos(theta)), smajor, Arg(&__d3, Math.Sin(theta)), sminor, diff);
+            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Cos(theta)), smajor, Arg(&__d3, Sin(theta)), sminor, diff);
 
             VHAT(diff, udiff);
 
@@ -892,7 +892,7 @@ public unsafe partial class SpiceLib
             // BTWPRX.  To do this, we need the proxy function value at
             // NEWPT.
             //
-            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Math.Cos(newpt)), smajor, Arg(&__d3, Math.Sin(newpt)), sminor, diff);
+            VLCOM3(Arg(&__d1, -1.0), v2, Arg(&__d2, Cos(newpt)), smajor, Arg(&__d3, Sin(newpt)), sminor, diff);
 
             VHAT(diff, udiff);
 

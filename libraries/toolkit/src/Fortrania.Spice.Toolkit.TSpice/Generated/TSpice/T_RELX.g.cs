@@ -185,18 +185,18 @@ public unsafe partial class TSpiceMain
         }
         else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
-            *value = Math.Sin(et_value);
+            *value = Sin(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
-            *value = (et_value * et_value) * Math.Sin(et_value);
+            *value = (et_value * et_value) * Sin(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X).
             //
-            *value = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
+            *value = 2 * et_value * Sin(et_value) + (et_value * et_value) * Cos(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
@@ -204,7 +204,7 @@ public unsafe partial class TSpiceMain
             // This is the 2nd derivative of (X**2)*SIN(X).
             //
             //
-            *value = 2 * Math.Sin(et_value) + 2 * et_value * Math.Cos(et_value) + 2 * et_value * Math.Cos(et_value) + et_value * et_value * (-Math.Sin(et_value));
+            *value = 2 * Sin(et_value) + 2 * et_value * Cos(et_value) + 2 * et_value * Cos(et_value) + et_value * et_value * (-Sin(et_value));
         }
         else
         {
@@ -247,25 +247,25 @@ public unsafe partial class TSpiceMain
         }
         else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
-            fval = Math.Sin(et_value);
+            fval = Sin(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
-            fval = (et_value * et_value) * Math.Sin(et_value);
+            fval = (et_value * et_value) * Sin(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
             //
             // This is the derivative of (X**2)*SIN(X)
             //
-            fval = 2 * et_value * Math.Sin(et_value) + (et_value * et_value) * Math.Cos(et_value);
+            fval = 2 * et_value * Sin(et_value) + (et_value * et_value) * Cos(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525192 /* "D2((X**2)*SIN(X))" */, 17))
         {
             //
             // This is the 2nd derivative of (X**2)*SIN(X)
             //
-            fval = 2 * Math.Sin(et_value) + 2 * et_value * Math.Cos(et_value) + 2 * et_value * Math.Cos(et_value) + et_value * et_value * (-Math.Sin(et_value));
+            fval = 2 * Sin(et_value) + 2 * et_value * Cos(et_value) + 2 * et_value * Cos(et_value) + et_value * et_value * (-Sin(et_value));
         }
         else
         {
@@ -315,11 +315,11 @@ public unsafe partial class TSpiceMain
         }
         else if (IsEqual(svfnam, 80, __text + 524336 /* "SIN(X)" */, 6))
         {
-            dfval = Math.Cos(et_value);
+            dfval = Cos(et_value);
         }
         else if (IsEqual(svfnam, 80, __text + 525096 /* "(X**2)*SIN(X)" */, 13))
         {
-            dfval = (2 * et_value * Math.Sin(et_value)) + ((et_value * et_value) * Math.Cos(et_value));
+            dfval = (2 * et_value * Sin(et_value)) + ((et_value * et_value) * Cos(et_value));
         }
         else if (IsEqual(svfnam, 80, __text + 525016 /* "D((X**2)*SIN(X))" */, 16))
         {
@@ -330,7 +330,7 @@ public unsafe partial class TSpiceMain
             //
             //    2*X*SIN(X) +  (X**2)*COS(X)
             //
-            dfval = (2 * Math.Sin(et_value)) + (2 * et_value * Math.Cos(et_value)) + (2 * et_value * Math.Cos(et_value)) + (et_value * et_value * (-Math.Sin(et_value)));
+            dfval = (2 * Sin(et_value)) + (2 * et_value * Cos(et_value)) + (2 * et_value * Cos(et_value)) + (et_value * et_value * (-Sin(et_value)));
         }
         else
         {

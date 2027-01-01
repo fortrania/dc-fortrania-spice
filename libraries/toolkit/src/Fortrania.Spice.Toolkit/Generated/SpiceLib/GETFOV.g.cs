@@ -1470,8 +1470,8 @@ public unsafe partial class SpiceLib
                 // Signal an error if both are not positive numbers.
                 // Use MINCOS as a tolerance.
                 //
-                cosran = Math.Cos(refang);
-                coscan = Math.Cos(crsang);
+                cosran = Cos(refang);
+                coscan = Cos(crsang);
 
                 if ((cosran < mincos) || (coscan < mincos))
                 {
@@ -1486,8 +1486,8 @@ public unsafe partial class SpiceLib
                 //
                 // Compute the NORMAL vectors to complete step (4).
                 //
-                sinran = Math.Sin(refang);
-                sincan = Math.Sin(crsang);
+                sinran = Sin(refang);
+                sincan = Sin(crsang);
 
                 VLCOM(Arg(&__d1, -cosran), b1, &sinran, b, &normal[0]);
                 VLCOM(Arg(&__d1, -coscan), b2, &sincan, b, &normal[3]);

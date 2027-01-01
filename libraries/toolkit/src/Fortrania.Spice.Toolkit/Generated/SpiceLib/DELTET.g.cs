@@ -456,8 +456,8 @@ public unsafe partial class SpiceLib
                     aet = Math.Round(dleap[i * 2 - 1] + dta + dleap[i * 2 - 2], MidpointRounding.AwayFromZero);
 
                     ma = m[0] + m[1] * aet;
-                    ea = ma + eb * Math.Sin(ma);
-                    ettai = k * Math.Sin(ea);
+                    ea = ma + eb * Sin(ma);
+                    ettai = k * Sin(ea);
 
                     et = dleap[i * 2 - 1] + dta + dleap[i * 2 - 2] + ettai;
 
@@ -496,8 +496,8 @@ public unsafe partial class SpiceLib
         }
 
         ma = m[0] + m[1] * aet;
-        ea = ma + eb * Math.Sin(ma);
-        ettai = k * Math.Sin(ea);
+        ea = ma + eb * Sin(ma);
+        ettai = k * Sin(ea);
 
         *delta = dta + leaps + ettai;
 

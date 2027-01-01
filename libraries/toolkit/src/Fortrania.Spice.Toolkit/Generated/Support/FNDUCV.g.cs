@@ -363,7 +363,7 @@ public unsafe partial class Support
             degree_value = _SpiceLib.PI() / 180.0;
             arcmin_value = degree_value / 60.0;
             arcsec_value = arcmin_value / 60.0;
-            scale_value = 1.0 / Math.Sin(arcsec_value);
+            scale_value = 1.0 / Sin(arcsec_value);
 
             secang_value = arcsec_value * 15.0;
             minang_value = arcmin_value * 15.0;

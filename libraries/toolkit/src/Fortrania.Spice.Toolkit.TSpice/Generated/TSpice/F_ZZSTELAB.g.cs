@@ -479,11 +479,11 @@ public unsafe partial class TSpiceMain
                 // observer relative to the solar system barycenter (that
                 // is, the origin of the frame).
                 //
-                _SpiceLib.VLCOM(Arg(&__d1, r * Math.Cos(w * t)), e1, Arg(&__d2, r * Math.Sin(w * t)), e2, pobs);
+                _SpiceLib.VLCOM(Arg(&__d1, r * Cos(w * t)), e1, Arg(&__d2, r * Sin(w * t)), e2, pobs);
 
-                _SpiceLib.VLCOM(Arg(&__d1, -(w * r * Math.Sin(w * t))), e1, Arg(&__d2, w * r * Math.Cos(w * t)), e2, vobs);
+                _SpiceLib.VLCOM(Arg(&__d1, -(w * r * Sin(w * t))), e1, Arg(&__d2, w * r * Cos(w * t)), e2, vobs);
 
-                _SpiceLib.VLCOM(Arg(&__d1, -(w * w * r * Math.Cos(w * t))), e1, Arg(&__d2, -(w * w * r * Math.Sin(w * t))), e2, acc);
+                _SpiceLib.VLCOM(Arg(&__d1, -(w * w * r * Cos(w * t))), e1, Arg(&__d2, -(w * w * r * Sin(w * t))), e2, acc);
 
                 //
                 // Adjust the signs of the velocity and acceleration.

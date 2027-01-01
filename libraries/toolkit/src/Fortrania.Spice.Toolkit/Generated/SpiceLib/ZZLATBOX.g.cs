@@ -336,18 +336,18 @@ public unsafe partial class SpiceLib
         //
         if (minlat >= 0.0)
         {
-            outrad = Math.Cos(minlat) * maxr;
-            inrad = Math.Cos(maxlat) * minr;
+            outrad = Cos(minlat) * maxr;
+            inrad = Cos(maxlat) * minr;
         }
         else if (maxlat <= 0.0)
         {
-            outrad = Math.Cos(maxlat) * maxr;
-            inrad = Math.Cos(minlat) * minr;
+            outrad = Cos(maxlat) * maxr;
+            inrad = Cos(minlat) * minr;
         }
         else
         {
             outrad = maxr;
-            inrad = Math.Cos(Math.Max(Math.Abs(maxlat), Math.Abs(minlat))) * minr;
+            inrad = Cos(Math.Max(Math.Abs(maxlat), Math.Abs(minlat))) * minr;
         }
 
         //
@@ -364,11 +364,11 @@ public unsafe partial class SpiceLib
         //
         if (hdlon <= HALFPI())
         {
-            lr_value = outrad - (inrad * Math.Cos(hdlon));
+            lr_value = outrad - (inrad * Cos(hdlon));
         }
         else
         {
-            lr_value = (1.0 - Math.Cos(hdlon)) * outrad;
+            lr_value = (1.0 - Cos(hdlon)) * outrad;
         }
 
         //
@@ -382,7 +382,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            lt_value = 2.0 * outrad * Math.Sin(hdlon);
+            lt_value = 2.0 * outrad * Sin(hdlon);
         }
 
         //
@@ -391,18 +391,18 @@ public unsafe partial class SpiceLib
         //
         if (minlat >= 0.0)
         {
-            maxz = maxr * Math.Sin(maxlat);
-            minz = minr * Math.Sin(minlat);
+            maxz = maxr * Sin(maxlat);
+            minz = minr * Sin(minlat);
         }
         else if (maxlat <= 0.0)
         {
-            maxz = minr * Math.Sin(maxlat);
-            minz = maxr * Math.Sin(minlat);
+            maxz = minr * Sin(maxlat);
+            minz = maxr * Sin(minlat);
         }
         else
         {
-            maxz = maxr * Math.Sin(maxlat);
-            minz = maxr * Math.Sin(minlat);
+            maxz = maxr * Sin(maxlat);
+            minz = maxr * Sin(minlat);
         }
 
         lz_value = maxz - minz;

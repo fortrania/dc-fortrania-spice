@@ -961,7 +961,7 @@ public unsafe partial class SpiceLib
             // sine and cosine of the eccentric anomaly, then let ATAN2
             // find the eccentric anomaly.
             //
-            cosea = (ecc + Math.Cos(nu)) / (1.0 + ecc * Math.Cos(nu));
+            cosea = (ecc + Cos(nu)) / (1.0 + ecc * Cos(nu));
 
             //
             // Here we use the relationships (here b is the length
@@ -974,11 +974,11 @@ public unsafe partial class SpiceLib
             //             = (r/rp) \/ (1-e) / (1+e)  sin(nu)
             //
             //
-            sinea = (rmag / rp) * Math.Sqrt((1.0 - ecc) / (1.0 + ecc)) * Math.Sin(nu);
+            sinea = (rmag / rp) * Math.Sqrt((1.0 - ecc) / (1.0 + ecc)) * Sin(nu);
 
             ea = Math.Atan2(sinea, cosea);
 
-            m0 = Math.CopySign(ea - ecc * Math.Sin(ea), nu);
+            m0 = Math.CopySign(ea - ecc * Sin(ea), nu);
 
             if (m0 < 0.0)
             {
@@ -987,7 +987,7 @@ public unsafe partial class SpiceLib
         }
         else if (ecc > 1.0)
         {
-            coshf = (ecc + Math.Cos(nu)) / (1.0 + ecc * Math.Cos(nu));
+            coshf = (ecc + Cos(nu)) / (1.0 + ecc * Cos(nu));
 
             ea = DACOSH(Arg(&__d1, Math.Max(1.0, coshf)));
 

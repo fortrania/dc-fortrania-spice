@@ -290,7 +290,7 @@ public unsafe partial class SpiceLib
 
         VHATIP(locaxi);
 
-        cosang = Math.Cos(locang);
+        cosang = Cos(locang);
 
         //
         // Calculate the offsets of the endpoints from the apex,

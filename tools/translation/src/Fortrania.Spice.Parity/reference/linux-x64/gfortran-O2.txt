@@ -4,7 +4,8 @@
 #
 # Toolkit:  N0067
 # Compiler: GNU Fortran 15.2.0, x86_64-linux-gnu
-# Options:  -m64 -std=legacy -O2 -ffp-contract=off -fno-tree-vectorize
+# Options:  -m64 -std=legacy -O2 -ffp-contract=off -fno-tree-vectorize -finline-matmul-limit=2147483647
+# Sine and cosine: CORE-MATH, commit 441f0ee772d5643ff21b223ebdaf320505302694
 # System:   linux-x64
 STR2ET  1  -1.5776424202706340E+008
 STR2ET  1   1.4025438330808121E+008

@@ -439,9 +439,9 @@ public unsafe partial class SpiceLib
                 //
                 if (irez_value != 2)
                 {
-                    xndt = del1_value * Math.Sin(xli_value - fasx2) + del2_value * Math.Sin(2.0 * (xli_value - fasx4)) + del3_value * Math.Sin(3.0 * (xli_value - fasx6));
+                    xndt = del1_value * Sin(xli_value - fasx2) + del2_value * Sin(2.0 * (xli_value - fasx4)) + del3_value * Sin(3.0 * (xli_value - fasx6));
                     xldot = xni_value + xfact_value;
-                    xnddt = del1_value * Math.Cos(xli_value - fasx2) + 2.0 * del2_value * Math.Cos(2.0 * (xli_value - fasx4)) + 3.0 * del3_value * Math.Cos(3.0 * (xli_value - fasx6));
+                    xnddt = del1_value * Cos(xli_value - fasx2) + 2.0 * del2_value * Cos(2.0 * (xli_value - fasx4)) + 3.0 * del3_value * Cos(3.0 * (xli_value - fasx6));
                     xnddt = xnddt * xldot;
                 }
                 else
@@ -453,9 +453,9 @@ public unsafe partial class SpiceLib
                     xomi = argpo_value + argpdot_value * atime_value;
                     x2omi = xomi + xomi;
                     x2li = xli_value + xli_value;
-                    xndt = d2201_value * Math.Sin(x2omi + xli_value - g22) + d2211_value * Math.Sin(xli_value - g22) + d3210_value * Math.Sin(xomi + xli_value - g32) + d3222_value * Math.Sin(-xomi + xli_value - g32) + d4410_value * Math.Sin(x2omi + x2li - g44) + d4422_value * Math.Sin(x2li - g44) + d5220_value * Math.Sin(xomi + xli_value - g52) + d5232_value * Math.Sin(-xomi + xli_value - g52) + d5421_value * Math.Sin(xomi + x2li - g54) + d5433_value * Math.Sin(-xomi + x2li - g54);
+                    xndt = d2201_value * Sin(x2omi + xli_value - g22) + d2211_value * Sin(xli_value - g22) + d3210_value * Sin(xomi + xli_value - g32) + d3222_value * Sin(-xomi + xli_value - g32) + d4410_value * Sin(x2omi + x2li - g44) + d4422_value * Sin(x2li - g44) + d5220_value * Sin(xomi + xli_value - g52) + d5232_value * Sin(-xomi + xli_value - g52) + d5421_value * Sin(xomi + x2li - g54) + d5433_value * Sin(-xomi + x2li - g54);
                     xldot = xni_value + xfact_value;
-                    xnddt = d2201_value * Math.Cos(x2omi + xli_value - g22) + d2211_value * Math.Cos(xli_value - g22) + d3210_value * Math.Cos(xomi + xli_value - g32) + d3222_value * Math.Cos(-xomi + xli_value - g32) + d5220_value * Math.Cos(xomi + xli_value - g52) + d5232_value * Math.Cos(-xomi + xli_value - g52) + 2.0 * (d4410_value * Math.Cos(x2omi + x2li - g44) + d4422_value * Math.Cos(x2li - g44) + d5421_value * Math.Cos(xomi + x2li - g54) + d5433_value * Math.Cos(-xomi + x2li - g54));
+                    xnddt = d2201_value * Cos(x2omi + xli_value - g22) + d2211_value * Cos(xli_value - g22) + d3210_value * Cos(xomi + xli_value - g32) + d3222_value * Cos(-xomi + xli_value - g32) + d5220_value * Cos(xomi + xli_value - g52) + d5232_value * Cos(-xomi + xli_value - g52) + 2.0 * (d4410_value * Cos(x2omi + x2li - g44) + d4422_value * Cos(x2li - g44) + d5421_value * Cos(xomi + x2li - g54) + d5433_value * Cos(-xomi + x2li - g54));
                     xnddt = xnddt * xldot;
                 }
 

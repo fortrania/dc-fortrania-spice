@@ -2884,7 +2884,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.EQSTR(crdsys, 32, __text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, __text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14) || _SpiceLib.EQSTR(crdsys, 32, __text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
-                    if (Math.Cos(*refval) == 1.0)
+                    if (Cos(*refval) == 1.0)
                     {
                         //
                         // The condition
@@ -3152,7 +3152,7 @@ public unsafe partial class TSpiceMain
                             Assign(qname, 200, __text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                            if (Math.Cos(*refval) == 1.0)
+                            if (Cos(*refval) == 1.0)
                             {
                                 *xet = t2_value;
                                 *et = finish_value;
@@ -3238,7 +3238,7 @@ public unsafe partial class TSpiceMain
                             Assign(qname, 200, __text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                            if (Math.Cos(*refval) == -1.0)
+                            if (Cos(*refval) == -1.0)
                             {
                                 *xet = t2_value;
                             }
@@ -3867,7 +3867,7 @@ public unsafe partial class TSpiceMain
 
                 if (_SpiceLib.EQSTR(crdsys, 32, __text + 174600 /* PGRSYS = "PLANETOGRAPHIC" */, 14))
                 {
-                    if (Math.Cos(*refval) == 1.0)
+                    if (Cos(*refval) == 1.0)
                     {
                         //
                         // The condition
@@ -3936,7 +3936,7 @@ public unsafe partial class TSpiceMain
                 }
                 else if (_SpiceLib.EQSTR(crdsys, 32, __text + 466592 /* CYLSYS = "CYLINDRICAL" */, 11) || _SpiceLib.EQSTR(crdsys, 32, __text + 222512 /* RADSYS = "RA/DEC" */, 6))
                 {
-                    if (Math.Cos(*refval) == 1.0)
+                    if (Cos(*refval) == 1.0)
                     {
                         //
                         // The condition
@@ -4311,7 +4311,7 @@ public unsafe partial class TSpiceMain
                             Assign(qname, 200, __text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                            if (Math.Cos(*refval) == 1.0)
+                            if (Cos(*refval) == 1.0)
                             {
                                 *xet = t2_value;
                                 *et = finish_value;
@@ -4376,7 +4376,7 @@ public unsafe partial class TSpiceMain
                             Assign(qname, 200, __text + 515368 /* "Interval start # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                            if (Math.Sin(*refval) > 0.0)
+                            if (Sin(*refval) > 0.0)
                             {
                                 *et1 = et1_value;
                                 *ltoff = ltoff_value;
@@ -4440,7 +4440,7 @@ public unsafe partial class TSpiceMain
                             Assign(qname, 200, __text + 521736 /* "Interval stop  # (0)" */, 20);
                             _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                            if (Math.Cos(*refval) == -1.0)
+                            if (Cos(*refval) == -1.0)
                             {
                                 *xet = t2_value;
                             }
@@ -5148,7 +5148,7 @@ public unsafe partial class TSpiceMain
                 }
                 else
                 {
-                    if (Math.Cos(*refval) == -1)
+                    if (Cos(*refval) == -1)
                     {
                         //
                         // We don't expect to find any intervals.
@@ -5268,7 +5268,7 @@ public unsafe partial class TSpiceMain
                             //
                             // WRITE (*,*) 1, START, FINISH
                             //
-                            if (Math.Cos(*refval) == 1)
+                            if (Cos(*refval) == 1)
                             {
                                 //
                                 // The stop time actually should be T2, since the
@@ -5360,7 +5360,7 @@ public unsafe partial class TSpiceMain
                             //
                             // This is the normal case.
                             //
-                            if (Math.Cos(*refval) == 1)
+                            if (Cos(*refval) == 1)
                             {
                                 //
                                 // The start time actually should be T1, since the
@@ -6167,7 +6167,7 @@ public unsafe partial class TSpiceMain
                     // The number of expected intervals depends on the
                     // case index.
                     //
-                    if (Math.Cos(*refval) == -1.0)
+                    if (Cos(*refval) == -1.0)
                     {
                         //
                         // Make sure we found no intervals.
@@ -6313,7 +6313,7 @@ public unsafe partial class TSpiceMain
                             //
                             // WRITE (*,*) 1, START, FINISH
                             //
-                            if (Math.Cos(*refval) == 1.0)
+                            if (Cos(*refval) == 1.0)
                             {
                                 //
                                 // This is a special case: the < condition
@@ -6501,7 +6501,7 @@ public unsafe partial class TSpiceMain
                             //
                             // This is the normal case.
                             //
-                            if (Math.Cos(*refval) == 1.0)
+                            if (Cos(*refval) == 1.0)
                             {
                                 //
                                 // This is a special case: the > condition
@@ -6697,7 +6697,7 @@ public unsafe partial class TSpiceMain
                                 Assign(qname, 200, __text + 521736 /* "Interval stop  # (0)" */, 20);
                                 _SpiceLib.REPMI(qname, 200, __text + 1000 /* "#" */, 1, Arg(&__i1, 1), qname, 200);
 
-                                if (Math.Sin(*refval) >= 0.0)
+                                if (Sin(*refval) >= 0.0)
                                 {
                                     *et1 = et1_value;
                                     *ltoff = ltoff_value;

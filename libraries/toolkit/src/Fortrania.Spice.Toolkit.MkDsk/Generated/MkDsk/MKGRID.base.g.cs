@@ -536,7 +536,7 @@ public unsafe partial class MkDskMain
                     toplat = Math.Min(_SpiceLib.HALFPI(), toplat);
                 }
 
-                if (Math.Sin(toplat) == 1.0)
+                if (Sin(toplat) == 1.0)
                 {
                     //
                     // We consider the top row to be at the pole. Note that
@@ -573,7 +573,7 @@ public unsafe partial class MkDskMain
                     botlat = Math.Max(-_SpiceLib.HALFPI(), botlat);
                 }
 
-                if (Math.Sin(botlat) == -1.0)
+                if (Sin(botlat) == -1.0)
                 {
                     //
                     // We consider the bottom row to be at the pole. Note

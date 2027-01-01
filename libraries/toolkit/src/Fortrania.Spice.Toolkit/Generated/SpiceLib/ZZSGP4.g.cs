@@ -1229,7 +1229,7 @@ public unsafe partial class SpiceLib
             }
 
             x1mth2_value = 1.0 - cosio2;
-            *cc4 = 2.0 * no_value * coef1 * ao * omeosq * (eta_value * (2.0 + 0.5 * etasq) + ecco_value * (0.5 + 2.0 * etasq) - j2_value * tsi / (ao * psisq) * (-(3.0 * con41_value * (1.0 - 2.0 * eeta + etasq * (1.5 - 0.5 * eeta))) + 0.75 * x1mth2_value * (2.0 * etasq - eeta * (1.0 + etasq)) * Math.Cos(2.0 * *argpo)));
+            *cc4 = 2.0 * no_value * coef1 * ao * omeosq * (eta_value * (2.0 + 0.5 * etasq) + ecco_value * (0.5 + 2.0 * etasq) - j2_value * tsi / (ao * psisq) * (-(3.0 * con41_value * (1.0 - 2.0 * eeta + etasq * (1.5 - 0.5 * eeta))) + 0.75 * x1mth2_value * (2.0 * etasq - eeta * (1.0 + etasq)) * Cos(2.0 * *argpo)));
             *cc5 = 2.0 * coef1 * ao * omeosq * (1.0 + 2.75 * (etasq + eeta) + eeta * etasq);
             cosio4 = cosio2 * cosio2;
             temp1 = 1.5 * j2_value * pinvsq * no_value;
@@ -1240,7 +1240,7 @@ public unsafe partial class SpiceLib
             xhdot1 = -(temp1 * cosio);
             *nodedot = xhdot1 + (0.5 * temp2 * (4.0 - 19.0 * cosio2) + 2.0 * temp3 * (3.0 - 7.0 * cosio2)) * cosio;
             xpidot = argpdot_value + *nodedot;
-            *omgcof = bstar_value * cc3 * Math.Cos(*argpo);
+            *omgcof = bstar_value * cc3 * Cos(*argpo);
             *xmcof = 0.0;
 
             if (ecco_value > 0.0001)
@@ -1264,8 +1264,8 @@ public unsafe partial class SpiceLib
             }
 
             *aycof = -(0.5 * j3oj2_value * sinio);
-            *delmo = Pow((1.0 + eta_value * Math.Cos(*mo)), 3);
-            *sinmao = Math.Sin(*mo);
+            *delmo = Pow((1.0 + eta_value * Cos(*mo)), 3);
+            *sinmao = Sin(*mo);
             *x7thm1 = 7.0 * cosio2 - 1.0;
 
             //
@@ -1797,14 +1797,14 @@ public unsafe partial class SpiceLib
         if (!(*dosimp != 0))
         {
             delomg = *omgcof * t_value;
-            delm = *xmcof * (Pow((1.0 + *eta * Math.Cos(xmdf)), 3) - *delmo);
+            delm = *xmcof * (Pow((1.0 + *eta * Cos(xmdf)), 3) - *delmo);
             temp = delomg + delm;
             mm = xmdf + temp;
             argpm = omgadf - temp;
             t3 = t2 * t_value;
             t4 = t3 * t_value;
             tempa = tempa - *d2 * t2 - *d3 * t3 - *d4 * t4;
-            tempe = tempe + bstar_value * *cc5 * (Math.Sin(mm) - *sinmao);
+            tempe = tempe + bstar_value * *cc5 * (Sin(mm) - *sinmao);
             templ = templ + *t3cof * t3 + t4 * (*t4cof + t_value * *t5cof);
         }
 
@@ -1893,8 +1893,8 @@ public unsafe partial class SpiceLib
         //
         // Compute extra mean quantities
         //
-        sinim = Math.Sin(inclm);
-        cosim = Math.Cos(inclm);
+        sinim = Sin(inclm);
+        cosim = Cos(inclm);
 
         //
         // Add lunar-solar periodics
@@ -1944,8 +1944,8 @@ public unsafe partial class SpiceLib
 
         if (dodeep_value != 0)
         {
-            sinip = Math.Sin(xincp);
-            cosip = Math.Cos(xincp);
+            sinip = Sin(xincp);
+            cosip = Cos(xincp);
             aycof_value = -(0.5 * j3oj2_value * sinip);
 
             //
@@ -1962,9 +1962,9 @@ public unsafe partial class SpiceLib
             }
         }
 
-        axnl = eccp * Math.Cos(argpp);
+        axnl = eccp * Cos(argpp);
         temp = 1.0 / (am * (1.0 - eccp * eccp));
-        aynl = eccp * Math.Sin(argpp) + temp * aycof_value;
+        aynl = eccp * Sin(argpp) + temp * aycof_value;
         xl = mp + argpp + nodep + temp * xlcof_value * axnl;
 
         //
@@ -1984,8 +1984,8 @@ public unsafe partial class SpiceLib
         while ((temp >= 1E-12) && (iter < 10))
         {
             iter = iter + 1;
-            sineo1 = Math.Sin(eo1);
-            coseo1 = Math.Cos(eo1);
+            sineo1 = Sin(eo1);
+            coseo1 = Cos(eo1);
             tem5 = 1.0 - coseo1 * axnl - sineo1 * aynl;
             tem5 = (u - aynl * coseo1 + axnl * sineo1 - eo1) / tem5;
             temp = Math.Abs(tem5);
@@ -2061,12 +2061,12 @@ public unsafe partial class SpiceLib
         // Orientation vectors.
         //
 
-        sinsu = Math.Sin(su);
-        cossu = Math.Cos(su);
-        snod = Math.Sin(xnode);
-        cnod = Math.Cos(xnode);
-        sini = Math.Sin(xinc);
-        cosi = Math.Cos(xinc);
+        sinsu = Sin(su);
+        cossu = Cos(su);
+        snod = Sin(xnode);
+        cnod = Cos(xnode);
+        sini = Sin(xinc);
+        cosi = Cos(xinc);
         xmx = -(snod * cosi);
         xmy = cnod * cosi;
         ux = xmx * sinsu + cnod * cossu;

@@ -851,8 +851,8 @@ public unsafe partial class TSpiceMain
                 // The point lies in the y-z plane.
                 //
                 viewpt[0] = 0.0;
-                viewpt[1] = scale * b * Math.Cos(theta);
-                viewpt[2] = scale * c * Math.Sin(theta);
+                viewpt[1] = scale * b * Cos(theta);
+                viewpt[2] = scale * c * Sin(theta);
 
                 //
                 // In addition to creating a viewing point, create generating
@@ -867,9 +867,9 @@ public unsafe partial class TSpiceMain
                 //
                 // The point lies in the x-z plane.
                 //
-                viewpt[0] = scale * a * Math.Cos(theta);
+                viewpt[0] = scale * a * Cos(theta);
                 viewpt[1] = 0.0;
-                viewpt[2] = scale * c * Math.Sin(theta);
+                viewpt[2] = scale * c * Sin(theta);
 
                 _SpiceLib.VPACK(&a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), gv1);
                 _SpiceLib.VPACK(Arg(&__d1, 0.0), Arg(&__d2, 0.0), &c, gv2);
@@ -879,8 +879,8 @@ public unsafe partial class TSpiceMain
                 //
                 // The point lies in the x-Y plane.
                 //
-                viewpt[0] = scale * a * Math.Cos(theta);
-                viewpt[1] = scale * b * Math.Sin(theta);
+                viewpt[0] = scale * a * Cos(theta);
+                viewpt[1] = scale * b * Sin(theta);
                 viewpt[2] = 0.0;
 
                 _SpiceLib.VPACK(&a, Arg(&__d1, 0.0), Arg(&__d2, 0.0), gv1);

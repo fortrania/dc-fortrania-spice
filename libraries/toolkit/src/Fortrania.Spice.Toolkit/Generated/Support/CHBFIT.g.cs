@@ -467,7 +467,7 @@ public unsafe partial class Support
                 int __last2 = i;
                 for (k = 1; k <= __last2; k += 1)
                 {
-                    rtab[k + i * 25 - 26] = Math.Cos(_SpiceLib.PI() * (k - 0.5) / i);
+                    rtab[k + i * 25 - 26] = Cos(_SpiceLib.PI() * (k - 0.5) / i);
                 }
             }
 
@@ -552,7 +552,7 @@ public unsafe partial class Support
                         //
                         arg = _SpiceLib.PI() * (k - 0.5) / j;
 
-                        ttab[k + i * 25 + j * 625 - 651] = Math.Cos((i - 1) * arg);
+                        ttab[k + i * 25 + j * 625 - 651] = Cos((i - 1) * arg);
                     }
                 }
             }

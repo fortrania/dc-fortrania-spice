@@ -299,7 +299,7 @@ public unsafe partial class TSpiceMain
         dstval[13] = nmiles * 0.001;
         dstval[14] = yards * 0.001;
         dstval[15] = _SpiceLib.CLIGHT() * _SpiceLib.JYEAR();
-        dstval[16] = au / Math.Sin(_SpiceLib.RPD() / 3600);
+        dstval[16] = au / Sin(_SpiceLib.RPD() / 3600);
 
         //
         // Initialize time units. We'll use seconds as our base unit.

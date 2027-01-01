@@ -406,17 +406,17 @@ public unsafe partial class SpiceLib
         //
         // Construct the matrix directly.
         //
-        jacobi[0] = Math.Cos(lon_value) * Math.Cos(lat_value);
-        jacobi[1] = Math.Sin(lon_value) * Math.Cos(lat_value);
-        jacobi[2] = Math.Sin(lat_value);
+        jacobi[0] = Cos(lon_value) * Cos(lat_value);
+        jacobi[1] = Sin(lon_value) * Cos(lat_value);
+        jacobi[2] = Sin(lat_value);
 
-        jacobi[3] = -(r_value * Math.Sin(lon_value) * Math.Cos(lat_value));
-        jacobi[4] = r_value * Math.Cos(lon_value) * Math.Cos(lat_value);
+        jacobi[3] = -(r_value * Sin(lon_value) * Cos(lat_value));
+        jacobi[4] = r_value * Cos(lon_value) * Cos(lat_value);
         jacobi[5] = 0.0;
 
-        jacobi[6] = -(r_value * Math.Cos(lon_value) * Math.Sin(lat_value));
-        jacobi[7] = -(r_value * Math.Sin(lon_value) * Math.Sin(lat_value));
-        jacobi[8] = r_value * Math.Cos(lat_value);
+        jacobi[6] = -(r_value * Cos(lon_value) * Sin(lat_value));
+        jacobi[7] = -(r_value * Sin(lon_value) * Sin(lat_value));
+        jacobi[8] = r_value * Cos(lat_value);
 
         return;
     }

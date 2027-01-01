@@ -634,7 +634,7 @@ public unsafe partial class SpiceLib
         if (intdt != 0 && outtdb != 0)
         {
             tdt = mytime;
-            tdb = tdt + k_value * Math.Sin(m[0] + m[1] * tdt + eb_value * Math.Sin(m[0] + m[1] * tdt));
+            tdb = tdt + k_value * Sin(m[0] + m[1] * tdt + eb_value * Sin(m[0] + m[1] * tdt));
 
             mytime = tdb;
         }
@@ -767,7 +767,7 @@ public unsafe partial class SpiceLib
 
             for (i = 1; i <= 3; i += 1)
             {
-                tdt = tdb - k_value * Math.Sin(m[0] + m[1] * tdt + eb_value * Math.Sin(m[0] + m[1] * tdt));
+                tdt = tdb - k_value * Sin(m[0] + m[1] * tdt + eb_value * Sin(m[0] + m[1] * tdt));
             }
 
             mytime = tdt;

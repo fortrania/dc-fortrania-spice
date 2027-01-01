@@ -408,11 +408,11 @@ public unsafe partial class SpiceLib
         double r_value = *r;
         double colat_value = *colat;
         double slon_value = *slon;
-        ccolat = Math.Cos(colat_value);
-        scolat = Math.Sin(colat_value);
+        ccolat = Cos(colat_value);
+        scolat = Sin(colat_value);
 
-        clong = Math.Cos(slon_value);
-        slong = Math.Sin(slon_value);
+        clong = Cos(slon_value);
+        slong = Sin(slon_value);
 
         jacobi[0] = clong * scolat;
         jacobi[1] = slong * scolat;

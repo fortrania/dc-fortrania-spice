@@ -229,18 +229,18 @@ public unsafe partial class TSpiceMain
         quats[2] = 0.0;
         quats[3] = 0.0;
 
-        quats[4] = Math.Cos(0.1);
-        quats[5] = Math.Sin(0.1);
+        quats[4] = Cos(0.1);
+        quats[5] = Sin(0.1);
         quats[6] = 0.0;
         quats[7] = 0.0;
 
-        quats[8] = Math.Cos(0.15);
-        quats[9] = Math.Sin(0.15);
+        quats[8] = Cos(0.15);
+        quats[9] = Sin(0.15);
         quats[10] = 0.0;
         quats[11] = 0.0;
 
-        quats[12] = Math.Cos(0.25);
-        quats[13] = Math.Sin(0.25);
+        quats[12] = Cos(0.25);
+        quats[13] = Sin(0.25);
         quats[14] = 0.0;
         quats[15] = 0.0;
 
@@ -446,7 +446,7 @@ public unsafe partial class TSpiceMain
 
         _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 79904 /* "SPICE(ZEROQUATERNION)" */, 21, ok);
 
-        quats[12] = Math.Cos(0.25);
+        quats[12] = Cos(0.25);
 
         //
         // Finally, check one good case.

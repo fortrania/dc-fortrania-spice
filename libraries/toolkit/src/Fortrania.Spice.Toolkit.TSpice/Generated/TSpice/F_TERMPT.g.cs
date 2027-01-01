@@ -5085,11 +5085,11 @@ public unsafe partial class TSpiceMain
 
                                                 if (isumbr_value != 0)
                                                 {
-                                                    _SpiceLib.VLCOM(Arg(&__d1, srcrad_value * Math.Cos(asize_value)), ctperp, Arg(&__d2, -(srcrad_value * Math.Sin(asize_value))), ctrdir, vrtoff);
+                                                    _SpiceLib.VLCOM(Arg(&__d1, srcrad_value * Cos(asize_value)), ctperp, Arg(&__d2, -(srcrad_value * Sin(asize_value))), ctrdir, vrtoff);
                                                 }
                                                 else
                                                 {
-                                                    _SpiceLib.VLCOM(Arg(&__d1, -(srcrad_value * Math.Cos(asize_value))), ctperp, Arg(&__d2, -(srcrad_value * Math.Sin(asize_value))), ctrdir, vrtoff);
+                                                    _SpiceLib.VLCOM(Arg(&__d1, -(srcrad_value * Cos(asize_value))), ctperp, Arg(&__d2, -(srcrad_value * Sin(asize_value))), ctrdir, vrtoff);
                                                 }
 
                                                 _SpiceLib.VADD(axis, vrtoff, vertex);
@@ -7494,7 +7494,7 @@ public unsafe partial class TSpiceMain
                         //
                         // We're working only with umbral shadows.
                         //
-                        _SpiceLib.VLCOM(Arg(&__d1, srcrad_value * Math.Cos(asize_value)), ctperp, Arg(&__d2, -(srcrad_value * Math.Sin(asize_value))), ctrdir, vrtoff);
+                        _SpiceLib.VLCOM(Arg(&__d1, srcrad_value * Cos(asize_value)), ctperp, Arg(&__d2, -(srcrad_value * Sin(asize_value))), ctrdir, vrtoff);
 
                         _SpiceLib.VADD(axis, vrtoff, vertex);
 

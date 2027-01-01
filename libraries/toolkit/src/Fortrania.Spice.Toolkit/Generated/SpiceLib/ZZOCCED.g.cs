@@ -1401,7 +1401,7 @@ public unsafe partial class SpiceLib
             // associated with the viewing point.  This is the angular
             // radius of our minimum bounding cone.
             //
-            minang[smlidx - 1] = Math.Atan2(Math.Cos(tilt) * minlen, Math.Sin(tilt) * minlen + xdist[smlidx - 1]);
+            minang[smlidx - 1] = Math.Atan2(Cos(tilt) * minlen, Sin(tilt) * minlen + xdist[smlidx - 1]);
 
             //
             // Compute angular separation of the transformed centers.

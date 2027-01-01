@@ -4075,7 +4075,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
-        *lon = bounds[1] + ((*margin / 2) / Math.Cos(*lat));
+        *lon = bounds[1] + ((*margin / 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4100,7 +4100,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
-        *lon = bounds[1] + ((*margin * 2) / Math.Cos(*lat));
+        *lon = bounds[1] + ((*margin * 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4132,7 +4132,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
-        *lon = bounds[0] - ((*margin / 2) / Math.Cos(*lat));
+        *lon = bounds[0] - ((*margin / 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4157,7 +4157,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[3] - *margin;
-        *lon = bounds[0] - ((*margin * 2) / Math.Cos(*lat));
+        *lon = bounds[0] - ((*margin * 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4193,7 +4193,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
-        *lon = bounds[1] + ((*margin / 2) / Math.Cos(*lat));
+        *lon = bounds[1] + ((*margin / 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4218,7 +4218,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
-        *lon = bounds[1] + ((*margin * 2) / Math.Cos(*lat));
+        *lon = bounds[1] + ((*margin * 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4250,7 +4250,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
-        *lon = bounds[0] - ((*margin / 2) / Math.Cos(*lat));
+        *lon = bounds[0] - ((*margin / 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 
@@ -4275,7 +4275,7 @@ public unsafe partial class TSpiceMain
 
         *r = bounds[5];
         *lat = bounds[2] + *margin;
-        *lon = bounds[0] - ((*margin * 2) / Math.Cos(*lat));
+        *lon = bounds[0] - ((*margin * 2) / Cos(*lat));
 
         _SpiceLib.LATREC(r, lon, lat, xxpt);
 

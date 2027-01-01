@@ -931,18 +931,18 @@ public unsafe partial class SpiceLib
         //
         // Compute the various sines and cosines that we need.
         //
-        ca = Math.Cos(eulang[0]);
-        sa = Math.Sin(eulang[0]);
+        ca = Cos(eulang[0]);
+        sa = Sin(eulang[0]);
 
         if (*axisa == *axisc)
         {
-            u = Math.Cos(eulang[1]);
-            v = d * Math.Sin(eulang[1]);
+            u = Cos(eulang[1]);
+            v = d * Sin(eulang[1]);
         }
         else
         {
-            u = -(d * Math.Sin(eulang[1]));
-            v = Math.Cos(eulang[1]);
+            u = -(d * Sin(eulang[1]));
+            v = Cos(eulang[1]);
         }
 
         //
@@ -1579,18 +1579,18 @@ public unsafe partial class SpiceLib
         //
         // Compute the various sines and cosines that we need.
         //
-        ca = Math.Cos(locang[0]);
-        sa = Math.Sin(locang[0]);
+        ca = Cos(locang[0]);
+        sa = Sin(locang[0]);
 
         if (locaxa == locaxc)
         {
-            u = Math.Cos(locang[1]);
-            v = d * Math.Sin(locang[1]);
+            u = Cos(locang[1]);
+            v = d * Sin(locang[1]);
         }
         else
         {
-            u = -(d * Math.Sin(locang[1]));
-            v = Math.Cos(locang[1]);
+            u = -(d * Sin(locang[1]));
+            v = Cos(locang[1]);
         }
 
         //

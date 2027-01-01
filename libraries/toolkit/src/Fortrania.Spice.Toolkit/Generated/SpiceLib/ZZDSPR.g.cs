@@ -341,10 +341,10 @@ public unsafe partial class SpiceLib
             zm = zmos_value;
         }
 
-        zf = zm + 2.0 * zes * Math.Sin(zm);
-        sinzf = Math.Sin(zf);
+        zf = zm + 2.0 * zes * Sin(zm);
+        sinzf = Sin(zf);
         f2 = 0.5 * sinzf * sinzf - 0.25;
-        f3 = -(0.5 * sinzf * Math.Cos(zf));
+        f3 = -(0.5 * sinzf * Cos(zf));
         ses = *se2 * f2 + *se3 * f3;
         sis = *si2 * f2 + *si3 * f3;
         sls = *sl2 * f2 + *sl3 * f3 + *sl4 * sinzf;
@@ -357,10 +357,10 @@ public unsafe partial class SpiceLib
             zm = zmol_value;
         }
 
-        zf = zm + 2.0 * zel * Math.Sin(zm);
-        sinzf = Math.Sin(zf);
+        zf = zm + 2.0 * zel * Sin(zm);
+        sinzf = Sin(zf);
         f2 = 0.5 * sinzf * sinzf - 0.25;
-        f3 = -(0.5 * sinzf * Math.Cos(zf));
+        f3 = -(0.5 * sinzf * Cos(zf));
         sel = *ee2 * f2 + *e3 * f3;
         sil = *xi2 * f2 + *xi3 * f3;
         sll = *xl2 * f2 + *xl3 * f3 + *xl4 * sinzf;
@@ -381,8 +381,8 @@ public unsafe partial class SpiceLib
             ph = ph - *pho;
             inclp_value = inclp_value + pinc;
             eccp_value = eccp_value + pe;
-            sinip = Math.Sin(inclp_value);
-            cosip = Math.Cos(inclp_value);
+            sinip = Sin(inclp_value);
+            cosip = Cos(inclp_value);
 
             //
             // Apply periodics directly.
@@ -418,8 +418,8 @@ public unsafe partial class SpiceLib
                 //
                 // Apply periodics with Lyddane modification.
                 //
-                sinop = Math.Sin(nodep_value);
-                cosop = Math.Cos(nodep_value);
+                sinop = Sin(nodep_value);
+                cosop = Cos(nodep_value);
                 alfdp = sinip * sinop;
                 betdp = sinip * cosop;
                 dalf = ph * cosop + pinc * cosip * sinop;

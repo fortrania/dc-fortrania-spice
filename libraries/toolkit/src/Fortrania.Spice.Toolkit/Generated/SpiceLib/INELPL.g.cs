@@ -616,9 +616,9 @@ public unsafe partial class SpiceLib
         //
         // Compute the intersection points.
         //
-        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Math.Cos(angle1)), smajor, Arg(&__d3, Math.Sin(angle1)), sminor, xpt1);
+        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Cos(angle1)), smajor, Arg(&__d3, Sin(angle1)), sminor, xpt1);
 
-        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Math.Cos(angle2)), smajor, Arg(&__d3, Math.Sin(angle2)), sminor, xpt2);
+        VLCOM3(Arg(&__d1, 1.0), center, Arg(&__d2, Cos(angle2)), smajor, Arg(&__d3, Sin(angle2)), sminor, xpt2);
 
         _CHKOUT_core(__text + 73928 /* "INELPL" */, 6);
         return;

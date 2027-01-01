@@ -361,8 +361,8 @@ public unsafe partial class TSpiceMain
         //
         for (i = type15; i <= type53; i += 1)
         {
-            record[item[i * 11 - 10] + 1 + i * 17 - 18] = Math.Cos(_SpiceLib.PI() / 4.0);
-            record[item[i * 11 - 10] + 2 + i * 17 - 18] = Math.Sin(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 10] + 1 + i * 17 - 18] = Cos(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 10] + 2 + i * 17 - 18] = Sin(_SpiceLib.PI() / 4.0);
         }
 
         //
@@ -378,8 +378,8 @@ public unsafe partial class TSpiceMain
 
         for (i = type15; i <= type53; i += 1)
         {
-            record[item[i * 11 - 9] + 1 + i * 17 - 18] = Math.Sin(_SpiceLib.PI() / 4.0);
-            record[item[i * 11 - 9] + 2 + i * 17 - 18] = -Math.Cos(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 9] + 1 + i * 17 - 18] = Sin(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 9] + 2 + i * 17 - 18] = -Cos(_SpiceLib.PI() / 4.0);
         }
 
         //
@@ -435,8 +435,8 @@ public unsafe partial class TSpiceMain
 
         for (i = type15; i <= type53; i += 1)
         {
-            record[item[i * 11 - 9] + 1 + i * 17 - 18] = Math.Sin(_SpiceLib.PI() / 4.0);
-            record[item[i * 11 - 9] + 2 + i * 17 - 18] = -Math.Cos(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 9] + 1 + i * 17 - 18] = Sin(_SpiceLib.PI() / 4.0);
+            record[item[i * 11 - 9] + 2 + i * 17 - 18] = -Cos(_SpiceLib.PI() / 4.0);
         }
 
         //
@@ -518,7 +518,7 @@ public unsafe partial class TSpiceMain
         //                   MU      Gravitational parameter.
         //
 
-        ednode = -(_SpiceLib.TWOPI() * 1.5 * myj2 * Math.Cos(elts0[2]) * Pow((radius / myp), 2));
+        ednode = -(_SpiceLib.TWOPI() * 1.5 * myj2 * Cos(elts0[2]) * Pow((radius / myp), 2));
         adnode = elts1[3] - elts0[3];
 
         _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
@@ -528,7 +528,7 @@ public unsafe partial class TSpiceMain
         // Next Check to see that periapse has moved by the "right"
         // amount.
         //
-        edperi = _SpiceLib.TWOPI() * 1.5 * myj2 * (2.5 * Pow(Math.Cos(elts0[2]), 2) - 0.5) * Pow((radius / myp), 2);
+        edperi = _SpiceLib.TWOPI() * 1.5 * myj2 * (2.5 * Pow(Cos(elts0[2]), 2) - 0.5) * Pow((radius / myp), 2);
         adperi = elts1[4] - elts0[4];
 
         _TestUtil._CHCKSD_core(__text + 357736 /* "DPERI" */, 5, &adperi, __text + 3440 /* "~/" */, 2, &edperi, Arg(&__d1, 1E-10), ok);

@@ -282,7 +282,7 @@ public unsafe partial class TSpiceMain
         //
         // Explicitly calculate the TDB value for TDT 0.
         //
-        tdb = k * Math.Sin(m[0] + eb * Math.Sin(m[0]));
+        tdb = k * Sin(m[0] + eb * Sin(m[0]));
 
         //
         // Idiot check.

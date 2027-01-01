@@ -592,7 +592,7 @@ public unsafe partial class TSpiceMain
 
             theta_value = (*i - 1) * delta_value;
 
-            _SpiceLib.VPACK(Arg(&__d1, s_value * Math.Cos(theta_value)), Arg(&__d2, s_value * Math.Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
+            _SpiceLib.VPACK(Arg(&__d1, s_value * Cos(theta_value)), Arg(&__d2, s_value * Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
         _SpiceLib.ZZHULLAX(__text + 510672 /* "Test" */, 4, n, bounds, axis);
@@ -668,7 +668,7 @@ public unsafe partial class TSpiceMain
 
             j_value = *n + 1 - *i;
 
-            _SpiceLib.VPACK(Arg(&__d1, s_value * Math.Cos(theta_value)), Arg(&__d2, s_value * Math.Sin(theta_value)), Arg(&__d3, 1.0), &bounds[j_value * 3 - 3]);
+            _SpiceLib.VPACK(Arg(&__d1, s_value * Cos(theta_value)), Arg(&__d2, s_value * Sin(theta_value)), Arg(&__d3, 1.0), &bounds[j_value * 3 - 3]);
         }
 
         _SpiceLib.ZZHULLAX(__text + 510672 /* "Test" */, 4, n, bounds, axis);
@@ -742,7 +742,7 @@ public unsafe partial class TSpiceMain
 
             theta_value = (*i - 1) * delta_value;
 
-            _SpiceLib.VPACK(Arg(&__d1, s_value * Math.Cos(theta_value)), Arg(&__d2, s_value * Math.Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
+            _SpiceLib.VPACK(Arg(&__d1, s_value * Cos(theta_value)), Arg(&__d2, s_value * Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
         _SpiceLib.ZZHULLAX(__text + 510672 /* "Test" */, 4, n, bounds, axis);
@@ -816,7 +816,7 @@ public unsafe partial class TSpiceMain
 
             theta_value = (*i - 1) * delta_value;
 
-            _SpiceLib.VPACK(Arg(&__d1, s_value * Math.Cos(theta_value)), Arg(&__d2, s_value * Math.Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
+            _SpiceLib.VPACK(Arg(&__d1, s_value * Cos(theta_value)), Arg(&__d2, s_value * Sin(theta_value)), Arg(&__d3, 1.0), &bounds[*i * 3 - 3]);
         }
 
         _SpiceLib.ZZHULLAX(__text + 510672 /* "Test" */, 4, n, bounds, axis);
@@ -964,7 +964,7 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = (*i - 1) * delta_value;
 
-                _SpiceLib.VPACK(Arg(&__d1, *e * Math.Cos(theta_value)), Arg(&__d2, *e * Math.Sin(theta_value)), Arg(&__d3, 1.0), v);
+                _SpiceLib.VPACK(Arg(&__d1, *e * Cos(theta_value)), Arg(&__d2, *e * Sin(theta_value)), Arg(&__d3, 1.0), v);
 
                 _SpiceLib.MXV(xform, v, &bounds[*i * 3 - 3]);
             }

@@ -411,8 +411,8 @@ public unsafe partial class SpiceLib
         // Convert to rectangular coordinates, storing the results in
         // temporary variables.
         //
-        x = r_value * Math.Cos(clon_value);
-        y = r_value * Math.Sin(clon_value);
+        x = r_value * Cos(clon_value);
+        y = r_value * Sin(clon_value);
 
         //
         // Move the results to the output variables.

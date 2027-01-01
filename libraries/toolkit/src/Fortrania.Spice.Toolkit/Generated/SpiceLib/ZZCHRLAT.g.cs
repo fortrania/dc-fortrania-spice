@@ -321,7 +321,7 @@ public unsafe partial class SpiceLib
         // the two-argument arctangent function and well-behaved
         // trig functions as input arguments:
         //
-        *eptlat = Math.Atan2(Math.Sin(mlat) * Math.Cos(dlon_value / 2), Math.Cos(mlat));
+        *eptlat = Math.Atan2(Sin(mlat) * Cos(dlon_value / 2), Cos(mlat));
 
         return;
     }

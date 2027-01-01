@@ -476,11 +476,11 @@ public unsafe partial class SpiceLib
         // Form the transformation from planetary equator to the inertial
         // reference frame.
         //
-        sa = Math.Sin(rapol_value);
-        ca = Math.Cos(rapol_value);
+        sa = Sin(rapol_value);
+        ca = Cos(rapol_value);
 
-        sd = Math.Sin(decpol_value);
-        cd = Math.Cos(decpol_value);
+        sd = Sin(decpol_value);
+        cd = Cos(decpol_value);
 
         trans[0] = -sa;
         trans[3] = -(ca * sd);
@@ -544,8 +544,8 @@ public unsafe partial class SpiceLib
         dlpdt = eqel[6];
         dlp = dt * dlpdt;
 
-        can = Math.Cos(dlp);
-        san = Math.Sin(dlp);
+        can = Cos(dlp);
+        san = Sin(dlp);
 
         h = eqel[1] * can + eqel[2] * san;
         k = eqel[2] * can - eqel[1] * san;
@@ -575,8 +575,8 @@ public unsafe partial class SpiceLib
         nodedt = eqel[8];
         node = dt * nodedt;
 
-        cn = Math.Cos(node);
-        sn = Math.Sin(node);
+        cn = Cos(node);
+        sn = Sin(node);
 
         p = eqel[4] * cn + eqel[5] * sn;
         q = eqel[5] * cn - eqel[4] * sn;
@@ -622,8 +622,8 @@ public unsafe partial class SpiceLib
         //
         // Trigonometric functions of the eccentric longitude
         //
-        sf = Math.Sin(eecan);
-        cf = Math.Cos(eecan);
+        sf = Sin(eecan);
+        cf = Cos(eecan);
 
         //
         // Position in the orbit plane

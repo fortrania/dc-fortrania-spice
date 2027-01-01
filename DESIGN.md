@@ -381,15 +381,32 @@ Two checks, and neither replaces the other:
   translation with them where there is no reference compiler, and where
   there is one says when its build no longer prints what is kept.
 
-That includes what the mathematical library computes, a sine or a
-logarithm, which was expected to differ in the last digit. On Windows,
-.NET's `Math` and this build of the reference compiler call the same C
-runtime library, so they agree; on another platform both call that
-platform's library, and the two builds there are to agree with each
-other, not with the builds on Windows. Seen: on Linux the two builds
-agree with each other, and 491 of the 8,604 lines differ from Windows'
-in their last digits. A difference found later is to be
+That includes what the mathematical library computes, an arctangent or
+a logarithm, which was expected to differ in the last digit. On each
+system .NET's `Math` and the reference compiler's build call the same
+library, so the two builds there are to agree with each other, and not
+with the builds on another system. A difference found later is to be
 traced to such a call or treated as a fault.
+
+- **The sine and the cosine in double precision are no system's.** The
+  translation's are the runtime's own, rounded correctly and the same
+  on every system, and no system's library rounds every one so. The
+  reference build is therefore linked with the functions the runtime's
+  are ported from, the CORE-MATH project's at the commit of the port,
+  built from their C under the names the compiler calls: `sin`, `cos`
+  and, at `-O2` where a program takes both of one angle, `sincos`.
+  Their source is fetched as a native build is made and is in no
+  tracked file; a kept output names the commit in its first lines.
+- **What that changed in the kept outputs.** Windows' moved in 490 of
+  the 8,604 lines and FreeBSD's in 409, in their last digits, and
+  Linux's in none: every sine and cosine this program takes, that
+  system's library had rounded correctly already. On each of the three
+  the translation prints what the build so linked prints, byte for
+  byte, at both levels.
+- **The systems are nearer each other for it.** Windows' and Linux's
+  outputs differ in one line, a `VSEP` in its last digit, where they
+  differed in 491. What is left between systems is the other
+  functions, which are each system's still.
 
 It is the system's and not the processor's, as far as was tried, from
 both sides:
@@ -399,9 +416,11 @@ both sides:
   what is kept for Windows, byte for byte.
 - **Two systems on one processor print differently.** On FreeBSD, on
   the processor Windows' outputs were made on, the two builds and the
-  translation agree with each other, and 508 lines differ from
-  Windows' and 763 from Linux's, in their last digits. .NET there was
-  a build of the community's, since none is published for that system.
+  translation agree with each other, and 367 lines differ from
+  Windows' and 368 from Linux's, in their last digits, where 508 and
+  763 did with each system's sine and cosine. Most are in the
+  rotations made from the angles `M2EUL` gives; which function of that
+  system's library they begin at was not traced.
 
 The comparison's job names the processor it ran on, so that a
 difference found one day can be laid beside a change of the machine.
