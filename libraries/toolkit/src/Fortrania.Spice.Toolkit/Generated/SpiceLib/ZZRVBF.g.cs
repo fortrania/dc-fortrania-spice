@@ -305,19 +305,19 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int begin = 1;
-        const int done = 2;
-        const int eq = 5;
-        const int eqp = 6;
-        const int ev = 4;
-        const int bv = 3;
+        const int done = 2 /* BEGIN + 1 */;
+        const int eq = 5 /* EV + 1 */;
+        const int eqp = 6 /* EQ + 1 */;
+        const int ev = 4 /* BV + 1 */;
+        const int bv = 3 /* NQ + 1 */;
         const int q = 1;
-        const int nq = 2;
+        const int nq = 2 /* Q + 1 */;
         const int maxlen = 32;
         const int linlen = 132;
-        const int unknwn = 3;
-        const int numtyp = 2;
+        const int unknwn = 3 /* NUMTYP + 1 */;
+        const int numtyp = 2 /* STRTYP + 1 */;
         const int strtyp = 1;
-        const int invar = 3;
+        const int invar = 3 /* DONE + 1 */;
         byte* __state = _state_ZZRVBF;
         if (__state == null)
         {

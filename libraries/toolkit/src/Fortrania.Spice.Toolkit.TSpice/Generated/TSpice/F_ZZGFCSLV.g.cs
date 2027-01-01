@@ -226,9 +226,9 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const double cnvtol = 1E-06;
-        const int maxwin = 2000;
-        const int mw = 2000;
-        const int nw = 15;
+        const int maxwin = 2000 /* 2 * 1000 */;
+        const int mw = 2000 /* MAXWIN */;
+        const int nw = 15 /* NWMAX */;
         const double medabs = 1E-06;
         const double tdelta = 120.0;
         const double timtol = 1E-05;

@@ -165,9 +165,9 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int recsiz = 340;
+        const int recsiz = 340 /* CKMRSZ */;
         const int c06ps0 = 8;
-        const int pbufsz = 140000;
+        const int pbufsz = 140000 /* MXPKSZ * MAXREC */;
         const int c06ps1 = 4;
         const int c06ps2 = 14;
         const int c06ps3 = 7;

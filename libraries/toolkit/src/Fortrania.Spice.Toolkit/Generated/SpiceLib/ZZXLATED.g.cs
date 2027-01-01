@@ -367,10 +367,10 @@ public unsafe partial class SpiceLib
         const int numbff = 4;
         const int bigi3e = 1;
         const int ltli3e = 2;
-        const int shft8 = 256;
-        const int shft16 = 65536;
-        const int shft24 = 16777216;
-        const int inblen = 256;
+        const int shft8 = 256 /* 2 ** 8 */;
+        const int shft16 = 65536 /* 2 ** 16 */;
+        const int shft24 = 16777216 /* 2 ** 24 */;
+        const int inblen = 256 /* 2 * DPBLEN */;
         const int dpblen = 128;
         byte* __state = _state_ZZXLATED;
         if (__state == null)

@@ -266,9 +266,9 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int s19tp0 = 0;
         const int s19ps0 = 12;
-        const int s19tp1 = 1;
+        const int s19tp1 = 1 /* S19TP0 + 1 */;
         const int s19ps1 = 6;
-        const int s19tp2 = 2;
+        const int s19tp2 = 2 /* S19TP1 + 1 */;
         const int s19ps2 = 6;
         byte* __locals = _region.Start + 143456;
         if (_region.CurrentSource == BufferSource.Stack)

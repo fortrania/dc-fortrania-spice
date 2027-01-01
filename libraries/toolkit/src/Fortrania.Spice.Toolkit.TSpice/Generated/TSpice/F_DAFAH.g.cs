@@ -156,9 +156,9 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int numdaf = 28;
+        const int numdaf = 28 /* UTSIZE + 5 */;
         const int das = 2;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         const int rsvunt = 2;
         const int scrunt = 1;
         byte* __locals = _region.Start + 1024;

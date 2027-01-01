@@ -995,12 +995,12 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 5000;
         const int read = 1;
-        const int sumsiz = 14;
+        const int sumsiz = 14 /* LWDBAS + 3 */;
         const int rngbas = 2;
-        const int llabas = 5;
-        const int lrcbas = 8;
+        const int llabas = 5 /* FREIDX */;
+        const int lrcbas = 8 /* LLABAS + 3 */;
         const int begdsc = 9;
-        const int lwdbas = 11;
+        const int lwdbas = 11 /* LRCBAS + 3 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -1937,13 +1937,13 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int write = 2;
-        const int sumsiz = 14;
+        const int write = 2 /* READ + 1 */;
+        const int sumsiz = 14 /* LWDBAS + 3 */;
         const int rngbas = 2;
-        const int llabas = 5;
-        const int lrcbas = 8;
+        const int llabas = 5 /* FREIDX */;
+        const int lrcbas = 8 /* LLABAS + 3 */;
         const int begdsc = 9;
-        const int lwdbas = 11;
+        const int lwdbas = 11 /* LRCBAS + 3 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -2800,8 +2800,8 @@ public unsafe partial class SpiceLib
         const int maxpc = 126;
         const int minpc = 32;
         const int nwi = 256;
-        const int sumsiz = 14;
-        const int write = 2;
+        const int sumsiz = 14 /* LWDBAS + 3 */;
+        const int write = 2 /* READ + 1 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -3457,8 +3457,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 5000;
         const int nwi = 256;
-        const int sumsiz = 14;
-        const int write = 2;
+        const int sumsiz = 14 /* LWDBAS + 3 */;
+        const int write = 2 /* READ + 1 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -3998,8 +3998,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 5000;
         const int ifnlen = 60;
-        const int sumsiz = 14;
-        const int write = 2;
+        const int sumsiz = 14 /* LWDBAS + 3 */;
+        const int write = 2 /* READ + 1 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -5101,9 +5101,9 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int llabas = 5;
-        const int lrcbas = 8;
-        const int lwdbas = 11;
+        const int llabas = 5 /* FREIDX */;
+        const int lrcbas = 8 /* LLABAS + 3 */;
+        const int lwdbas = 11 /* LRCBAS + 3 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -5723,10 +5723,10 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int write = 2;
-        const int llabas = 5;
-        const int lrcbas = 8;
-        const int lwdbas = 11;
+        const int write = 2 /* READ + 1 */;
+        const int llabas = 5 /* FREIDX */;
+        const int lrcbas = 8 /* LLABAS + 3 */;
+        const int lwdbas = 11 /* LRCBAS + 3 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {
@@ -7592,7 +7592,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int write = 2;
+        const int write = 2 /* READ + 1 */;
         byte* __state = _state_DASFM;
         if (__state == null)
         {

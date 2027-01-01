@@ -1446,8 +1446,8 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int btsize = 100;
-        const int dladsz = 8;
-        const int dskdsz = 24;
+        const int dladsz = 8 /* CSZIDX */;
+        const int dskdsz = 24 /* ETMIDX */;
         byte* __state = _state_ZZDSKBSR;
         if (__state == null)
         {

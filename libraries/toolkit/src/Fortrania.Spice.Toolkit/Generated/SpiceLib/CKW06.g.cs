@@ -776,8 +776,8 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int ckmrsz = 340;
-        const int maxrsz = 196;
+        const int ckmrsz = 340 /* CK5RSZ */;
+        const int maxrsz = 196 /* 4 + (MAXDEG + 1) * (C06PS3 + 1) */;
         const int sidlen = 40;
         const int fprint = 32;
         const int lprint = 126;

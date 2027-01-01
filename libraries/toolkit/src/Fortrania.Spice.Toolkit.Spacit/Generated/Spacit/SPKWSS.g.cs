@@ -290,7 +290,7 @@ public unsafe partial class SpacitMain
         byte* __text = _textBlock;
         const int utprec = 3;
         const int maxtyp = 21;
-        const int numlin = 10;
+        const int numlin = 10 /* IDXETE */;
         byte* __state = _state_SPKWSS;
         if (__state == null)
         {

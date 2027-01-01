@@ -1668,7 +1668,7 @@ public unsafe partial class SpiceLib
     public void CKUPF(int* handle)
     {
         byte* __text = _textBlock;
-        const int dscsiz = 5;
+        const int dscsiz = 5 /* ND + (NI + 1) / 2 */;
         byte* __state = _state_CKBSR;
         if (__state == null)
         {
@@ -2442,7 +2442,7 @@ public unsafe partial class SpiceLib
     internal void _CKSNS_core(int* handle, double* descr, byte* segid, int segid_len, int* found)
     {
         byte* __text = _textBlock;
-        const int dscsiz = 5;
+        const int dscsiz = 5 /* ND + (NI + 1) / 2 */;
         const int itsize = 5000;
         const int nd = 2;
         const int ni = 6;

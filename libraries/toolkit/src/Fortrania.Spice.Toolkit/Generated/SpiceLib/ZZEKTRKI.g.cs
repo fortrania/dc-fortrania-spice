@@ -169,8 +169,8 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int trkeyr = 5;
-        const int trkeyc = 1;
+        const int trkeyr = 5 /* TRNKR */;
+        const int trkeyc = 1 /* TRNKC */;
         int addrss = 0;
         int @base = 0;
         int idx = 0;

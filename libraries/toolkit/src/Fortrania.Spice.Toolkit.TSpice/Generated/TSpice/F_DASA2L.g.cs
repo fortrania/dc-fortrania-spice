@@ -249,7 +249,7 @@ public unsafe partial class TSpiceMain
         const int dp = 2;
         const int @int = 3;
         const int chr = 1;
-        const int intrng = 7;
+        const int intrng = 7 /* DPRNG + 2 */;
         const int schadd = 1;
         const int pthdep = 30;
         const int clrcsz = 247;

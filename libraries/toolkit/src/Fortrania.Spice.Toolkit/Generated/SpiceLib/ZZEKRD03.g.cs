@@ -250,10 +250,10 @@ public unsafe partial class SpiceLib
         const int encsiz = 5;
         const int chr = 1;
         const int cpsize = 1014;
-        const int cfpidx = 1015;
-        const int @null = -2;
+        const int cfpidx = 1015 /* CPSIZE + 1 */;
+        const int @null = -2 /* UNINIT - 1 */;
         const int uninit = -1;
-        const int noback = -3;
+        const int noback = -3 /* NULL - 1 */;
         byte* __locals = _region.Start + 140264;
         if (_region.CurrentSource == BufferSource.Stack)
         {

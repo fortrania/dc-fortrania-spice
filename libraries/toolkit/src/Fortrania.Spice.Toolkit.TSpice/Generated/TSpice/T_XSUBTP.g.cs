@@ -66,9 +66,9 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int c06tp0 = 0;
-        const int c06tp1 = 1;
-        const int c06tp2 = 2;
-        const int c06tp3 = 3;
+        const int c06tp1 = 1 /* C06TP0 + 1 */;
+        const int c06tp2 = 2 /* C06TP1 + 1 */;
+        const int c06tp3 = 3 /* C06TP2 + 1 */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

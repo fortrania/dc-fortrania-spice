@@ -237,11 +237,11 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int inertl = 1;
-        const int pck = 2;
-        const int ck = 3;
-        const int tk = 4;
-        const int dyn = 5;
-        const int swtch = 6;
+        const int pck = 2 /* INERTL + 1 */;
+        const int ck = 3 /* PCK + 1 */;
+        const int tk = 4 /* CK + 1 */;
+        const int dyn = 5 /* TK + 1 */;
+        const int swtch = 6 /* DYN + 1 */;
         byte* __state = _state_ZZFRMGT0;
         if (__state == null)
         {

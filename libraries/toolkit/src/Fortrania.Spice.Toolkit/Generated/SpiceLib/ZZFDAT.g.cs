@@ -418,11 +418,11 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int nnames = 145;
+        const int nnames = 145 /* NINERT + NON */;
         const int ninert = 21;
         const int inertl = 1;
-        const int pck = 2;
-        const int tk = 4;
+        const int pck = 2 /* INERTL + 1 */;
+        const int tk = 4 /* CK + 1 */;
         int i = 0;
         int item = 0;
         int @new = 0;

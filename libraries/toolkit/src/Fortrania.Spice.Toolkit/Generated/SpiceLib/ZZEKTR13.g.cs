@@ -216,14 +216,14 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int mxkeyr = 82;
+        const int mxkeyr = 82 /* MXKIDR - 1 */;
         const int @int = 3;
         const int pgsizi = 256;
-        const int mnkeyc = 41;
-        const int trkeyr = 5;
-        const int trdatr = 172;
-        const int trkidr = 88;
-        const int trkeyc = 1;
+        const int mnkeyc = 41 /* MNKIDC - 1 */;
+        const int trkeyr = 5 /* TRNKR */;
+        const int trdatr = 172 /* TRKIDR + MXKIDR + 1 */;
+        const int trkidr = 88 /* TRKEYR + MXKEYR + 1 */;
+        const int trkeyc = 1 /* TRNKC */;
         int @base = 0;
         byte* __locals = _region.Start + 6640;
         if (_region.CurrentSource == BufferSource.Stack)

@@ -2036,7 +2036,7 @@ public unsafe partial class SpiceLib
         const int pnmbrl = 2;
         const int ctrcor = 1;
         const int ellcor = 2;
-        const int maxwin = 2000;
+        const int maxwin = 2000 /* 2 * MAXIVL */;
         const int maxitr = 5;
         const double cnvlim = 1E-17;
         const int ssb = 0;

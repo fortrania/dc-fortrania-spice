@@ -191,7 +191,7 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int nids = 73;
+        const int nids = 73 /* NCK * 2 + 13 */;
         byte* __state = _state_F_CKMETA;
         if (__state == null)
         {

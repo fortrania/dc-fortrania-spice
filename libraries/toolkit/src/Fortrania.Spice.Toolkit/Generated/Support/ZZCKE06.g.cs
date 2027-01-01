@@ -282,10 +282,10 @@ public unsafe partial class Support
 
         byte* __text = _textBlock;
         const int c06nst = 4;
-        const int c06tp1 = 1;
-        const int c06tp3 = 3;
+        const int c06tp1 = 1 /* C06TP0 + 1 */;
+        const int c06tp3 = 3 /* C06TP2 + 1 */;
         const int pktidx = 5;
-        const int pktbas = 4;
+        const int pktbas = 4 /* PKTIDX - 1 */;
         const int c06tp0 = 0;
         byte* __state = _state_ZZCKE06;
         if (__state == null)

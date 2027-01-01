@@ -406,10 +406,10 @@ public unsafe partial class Support
 
 
         byte* __text = _textBlock;
-        const int keybrd = 2;
+        const int keybrd = 2 /* COMBUF + 1 */;
         const int bsize = 80;
         const int none = 0;
-        const int combuf = 1;
+        const int combuf = 1 /* NONE + 1 */;
         byte* __state = _state_EDTCOM;
         if (__state == null)
         {

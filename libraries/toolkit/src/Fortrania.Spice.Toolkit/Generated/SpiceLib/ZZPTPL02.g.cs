@@ -315,19 +315,19 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int kwvxor = 17;
-        const int kwvxsz = 18;
-        const int kwvgrx = 4;
-        const int kwcgsc = 5;
-        const int dladsz = 8;
-        const int keyptm = 4;
+        const int kwvxor = 17 /* KWVTBD + 1 */;
+        const int kwvxsz = 18 /* KWVXOR + 1 */;
+        const int kwvgrx = 4 /* KWNVXT + 1 */;
+        const int kwcgsc = 5 /* KWVGRX + 1 */;
+        const int dladsz = 8 /* CSZIDX */;
+        const int keyptm = 4 /* KEYSPM + 1 */;
         const int keyxfr = 1;
-        const int kwcgpt = 14;
-        const int kwvxpt = 10;
-        const int kwvxpl = 11;
+        const int kwcgpt = 14 /* KWVTPL + 1 */;
+        const int kwvxpt = 10 /* KWPLAT + 1 */;
+        const int kwvxpl = 11 /* KWVXPT + 1 */;
         const int bufsiz = 1000;
-        const int kwplat = 9;
-        const int kwvert = 19;
+        const int kwplat = 9 /* KWVTLS + 1 */;
+        const int kwvert = 19 /* KWVXSZ + 1 */;
         byte* __state = _state_ZZPTPL02;
         if (__state == null)
         {

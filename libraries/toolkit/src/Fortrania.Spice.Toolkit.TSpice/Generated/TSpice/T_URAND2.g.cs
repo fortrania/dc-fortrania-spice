@@ -175,10 +175,10 @@ public unsafe partial class TSpiceMain
         const int ia2 = 40692;
         const int ir2 = 3791;
         const int im2 = 2147483399;
-        const int ndiv = 67108862;
-        const int imm1 = 2147483562;
-        const double am = 4.656613057391769E-10;
-        const double rnmx = 0.99999988;
+        const int ndiv = 67108862 /* 1 + (IMM1 / NTAB) */;
+        const int imm1 = 2147483562 /* IM1 - 1 */;
+        const double am = 4.656613057391769E-10 /* 1.D0 / IM1 */;
+        const double rnmx = 0.99999988 /* 1.D0 - EPS */;
         byte* __state = _state_T_URAND2;
         if (__state == null)
         {

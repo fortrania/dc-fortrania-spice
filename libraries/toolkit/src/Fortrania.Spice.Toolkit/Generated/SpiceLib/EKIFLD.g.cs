@@ -612,7 +612,7 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int nridx = 6;
+        const int nridx = 6 /* NCIDX + 1 */;
         int mbase = 0;
         int p = 0;
         byte* __locals = _region.Start;

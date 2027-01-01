@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
         const int maxvrt = 10000;
         const int ninst = 4;
         const int ncors = 5;
-        const double timtol = 2E-06;
+        const double timtol = 2E-06 /* 2 * CNVTOL */;
         const double cnvtol = 1E-06;
         byte* __state = _state_F_GFTFOV;
         if (__state == null)

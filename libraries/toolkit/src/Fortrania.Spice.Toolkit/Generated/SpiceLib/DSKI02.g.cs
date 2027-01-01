@@ -577,21 +577,21 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ibfsiz = 10;
         const int kwnv = 1;
-        const int kwnp = 2;
-        const int kwnvxt = 3;
-        const int kwvgrx = 4;
-        const int ixvgrx = 4;
-        const int kwcgsc = 5;
-        const int kwvxps = 6;
-        const int kwvxls = 7;
-        const int kwvtls = 8;
-        const int kwplat = 9;
-        const int ixplat = 11;
-        const int kwvxpt = 10;
-        const int kwvxpl = 11;
-        const int kwvtpt = 12;
-        const int kwvtpl = 13;
-        const int kwcgpt = 14;
+        const int kwnp = 2 /* KWNV + 1 */;
+        const int kwnvxt = 3 /* KWNP + 1 */;
+        const int kwvgrx = 4 /* KWNVXT + 1 */;
+        const int ixvgrx = 4 /* IXNVXT + 1 */;
+        const int kwcgsc = 5 /* KWVGRX + 1 */;
+        const int kwvxps = 6 /* KWCGSC + 1 */;
+        const int kwvxls = 7 /* KWVXPS + 1 */;
+        const int kwvtls = 8 /* KWVXLS + 1 */;
+        const int kwplat = 9 /* KWVTLS + 1 */;
+        const int ixplat = 11 /* IXVTLS + 1 */;
+        const int kwvxpt = 10 /* KWPLAT + 1 */;
+        const int kwvxpl = 11 /* KWVXPT + 1 */;
+        const int kwvtpt = 12 /* KWVXPL + 1 */;
+        const int kwvtpl = 13 /* KWVTPT + 1 */;
+        const int kwcgpt = 14 /* KWVTPL + 1 */;
         byte* __state = _state_DSKI02;
         if (__state == null)
         {

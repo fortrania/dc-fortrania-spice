@@ -1723,13 +1723,13 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const bool no = false;
         const int maxtkn = 64;
-        const int piclen = 320;
+        const int piclen = 320 /* MAXTKN * 5 */;
         const bool yes = true;
         const int full = 1;
-        const int @short = 2;
+        const int @short = 2 /* FULL + 1 */;
         const int lower = 1;
-        const int upper = 2;
-        const int mixed = 3;
+        const int upper = 2 /* LOWER + 1 */;
+        const int mixed = 3 /* UPPER + 1 */;
         byte* __state = _state_ZZTIME;
         if (__state == null)
         {

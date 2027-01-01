@@ -362,7 +362,7 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int maxplt = 32000000;
+        const int maxplt = 32000000 /* 2 * (MAXVRT - 2) */;
         const double tol = 0.001;
         const int maxvox = 100000000;
         const int maxcgr = 100000;

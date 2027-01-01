@@ -201,8 +201,8 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int trmxdp = 10;
-        const int trkidr = 88;
-        const int trkidc = 64;
+        const int trkidr = 88 /* TRKEYR + MXKEYR + 1 */;
+        const int trkidc = 64 /* TRKEYC + MXKEYC + 1 */;
         const int @int = 3;
         int depth = 0;
         int first = 0;

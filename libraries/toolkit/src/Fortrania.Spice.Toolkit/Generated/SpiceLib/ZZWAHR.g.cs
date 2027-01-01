@@ -751,12 +751,12 @@ public unsafe partial class SpiceLib
         //          27.3
 
         const double deg = 1.0;
-        const double min = 0.016666666666666666;
-        const double sec = 0.0002777777777777778;
+        const double min = 0.016666666666666666 /* 1.0D0 / 60.0D0 */;
+        const double sec = 0.0002777777777777778 /* 1.0D0 / 3600.0D0 */;
         const double rev = 360.0;
         const double cent1 = 36525.0;
-        const double cent2 = 13.34075625;
-        const double cent3 = 48.727112203125;
+        const double cent2 = 13.34075625 /* CENT1 * CENT1 * 1.0D-8 */;
+        const double cent3 = 48.727112203125 /* CENT1 * CENT2 * 1.0D-4 */;
         const double zero = 0.0;
         const int nterm = 106;
         byte* __state = _state_ZZWAHR;

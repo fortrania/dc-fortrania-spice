@@ -159,8 +159,8 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int maxgrd = 1000000;
-        const int maxord = 2000;
+        const int maxgrd = 1000000 /* MAXROW * MAXCOL */;
+        const int maxord = 2000 /* 2 * MAXCOL */;
         byte* __state = _state_F_RC2GRD;
         if (__state == null)
         {

@@ -247,7 +247,7 @@ public unsafe partial class TSpiceMain
         const double tight = 1E-11;
         const int nd = 2;
         const int ni = 6;
-        const int nepoch = 5;
+        const int nepoch = 5 /* NCHBRC + 1 */;
         const int bign = 10101;
         byte* __state = _state_F_SPK02;
         if (__state == null)

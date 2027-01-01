@@ -367,7 +367,7 @@ public unsafe partial class SpiceLib
         const int time = 4;
         const int @int = 3;
         const int eqasnd = 0;
-        const int le = 4;
+        const int le = 4 /* GT + 1 */;
         byte* __state = _state_ZZEKJSRT;
         if (__state == null)
         {

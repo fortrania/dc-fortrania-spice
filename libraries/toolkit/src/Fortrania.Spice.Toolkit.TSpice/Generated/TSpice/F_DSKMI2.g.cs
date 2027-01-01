@@ -160,14 +160,14 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxv = 10000;
-        const int maxp = 20000;
-        const int defpsz = 60000;
-        const int deflsz = 100000;
-        const int defwsz = 100000;
-        const int defisz = 330000;
+        const int maxp = 20000 /* 2 * MAXV */;
+        const int defpsz = 60000 /* 3 * MAXP */;
+        const int deflsz = 100000 /* 5 * MAXP */;
+        const int defwsz = 100000 /* 5 * MAXP */;
+        const int defisz = 330000 /* MAXCGR + DEFPSZ + DEFLSZ + DEFMSZ */;
         const int maxcgr = 100000;
-        const int sicgrd = 8;
-        const int ixifix = 100007;
+        const int sicgrd = 8 /* SIVTNL + 1 */;
+        const int ixifix = 100007 /* MAXCGR + 7 */;
         byte* __state = _state_F_DSKMI2;
         if (__state == null)
         {

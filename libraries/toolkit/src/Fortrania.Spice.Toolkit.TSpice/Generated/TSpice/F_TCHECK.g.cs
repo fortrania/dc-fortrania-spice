@@ -162,7 +162,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int nmods = 5;
+        const int nmods = 5 /* SYSTEM */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

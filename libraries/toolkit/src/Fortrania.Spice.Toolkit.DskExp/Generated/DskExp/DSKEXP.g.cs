@@ -234,7 +234,7 @@ public unsafe partial class DskExpMain
         const int pltvtx = 1;
         const int vtxfac = 3;
         const int rosver = 4;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         byte* __state = _state_DSKEXP;
         if (__state == null)
         {

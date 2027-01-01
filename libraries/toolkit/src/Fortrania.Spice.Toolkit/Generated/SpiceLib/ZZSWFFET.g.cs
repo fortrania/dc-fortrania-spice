@@ -412,7 +412,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int ixalgn = 6;
+        const int ixalgn = 6 /* IXCLID + 1 */;
         const int maxbas = 15000;
         byte* __locals = _region.Start + 149328;
         if (_region.CurrentSource == BufferSource.Stack)

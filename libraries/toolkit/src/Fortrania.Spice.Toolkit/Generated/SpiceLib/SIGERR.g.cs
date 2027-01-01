@@ -399,9 +399,9 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int iignor = 4;
-        const int iretrn = 3;
-        const int ideflt = 5;
+        const int iignor = 4 /* IRETRN + 1 */;
+        const int iretrn = 3 /* IREPRT + 1 */;
+        const int ideflt = 5 /* IIGNOR + 1 */;
         const int iabrt = 1;
         byte* __state = _state_SIGERR;
         if (__state == null)

@@ -231,10 +231,10 @@ public unsafe partial class SpiceLib
         const int noluck = 3;
         const int eq = 1;
         const int equi = 1;
-        const int lt = 5;
-        const int le = 4;
-        const int ge = 2;
-        const int gt = 3;
+        const int lt = 5 /* LE + 1 */;
+        const int le = 4 /* GT + 1 */;
+        const int ge = 2 /* EQ + 1 */;
+        const int gt = 3 /* GE + 1 */;
         const int noneq = 2;
         const int jsvbas = 4;
         const int jszidx = 1;
@@ -1089,7 +1089,7 @@ public unsafe partial class SpiceLib
     {
         const int empty = 4;
         const int equi = 1;
-        const int lt = 5;
+        const int lt = 5 /* LE + 1 */;
         const int eq = 1;
         const int noneq = 2;
         byte* __state = _state_ZZEKJTST;

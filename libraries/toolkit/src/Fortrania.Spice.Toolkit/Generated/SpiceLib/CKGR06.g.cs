@@ -643,7 +643,7 @@ public unsafe partial class SpiceLib
         const int ctrlsz = 2;
         const int mctlsz = 4;
         const int c06tp0 = 0;
-        const int c06tp3 = 3;
+        const int c06tp3 = 3 /* C06TP2 + 1 */;
         const int dirsiz = 100;
         byte* __state = _state_CKGR06;
         if (__state == null)

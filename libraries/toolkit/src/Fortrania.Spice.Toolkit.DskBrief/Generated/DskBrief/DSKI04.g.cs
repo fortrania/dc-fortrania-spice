@@ -267,13 +267,13 @@ public unsafe partial class DskBriefMain
         //
 
         byte* __text = _textBlock;
-        const int dbfsiz = 43;
-        const int dladsz = 8;
-        const int kwraw = 4;
+        const int dbfsiz = 43 /* 19 + DSKDSZ */;
+        const int dladsz = 8 /* CSZIDX */;
+        const int kwraw = 4 /* KWPIX + 1 */;
         const int kwndim = 1;
         const int ixndim = 1;
-        const int kwgdim = 2;
-        const int ixgdim = 2;
+        const int kwgdim = 2 /* KWNDIM + 1 */;
+        const int ixgdim = 2 /* IXNDIM + 1 */;
         byte* __state = _state_DSKI04;
         if (__state == null)
         {

@@ -510,17 +510,17 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ixnv = 1;
-        const int kwvert = 19;
-        const int ixvert = 35;
-        const int kwdsc = 15;
-        const int dskdsz = 24;
+        const int kwvert = 19 /* KWVXSZ + 1 */;
+        const int ixvert = 35 /* IXVXSZ + 1 */;
+        const int kwdsc = 15 /* KWCGPT + 1 */;
+        const int dskdsz = 24 /* ETMIDX */;
         const int ixdscr = 1;
-        const int kwvtbd = 16;
-        const int ixvtbd = 25;
-        const int kwvxor = 17;
-        const int ixvxor = 31;
-        const int kwvxsz = 18;
-        const int ixvxsz = 34;
+        const int kwvtbd = 16 /* KWDSC + 1 */;
+        const int ixvtbd = 25 /* IXDSCR + DSCSZ2 */;
+        const int kwvxor = 17 /* KWVTBD + 1 */;
+        const int ixvxor = 31 /* IXVTBD + 6 */;
+        const int kwvxsz = 18 /* KWVXOR + 1 */;
+        const int ixvxsz = 34 /* IXVXOR + 3 */;
         byte* __state = _state_DSKD02;
         if (__state == null)
         {

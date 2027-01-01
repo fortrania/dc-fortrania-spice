@@ -150,24 +150,24 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int ovrstp = 19;
-        const int nmeta = 17;
-        const int mxmeta = 17;
+        const int nmeta = 17 /* PKTOFF + 1 */;
+        const int mxmeta = 17 /* NMETA */;
         const int conbas = 1;
-        const int pktoff = 16;
-        const int refbas = 6;
-        const int rdrbas = 3;
-        const int pdrbas = 8;
-        const int pktbas = 11;
-        const int rsvbas = 13;
-        const int ncon = 2;
-        const int nrdr = 4;
-        const int rdrtyp = 5;
-        const int nref = 7;
-        const int npdr = 9;
-        const int pdrtyp = 10;
-        const int npkt = 12;
-        const int nrsv = 14;
-        const int pktsz = 15;
+        const int pktoff = 16 /* PKTSZ + 1 */;
+        const int refbas = 6 /* RDRTYP + 1 */;
+        const int rdrbas = 3 /* NCON + 1 */;
+        const int pdrbas = 8 /* NREF + 1 */;
+        const int pktbas = 11 /* PDRTYP + 1 */;
+        const int rsvbas = 13 /* NPKT + 1 */;
+        const int ncon = 2 /* CONBAS + 1 */;
+        const int nrdr = 4 /* RDRBAS + 1 */;
+        const int rdrtyp = 5 /* NRDR + 1 */;
+        const int nref = 7 /* REFBAS + 1 */;
+        const int npdr = 9 /* PDRBAS + 1 */;
+        const int pdrtyp = 10 /* NPDR + 1 */;
+        const int npkt = 12 /* PKTBAS + 1 */;
+        const int nrsv = 14 /* RSVBAS + 1 */;
+        const int pktsz = 15 /* NRSV + 1 */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

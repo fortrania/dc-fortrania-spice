@@ -200,17 +200,17 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ifalse = -1;
-        const int eqvbas = 19;
+        const int eqvbas = 19 /* EQBORD */;
         const int eqvdsz = 6;
-        const int eqcdsz = 26;
-        const int eqodsz = 13;
-        const int eqbstr = 4;
-        const int eqestr = 5;
-        const int eqodir = 13;
+        const int eqcdsz = 26 /* 2 + 4 * EQVDSZ */;
+        const int eqodsz = 13 /* 1 + 2 * EQVDSZ */;
+        const int eqbstr = 4 /* EQELEX + 1 */;
+        const int eqestr = 5 /* EQBSTR + 1 */;
+        const int eqodir = 13 /* EQOCOL + EQVDSZ */;
         const int itrue = 1;
-        const int eqtord = 6;
-        const int eqocol = 7;
-        const int eqcidx = 6;
+        const int eqtord = 6 /* EQVDSZ */;
+        const int eqocol = 7 /* EQOTAB + EQVDSZ */;
+        const int eqcidx = 6 /* EQVDSZ */;
         int @base = 0;
         int buflen = 0;
         int cb = 0;

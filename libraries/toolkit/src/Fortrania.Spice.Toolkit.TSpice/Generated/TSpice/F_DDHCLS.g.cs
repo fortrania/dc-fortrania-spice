@@ -156,7 +156,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int daf = 1;
         const int @new = 4;
-        const int utsize = 23;
+        const int utsize = 23 /* 20 + SCRUNT + RSVUNT */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

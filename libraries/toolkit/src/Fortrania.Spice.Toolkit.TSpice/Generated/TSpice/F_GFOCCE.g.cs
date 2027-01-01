@@ -222,7 +222,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int maxwin = 100;
         const double cnvtol = 1E-06;
-        const double timtol = 1E-06;
+        const double timtol = 1E-06 /* CNVTOL */;
         byte* __state = _state_F_GFOCCE;
         if (__state == null)
         {

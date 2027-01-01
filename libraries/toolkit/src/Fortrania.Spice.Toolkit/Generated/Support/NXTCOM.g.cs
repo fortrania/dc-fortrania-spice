@@ -210,8 +210,8 @@ public unsafe partial class Support
     public void GETCOM(byte* commnd, int commnd_len, int* source)
     {
         byte* __text = _textBlock;
-        const int inpfil = 3;
-        const int keybrd = 2;
+        const int inpfil = 3 /* KEYBRD + 1 */;
+        const int keybrd = 2 /* COMBUF + 1 */;
         const int none = 0;
         byte* __state = _state_NXTCOM;
         if (__state == null)
@@ -744,7 +744,7 @@ public unsafe partial class Support
         byte* __text = _textBlock;
         const int maxcom = 20;
         const int none = 0;
-        const int inpfil = 3;
+        const int inpfil = 3 /* KEYBRD + 1 */;
         byte* __state = _state_NXTCOM;
         if (__state == null)
         {

@@ -174,11 +174,11 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        const int trkeyr = 5;
-        const int trkidr = 88;
-        const int trnkr = 5;
-        const int trkeyc = 1;
-        const int trkidc = 64;
+        const int trkeyr = 5 /* TRNKR */;
+        const int trkidr = 88 /* TRKEYR + MXKEYR + 1 */;
+        const int trnkr = 5 /* TRDPTH + 1 */;
+        const int trkeyc = 1 /* TRNKC */;
+        const int trkidc = 64 /* TRKEYC + MXKEYC + 1 */;
         const int trnkc = 1;
         int addrss = 0;
         int @base = 0;

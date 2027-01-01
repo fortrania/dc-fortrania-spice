@@ -492,8 +492,8 @@ public unsafe partial class TSpiceMain
         const double dm9 = 1E-09;
         const double dm16 = 1E-16;
         const int ndims = 5;
-        const int priidx = 4;
-        const int secidx = 5;
+        const int priidx = 4 /* OTPIDX + 1 */;
+        const int secidx = 5 /* PRIIDX + 1 */;
         const int nvecfr = 5;
         const int nabcrr = 11;
         const int naxdef = 6;

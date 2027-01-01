@@ -267,20 +267,20 @@ public unsafe partial class DskBriefMain
 
 
         byte* __text = _textBlock;
-        const int kwfmtv = 2;
-        const int kwnr = 3;
-        const int kwnc = 4;
-        const int kwpsz1 = 5;
-        const int kwpsz2 = 6;
-        const int kwctr1 = 7;
-        const int kwctr2 = 8;
-        const int kwnlok = 9;
+        const int kwfmtv = 2 /* KWDSC + 1 */;
+        const int kwnr = 3 /* KWFMTV + 1 */;
+        const int kwnc = 4 /* KWNR + 1 */;
+        const int kwpsz1 = 5 /* KWNC + 1 */;
+        const int kwpsz2 = 6 /* KWPSZ1 + 1 */;
+        const int kwctr1 = 7 /* KWPSZ2 + 1 */;
+        const int kwctr2 = 8 /* KWCTR1 + 1 */;
+        const int kwnlok = 9 /* KWCTR2 + 1 */;
         const double @true = 1.0;
-        const int kwnull = 10;
-        const int kwitpd = 21;
+        const int kwnull = 10 /* KWNLOK + 1 */;
+        const int kwitpd = 21 /* KWPIXP + 1 */;
         const int maxdsz = 7;
-        const int kwxd = 22;
-        const int kwnvd = 23;
+        const int kwxd = 22 /* KWITPD + 1 */;
+        const int kwnvd = 23 /* KWXD + 1 */;
         byte* __locals = _region.Start + 1552;
         if (_region.CurrentSource == BufferSource.Stack)
         {

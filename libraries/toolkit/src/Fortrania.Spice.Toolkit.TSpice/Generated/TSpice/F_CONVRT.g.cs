@@ -203,7 +203,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const double au = 149597870.6136889;
+        const double au = 149597870.6136889 /* 1.4959787061368887D11 / 1.D3 */;
         const double feet = 0.3048;
         const double inches = 0.0254;
         const double smiles = 1609.344;

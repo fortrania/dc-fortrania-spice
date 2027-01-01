@@ -162,8 +162,8 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int ncount = 145;
-        const int maxbfr = 146;
+        const int ncount = 145 /* NINERT + NON */;
+        const int maxbfr = 146 /* NCOUNT + 1 */;
         const int txtsiz = 1222;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)

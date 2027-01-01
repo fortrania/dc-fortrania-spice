@@ -268,7 +268,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const int dyn = 5;
+        const int dyn = 5 /* TK + 1 */;
         const double ex13 = 1E-13;
         const int nd = 2;
         const int ni = 6;

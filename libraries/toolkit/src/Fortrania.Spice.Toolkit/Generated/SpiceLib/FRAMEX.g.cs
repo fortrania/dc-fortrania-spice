@@ -439,7 +439,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int room = 8;
         byte* __state = _state_FRAMEX;
@@ -837,7 +837,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int room = 8;
         byte* __state = _state_FRAMEX;
@@ -1211,10 +1211,10 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int inertl = 1;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int room = 8;
-        const int pck = 2;
+        const int pck = 2 /* INERTL + 1 */;
         byte* __state = _state_FRAMEX;
         if (__state == null)
         {
@@ -1811,7 +1811,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int room = 8;
         byte* __state = _state_FRAMEX;
@@ -2418,7 +2418,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int room = 8;
         byte* __state = _state_FRAMEX;
@@ -3023,7 +3023,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxkfr = 5209;
-        const int ncount = 145;
+        const int ncount = 145 /* NINERT + NON */;
         const int maxbfr = 149;
         const int kvbsz = 100;
         byte* __state = _state_FRAMEX;

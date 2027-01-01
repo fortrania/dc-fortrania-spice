@@ -181,7 +181,7 @@ public unsafe partial class TSpiceMain
         const int bigi3e = 1;
         const int maxrow = 20;
         const int chr = 1;
-        const int maxval = 20;
+        const int maxval = 20 /* MAXENT */;
         const int ntabs = 6;
         const int nload = 20;
         const int sclkid = -9;

@@ -199,8 +199,8 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int dladsz = 8;
-        const int dskdsz = 24;
+        const int dladsz = 8 /* CSZIDX */;
+        const int dskdsz = 24 /* ETMIDX */;
         const int maxsrf = 100;
         const int latsys = 1;
         byte* __state = _state_F_ZZDSKSEL;

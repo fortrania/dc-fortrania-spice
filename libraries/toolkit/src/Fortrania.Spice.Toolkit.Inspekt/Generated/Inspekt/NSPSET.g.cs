@@ -197,7 +197,7 @@ public unsafe partial class InspektMain
 
         byte* __text = _textBlock;
         const int nupper = 26;
-        const int nsyn = 26;
+        const int nsyn = 26 /* NUPPER */;
         const int @int = 2;
         const int @string = 1;
         const int nfmt = 8;

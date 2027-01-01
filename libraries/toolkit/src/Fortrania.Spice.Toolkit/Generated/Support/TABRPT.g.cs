@@ -232,8 +232,8 @@ public unsafe partial class Support
         //
 
         byte* __text = _textBlock;
-        const int pagesz = 520;
-        const int thshld = 260;
+        const int pagesz = 520 /* 2 * THSHLD */;
+        const int thshld = 260 /* 2 * HLFHLD */;
         const int lngsiz = 1024;
         const int hlfhld = 130;
         byte* __state = _state_TABRPT;

@@ -235,7 +235,7 @@ public unsafe partial class InspektMain
         byte* __text = _textBlock;
         const int maxcol = 100;
         const int nupper = 3;
-        const int nsyn = 3;
+        const int nsyn = 3 /* NUPPER */;
         const int maxfil = 20;
         const int ifalse = -1;
         byte* __state = _state_KERMAN;

@@ -194,9 +194,9 @@ public unsafe partial class SpiceLib
         const int nd = 2;
         const int ni = 6;
         const int nconst = 8;
-        const int pktsiz = 14;
+        const int pktsiz = 14 /* NELEMS + NANGS */;
         const int expcls = 4;
-        const int nref = 7;
+        const int nref = 7 /* REFBAS + 1 */;
         byte* __locals = _region.Start + 80;
         if (_region.CurrentSource == BufferSource.Stack)
         {

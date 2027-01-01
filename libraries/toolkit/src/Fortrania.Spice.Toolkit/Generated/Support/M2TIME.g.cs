@@ -185,10 +185,10 @@ public unsafe partial class Support
 
 
         byte* __text = _textBlock;
-        const int other = 4;
+        const int other = 4 /* POINT + 1 */;
         const int digit = 1;
-        const int colon = 2;
-        const int point = 3;
+        const int colon = 2 /* DIGIT + 1 */;
+        const int point = 3 /* COLON + 1 */;
         byte* __state = _state_M2TIME;
         if (__state == null)
         {

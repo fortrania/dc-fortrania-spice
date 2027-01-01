@@ -598,7 +598,7 @@ public unsafe partial class SpiceLib
         const int numgeo = 8;
         const int numelm = 10;
         const double one = 1.0;
-        const double tothrd = 0.6666666666666666;
+        const double tothrd = 0.6666666666666666 /* 2.D0 / 3.D0 */;
         const double zero = 0.0;
         const double tol = 1E-06;
         byte* __state = _state_DPSPCE;

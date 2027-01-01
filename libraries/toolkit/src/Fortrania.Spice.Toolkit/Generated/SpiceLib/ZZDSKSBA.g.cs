@@ -385,8 +385,8 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int dladsz = 8;
-        const int dskdsz = 24;
+        const int dladsz = 8 /* CSZIDX */;
+        const int dskdsz = 24 /* ETMIDX */;
         byte* __locals = _region.Start + 16896;
         if (_region.CurrentSource == BufferSource.Stack)
         {

@@ -337,7 +337,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int nulptr = -1;
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         int fwd = 0;
         int __i1 = 0;
 

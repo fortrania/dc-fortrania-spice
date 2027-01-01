@@ -293,7 +293,7 @@ public unsafe partial class CommntMain
         byte* __text = _textBlock;
         const int maxopn = 1;
         const int mnopt = 5;
-        const int comidx = 2;
+        const int comidx = 2 /* BINIDX + 1 */;
         const int binidx = 1;
         const int stdout = 6;
         byte* __state = _state_COMMNT;

@@ -201,7 +201,7 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int conbas = 1;
-        const int ncon = 2;
+        const int ncon = 2 /* CONBAS + 1 */;
         int b = 0;
         int @base = 0;
         int e = 0;

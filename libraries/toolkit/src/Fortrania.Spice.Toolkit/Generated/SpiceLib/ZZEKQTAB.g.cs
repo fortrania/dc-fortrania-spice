@@ -170,10 +170,10 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int ifalse = -1;
-        const int eqvbas = 19;
+        const int eqvbas = 19 /* EQBORD */;
         const int eqvdsz = 6;
-        const int eqbstr = 4;
-        const int eqestr = 5;
+        const int eqbstr = 4 /* EQELEX + 1 */;
+        const int eqestr = 5 /* EQBSTR + 1 */;
         int ab = 0;
         int ae = 0;
         int @base = 0;

@@ -218,13 +218,13 @@ public unsafe partial class SpiceLib
         //
 
 
-        const int lcheck = 2;
+        const int lcheck = 2 /* TERM + 1 */;
         const int term = 1;
-        const int splt13 = 6;
-        const int mxkeyc = 62;
-        const int balnce = 4;
-        const int rcheck = 3;
-        const int splt23 = 5;
+        const int splt13 = 6 /* SPLT23 + 1 */;
+        const int mxkeyc = 62 /* MXKIDC - 1 */;
+        const int balnce = 4 /* RCHECK + 1 */;
+        const int rcheck = 3 /* LCHECK + 1 */;
+        const int splt23 = 5 /* BALNCE + 1 */;
         int idx = 0;
         int left = 0;
         int level = 0;

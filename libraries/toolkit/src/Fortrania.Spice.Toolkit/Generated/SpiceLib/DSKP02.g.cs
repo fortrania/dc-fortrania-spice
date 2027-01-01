@@ -439,7 +439,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int kwplat = 9;
+        const int kwplat = 9 /* KWVTLS + 1 */;
         byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {

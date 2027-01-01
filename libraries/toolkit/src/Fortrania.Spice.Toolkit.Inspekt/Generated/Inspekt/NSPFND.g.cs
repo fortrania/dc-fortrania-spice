@@ -156,7 +156,7 @@ public unsafe partial class InspektMain
 
         byte* __text = _textBlock;
         const int nupper = 5;
-        const int nsyn = 5;
+        const int nsyn = 5 /* NUPPER */;
         byte* __state = _state_NSPFND;
         if (__state == null)
         {

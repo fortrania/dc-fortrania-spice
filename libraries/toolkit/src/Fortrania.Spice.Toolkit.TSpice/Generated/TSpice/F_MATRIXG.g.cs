@@ -263,7 +263,7 @@ public unsafe partial class TSpiceMain
         const int nc = 6;
         const int nr = 7;
         const int n = 7;
-        const int ne = 42;
+        const int ne = 42 /* NR * NC */;
         const double tight = 1E-14;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)

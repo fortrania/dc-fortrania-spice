@@ -193,11 +193,11 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int ninert = 21;
         const int nninrt = 124;
-        const int maxbfr = 146;
-        const int maxblt = 145;
+        const int maxbfr = 146 /* MAXBLT + 1 */;
+        const int maxblt = 145 /* NINERT + NNINRT */;
         const int all = -1;
         const int inertl = 1;
-        const int maxfrm = 145;
+        const int maxfrm = 145 /* MAXBLT */;
         const int bufsiz = 5000;
         byte* __state = _state_F_FRFTCH;
         if (__state == null)

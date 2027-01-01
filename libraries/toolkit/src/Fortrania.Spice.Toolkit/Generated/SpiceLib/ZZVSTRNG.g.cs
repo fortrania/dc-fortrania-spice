@@ -253,9 +253,9 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int maxsig = 14;
-        const int esgn = 18;
-        const int efst = 19;
-        const int escd = 20;
+        const int esgn = 18 /* MAXSIG + 4 */;
+        const int efst = 19 /* ESGN + 1 */;
+        const int escd = 20 /* EFST + 1 */;
         byte* __state = _state_ZZVSTRNG;
         if (__state == null)
         {

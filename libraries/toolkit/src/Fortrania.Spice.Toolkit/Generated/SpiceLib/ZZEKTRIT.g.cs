@@ -172,8 +172,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int @int = 3;
         const int trvers = 1;
-        const int mxkeyr = 82;
-        const int mxkidr = 83;
+        const int mxkeyr = 82 /* MXKIDR - 1 */;
+        const int mxkidr = 83 /* 2 * ((2 * MXKIDC - 2) / 3) + 1 */;
         byte* __state = _state_ZZEKTRIT;
         if (__state == null)
         {

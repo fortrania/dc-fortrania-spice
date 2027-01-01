@@ -188,10 +188,10 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int mnisiz = 27869;
+        const int mnisiz = 27869 /* EQVBAS + MAXTAB * EQVDSZ * 2 + MAXCON * EQCDSZ + MAXCON + MAXORD * EQODSZ + MAXSEL * EQSDSZ */;
         const int maxqnm = 100;
-        const int maxcln = 2000;
-        const int eqvbas = 19;
+        const int maxcln = 2000 /* MAXQRY */;
+        const int eqvbas = 19 /* EQBORD */;
         const int ifalse = -1;
         const int itrue = 1;
         int i = 0;

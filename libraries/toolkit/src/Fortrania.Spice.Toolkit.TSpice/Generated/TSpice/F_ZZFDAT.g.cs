@@ -205,8 +205,8 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int pck = 2;
-        const int tk = 4;
+        const int pck = 2 /* INERTL + 1 */;
+        const int tk = 4 /* CK + 1 */;
         byte* __locals = _region.Start + 1024;
         if (_region.CurrentSource == BufferSource.Stack)
         {

@@ -223,7 +223,7 @@ public unsafe partial class SpiceLib
         const int dptbas = 2;
         const int dp = 2;
         const int dpsize = 126;
-        const int @null = -2;
+        const int @null = -2 /* UNINIT - 1 */;
         const int uninit = -1;
         double dpnelt = 0;
         int @base = 0;

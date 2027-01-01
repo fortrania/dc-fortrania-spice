@@ -222,10 +222,10 @@ public unsafe partial class SpiceLib
 
         byte* __text = _textBlock;
         const int nconst = 8;
-        const int nref = 7;
+        const int nref = 7 /* REFBAS + 1 */;
         const int nelems = 10;
-        const int enset2 = 32;
-        const int enset1 = 18;
+        const int enset2 = 32 /* BEGEL2 + NELEMS - 1 */;
+        const int enset1 = 18 /* BEGEL1 + NELEMS - 1 */;
         const int nangs = 4;
         byte* __state = _state_SPKR10;
         if (__state == null)

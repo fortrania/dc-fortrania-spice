@@ -434,7 +434,7 @@ public unsafe partial class MkSpkMain
         byte* __text = _textBlock;
         const int maxepc = 50000;
         const int center = 399;
-        const int nelems = 10;
+        const int nelems = 10 /* KEPOCH */;
         byte* __state = _state_TLE2SPK;
         if (__state == null)
         {

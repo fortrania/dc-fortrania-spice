@@ -164,7 +164,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int nshape = 2;
         const int maxv = 10000;
-        const int maxp = 20000;
+        const int maxp = 20000 /* 2 * MAXV */;
         const int latsys = 1;
         const int nsypar = 10;
         const int recsys = 3;

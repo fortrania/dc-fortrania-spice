@@ -311,7 +311,7 @@ public unsafe partial class Support
     public void RSTBUF()
     {
         byte* __text = _textBlock;
-        const int maxlin = 400;
+        const int maxlin = 400 /* AVESIZ * NPGRPH */;
         const int npgrph = 20;
         byte* __state = _state_PSTACK;
         if (__state == null)
@@ -494,7 +494,7 @@ public unsafe partial class Support
     public void PUTBUF(byte* line, int line_len)
     {
         byte* __text = _textBlock;
-        const int maxlin = 400;
+        const int maxlin = 400 /* AVESIZ * NPGRPH */;
         byte* __state = _state_PSTACK;
         if (__state == null)
         {
@@ -670,7 +670,7 @@ public unsafe partial class Support
     public void GETBUF(int* depth, byte* buffer, int buffer_len)
     {
         const int npgrph = 20;
-        const int maxlin = 400;
+        const int maxlin = 400 /* AVESIZ * NPGRPH */;
         byte* __state = _state_PSTACK;
         if (__state == null)
         {

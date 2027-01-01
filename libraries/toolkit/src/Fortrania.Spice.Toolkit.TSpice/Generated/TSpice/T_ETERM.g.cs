@@ -64,7 +64,7 @@ public unsafe partial class TSpiceMain
 
 
         byte* __text = _textBlock;
-        const double tol = 1E-15;
+        const double tol = 1E-15 /* VTIGHT */;
         byte* __locals = _region.Start + 49520;
         if (_region.CurrentSource == BufferSource.Stack)
         {

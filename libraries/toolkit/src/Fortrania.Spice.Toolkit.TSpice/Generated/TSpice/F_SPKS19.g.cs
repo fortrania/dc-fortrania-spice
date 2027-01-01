@@ -239,12 +239,12 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int ndscrt = 9;
-        const int s19tp1 = 1;
+        const int s19tp1 = 1 /* S19TP0 + 1 */;
         const double tight = 1E-14;
-        const int s19tp2 = 2;
+        const int s19tp2 = 2 /* S19TP1 + 1 */;
         const int s19ps2 = 6;
         const int maxivl = 21000;
-        const int maxepc = 2100000;
+        const int maxepc = 2100000 /* MAXIVL * 100 */;
         const int s19tp0 = 0;
         const int s19ps0 = 12;
         const int s19ps1 = 6;

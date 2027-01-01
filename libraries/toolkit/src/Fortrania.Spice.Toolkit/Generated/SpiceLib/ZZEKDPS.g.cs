@@ -174,13 +174,13 @@ public unsafe partial class SpiceLib
         //
 
         const int chr = 1;
-        const int lcwidx = 19;
+        const int lcwidx = 19 /* LIPIDX + 1 */;
         const int cpsize = 1014;
         const int dp = 2;
-        const int ldwidx = 20;
+        const int ldwidx = 20 /* LCWIDX + 1 */;
         const int dpsize = 126;
         const int @int = 3;
-        const int liwidx = 21;
+        const int liwidx = 21 /* LDWIDX + 1 */;
         const int ipsize = 254;
         int mbase = 0;
         int loc = 0;

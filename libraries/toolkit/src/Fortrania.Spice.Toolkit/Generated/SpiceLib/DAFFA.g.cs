@@ -1260,7 +1260,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int tbsize = 5000;
+        const int tbsize = 5000 /* FTSIZE */;
         const int nil = -1;
         byte* __state = _state_DAFFA;
         if (__state == null)
@@ -2372,7 +2372,7 @@ public unsafe partial class SpiceLib
     {
         byte* __text = _textBlock;
         const int ftsize = 5000;
-        const int tbsize = 5000;
+        const int tbsize = 5000 /* FTSIZE */;
         const int nil = -1;
         byte* __state = _state_DAFFA;
         if (__state == null)

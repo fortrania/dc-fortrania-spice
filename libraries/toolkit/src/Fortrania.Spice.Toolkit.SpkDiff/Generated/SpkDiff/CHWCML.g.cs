@@ -278,7 +278,7 @@ public unsafe partial class SpkDiffMain
         const int maxids = 50000;
         const int ni = 6;
         const int nd = 2;
-        const int winsiz = 1000000;
+        const int winsiz = 1000000 /* MAXITR */;
         const double stptol = 1E-08;
         const double stppad = 0.5;
         byte* __state = _state_CHWCML;

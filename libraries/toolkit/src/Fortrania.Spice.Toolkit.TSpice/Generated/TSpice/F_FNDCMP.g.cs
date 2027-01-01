@@ -164,7 +164,7 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int maxgrd = 1000000;
+        const int maxgrd = 1000000 /* MAXROW * MAXCOL */;
         byte* __state = _state_F_FNDCMP;
         if (__state == null)
         {

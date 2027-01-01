@@ -871,8 +871,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         const int mxclld = 500;
         const int sdscsz = 24;
@@ -2621,8 +2621,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         byte* __state = _state_EKQMGR;
         if (__state == null)
@@ -3301,8 +3301,8 @@ public unsafe partial class SpiceLib
     {
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         byte* __state = _state_EKQMGR;
         if (__state == null)
@@ -3546,8 +3546,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         byte* __state = _state_EKQMGR;
         if (__state == null)
@@ -3921,8 +3921,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         byte* __state = _state_EKQMGR;
         if (__state == null)
@@ -4445,8 +4445,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         const int itrue = 1;
         const int ifalse = -1;
@@ -5066,8 +5066,8 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int ftsize = 20;
         const int stsize = 200;
-        const int dtsize = 10000;
-        const int ctsize = 500;
+        const int dtsize = 10000 /* MAXSEG * MXCLLD / 10 */;
+        const int ctsize = 500 /* MXCLLD */;
         const int mxtbld = 100;
         const int maxtab = 10;
         const int maxcon = 1000;

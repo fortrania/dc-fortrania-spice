@@ -393,9 +393,9 @@ public unsafe partial class SpiceLib
         // The number of days since 1 Jan 1 A.D. (Julianis given by:
         //
 
-        const int dp4y = 1461;
-        const int dp400y = 146097;
-        const int dp100y = 36524;
+        const int dp4y = 1461 /* 365 * 4 + 1 */;
+        const int dp400y = 146097 /* 365 * 400 + 97 */;
+        const int dp100y = 36524 /* 365 * 100 + 24 */;
         const int dp1y = 365;
         byte* __state = _state_JUL2GR;
         if (__state == null)
@@ -585,8 +585,8 @@ public unsafe partial class SpiceLib
     // $Procedure GR2JUL (Gregorian to Julian Calendar)
     public void GR2JUL(int* year, int* month, int* day, int* doy)
     {
-        const int dp400y = 146097;
-        const int dp4y = 1461;
+        const int dp400y = 146097 /* 365 * 400 + 97 */;
+        const int dp4y = 1461 /* 365 * 4 + 1 */;
         const int dp1y = 365;
         byte* __state = _state_JUL2GR;
         if (__state == null)

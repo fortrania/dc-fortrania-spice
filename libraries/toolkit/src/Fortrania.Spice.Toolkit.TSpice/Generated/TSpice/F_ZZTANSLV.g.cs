@@ -177,7 +177,7 @@ public unsafe partial class TSpiceMain
         //
 
         byte* __text = _textBlock;
-        const int maxwin = 2000;
+        const int maxwin = 2000 /* 2 * MAXIVL */;
         byte* __state = _state_F_ZZTANSLV;
         if (__state == null)
         {

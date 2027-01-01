@@ -289,7 +289,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int keysgr = 2;
+        const int keysgr = 2 /* KEYXFR + 1 */;
         const int latsys = 1;
         const int recsys = 3;
         const int pdtsys = 4;

@@ -634,7 +634,7 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int dskdsz = 24;
+        const int dskdsz = 24 /* ETMIDX */;
         int dpbase = 0;
         int dpsize = 0;
         int __i1 = 0;

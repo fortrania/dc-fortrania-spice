@@ -340,7 +340,7 @@ public unsafe partial class CKBriefMain
         const int nd = 2;
         const int ni = 6;
         const int maxbod = 1000000;
-        const int lrgwin = 2000000;
+        const int lrgwin = 2000000 /* MAXBOD * 2 */;
         byte* __state = _state_CKBRIEF;
         if (__state == null)
         {

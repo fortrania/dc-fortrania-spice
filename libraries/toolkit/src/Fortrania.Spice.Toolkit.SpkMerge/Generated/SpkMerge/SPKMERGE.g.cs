@@ -610,8 +610,8 @@ public unsafe partial class SpkMergeMain
         const int maxsym = 6000;
         const int maxval = 6000;
         const int maxbod = 10000;
-        const int wnssiz = 60000;
-        const int winsiz = 40000;
+        const int wnssiz = 60000 /* MAXBOD * 6 */;
+        const int winsiz = 40000 /* MAXBOD * 4 */;
         const int unused = -1;
         const int nd = 2;
         const int ni = 6;

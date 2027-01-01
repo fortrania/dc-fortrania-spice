@@ -659,7 +659,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int nmods = 5;
+        const int nmods = 5 /* SYSTEM */;
         const int room = 300;
         const int nzones = 8;
         byte* __state = _state_TPARTV;

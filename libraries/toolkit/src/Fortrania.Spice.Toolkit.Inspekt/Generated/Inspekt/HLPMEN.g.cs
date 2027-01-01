@@ -115,10 +115,10 @@ public unsafe partial class InspektMain
     public void HLPINT()
     {
         byte* __text = _textBlock;
-        const int maxmen = 100;
-        const int ndat = 3;
+        const int maxmen = 100 /* MAXTXT */;
+        const int ndat = 3 /* LSTDAT */;
         const int maxlin = 500;
-        const int txtqty = 3;
+        const int txtqty = 3 /* TXTSIZ */;
         byte* __state = _state_HLPMEN;
         if (__state == null)
         {

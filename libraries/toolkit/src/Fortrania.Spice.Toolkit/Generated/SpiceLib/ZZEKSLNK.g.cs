@@ -158,10 +158,10 @@ public unsafe partial class SpiceLib
         //
 
         const int chr = 1;
-        const int clcidx = 1020;
+        const int clcidx = 1020 /* CFPIDX + ENCSIZ */;
         const int dp = 2;
-        const int dlcidx = 128;
-        const int ilcidx = 256;
+        const int dlcidx = 128 /* DFPIDX + 1 */;
+        const int ilcidx = 256 /* IFPIDX + 1 */;
         double dplnk = 0;
         int @base = 0;
         int __i1 = 0;

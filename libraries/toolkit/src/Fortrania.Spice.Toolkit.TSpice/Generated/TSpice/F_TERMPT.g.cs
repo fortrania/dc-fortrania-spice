@@ -219,7 +219,7 @@ public unsafe partial class TSpiceMain
         const int nref = 1;
         const int nmeth = 12;
         const int ntangt = 6;
-        const int maxpnt = 20000;
+        const int maxpnt = 20000 /* MAXCUT * 20 */;
         const double vtight = 1E-14;
         const double mtight = 1E-10;
         const double loose = 5E-06;

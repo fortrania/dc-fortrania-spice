@@ -158,7 +158,7 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int rcpidx = 2;
+        const int rcpidx = 2 /* STAIDX + 1 */;
         int loc = 0;
 
         //

@@ -194,8 +194,8 @@ public unsafe partial class SpiceLib
         const int itrue = 1;
         const int dptbas = 2;
         const int uninit = -1;
-        const int noback = -3;
-        const int @null = -2;
+        const int noback = -3 /* NULL - 1 */;
+        const int @null = -2 /* UNINIT - 1 */;
         const int ipsize = 254;
         const int @int = 3;
         const int sdscsz = 24;

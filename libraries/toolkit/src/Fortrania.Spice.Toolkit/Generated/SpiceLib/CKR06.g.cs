@@ -390,12 +390,12 @@ public unsafe partial class SpiceLib
         //
 
         byte* __text = _textBlock;
-        const int ckmrsz = 340;
-        const int maxrsz = 196;
+        const int ckmrsz = 340 /* CK5RSZ */;
+        const int maxrsz = 196 /* 4 + (MAXDEG + 1) * (C06PS3 + 1) */;
         const int itrue = 1;
         const int dirsiz = 100;
         const int nsgpar = 2;
-        const int bufsiz = 101;
+        const int bufsiz = 101 /* DIRSIZ + 1 */;
         const int ctrlsz = 4;
         const int c06nst = 4;
         byte* __state = _state_CKR06;

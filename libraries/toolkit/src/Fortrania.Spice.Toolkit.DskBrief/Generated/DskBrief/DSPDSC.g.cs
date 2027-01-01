@@ -217,23 +217,23 @@ public unsafe partial class DskBriefMain
         //
 
         byte* __text = _textBlock;
-        const int ctridx = 2;
+        const int ctridx = 2 /* SRFIDX + 1 */;
         const int srfidx = 1;
-        const int frmidx = 5;
-        const int typidx = 4;
+        const int frmidx = 5 /* TYPIDX + 1 */;
+        const int typidx = 4 /* CLSIDX + 1 */;
         const int ntype = 4;
-        const int clsidx = 3;
+        const int clsidx = 3 /* CTRIDX + 1 */;
         const int svfcls = 1;
         const int gencls = 2;
-        const int sysidx = 6;
+        const int sysidx = 6 /* FRMIDX + 1 */;
         const int latsys = 1;
         const int pdtsys = 4;
         const int vc1ix = 38;
         const int recsys = 3;
-        const int mn1idx = 17;
-        const int mn2idx = 19;
-        const int mn3idx = 21;
-        const int btmidx = 23;
+        const int mn1idx = 17 /* PARIDX + NSYPAR */;
+        const int mn2idx = 19 /* MX1IDX + 1 */;
+        const int mn3idx = 21 /* MX2IDX + 1 */;
+        const int btmidx = 23 /* MX3IDX + 1 */;
         byte* __state = _state_DSPDSC;
         if (__state == null)
         {

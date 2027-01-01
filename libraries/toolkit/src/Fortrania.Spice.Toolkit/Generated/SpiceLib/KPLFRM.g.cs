@@ -458,7 +458,7 @@ public unsafe partial class SpiceLib
 
 
         byte* __text = _textBlock;
-        const int swtch = 6;
+        const int swtch = 6 /* DYN + 1 */;
         const int all = -1;
         const int bufsiz = 100;
         byte* __locals = _region.Start;

@@ -225,9 +225,9 @@ public unsafe partial class SpiceLib
         const int numcls = 3;
         const int method = 1;
         const int numamh = 4;
-        const int arch = 2;
+        const int arch = 2 /* METHOD + 1 */;
         const int numarc = 2;
-        const int bff = 3;
+        const int bff = 3 /* ARCH + 1 */;
         const int numbff = 4;
         byte* __state = _state_ZZDDHGSD;
         if (__state == null)

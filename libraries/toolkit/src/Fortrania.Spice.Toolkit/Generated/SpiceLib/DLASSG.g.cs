@@ -229,7 +229,7 @@ public unsafe partial class SpiceLib
         // Local variables
         //
 
-        const int dladsz = 8;
+        const int dladsz = 8 /* CSZIDX */;
         int dlassg = 0;
         int i = 0;
 

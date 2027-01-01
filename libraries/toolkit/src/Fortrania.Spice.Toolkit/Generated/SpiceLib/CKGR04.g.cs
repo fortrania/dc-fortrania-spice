@@ -340,7 +340,7 @@ public unsafe partial class SpiceLib
         const int ck4dtp = 4;
         const int qavsiz = 7;
         const double ck4pcd = 128.0;
-        const int shftad = 9;
+        const int shftad = 9 /* CK4SFT - 1 */;
         byte* __locals = _region.Start;
         if (_region.CurrentSource == BufferSource.Stack)
         {

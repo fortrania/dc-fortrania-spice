@@ -193,7 +193,7 @@ public unsafe partial class TSpiceMain
         byte* __text = _textBlock;
         const int maxtrm = 25;
         const int mxnrec = 10099;
-        const int dlmax = 111;
+        const int dlmax = 111 /* 4 * MAXTRM + 11 */;
         const int nd = 2;
         const int ni = 6;
         const double tight = 5E-12;

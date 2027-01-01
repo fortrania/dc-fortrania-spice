@@ -224,7 +224,7 @@ public unsafe partial class SpiceLib
         byte* __text = _textBlock;
         const int numbff = 4;
         const int dplen = 8;
-        const int inlen = 4;
+        const int inlen = 4 /* DPLEN / 2 */;
         byte* __state = _state_ZZDAFGSR;
         if (__state == null)
         {

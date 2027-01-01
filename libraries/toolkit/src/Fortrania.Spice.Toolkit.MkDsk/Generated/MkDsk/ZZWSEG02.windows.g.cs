@@ -274,11 +274,11 @@ public unsafe partial class MkDskMain
         const int gencls = 2;
         const int grid5 = 5;
         const int maxvrt = 5000002;
-        const int maxplt = 10000000;
+        const int maxplt = 10000000 /* 2 * (MAXVRT - 2) */;
         const int maxcel = 60000000;
-        const int maxvxp = 5000000;
-        const int mxnvls = 62500000;
-        const int spxisz = 92600012;
+        const int maxvxp = 5000000 /* MAXPLT / 2 */;
+        const int mxnvls = 62500000 /* MAXCEL + MAXVXP / 2 */;
+        const int spxisz = 92600012 /* IXIFIX + MAXVXP + MXNVLS + MAXVRT + MAXVTL */;
         const int maxvox = 100000000;
         const int latsys = 1;
         const int pdtsys = 4;

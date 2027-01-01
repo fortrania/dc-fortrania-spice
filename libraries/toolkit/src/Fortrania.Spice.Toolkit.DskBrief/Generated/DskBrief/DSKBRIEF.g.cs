@@ -216,25 +216,25 @@ public unsafe partial class DskBriefMain
         byte* __text = _textBlock;
         const int lnsize = 80;
         const int uselen = 1356799;
-        const int cmdlen = 1357299;
+        const int cmdlen = 1357299 /* USELEN + CMDMRG */;
         const int nopt = 10;
-        const int ctridx = 2;
+        const int ctridx = 2 /* SRFIDX + 1 */;
         const int srfidx = 1;
-        const int frmidx = 5;
-        const int typidx = 4;
-        const int clsidx = 3;
-        const int sysidx = 6;
-        const int mn1idx = 17;
-        const int mn2idx = 19;
-        const int mn3idx = 21;
-        const int btmidx = 23;
-        const int dladsz = 8;
+        const int frmidx = 5 /* TYPIDX + 1 */;
+        const int typidx = 4 /* CLSIDX + 1 */;
+        const int clsidx = 3 /* CTRIDX + 1 */;
+        const int sysidx = 6 /* FRMIDX + 1 */;
+        const int mn1idx = 17 /* PARIDX + NSYPAR */;
+        const int mn2idx = 19 /* MX1IDX + 1 */;
+        const int mn3idx = 21 /* MX2IDX + 1 */;
+        const int btmidx = 23 /* MX3IDX + 1 */;
+        const int dladsz = 8 /* CSZIDX */;
         const int maxseg = 100000;
         const int maxgrp = 10000;
         const int latsys = 1;
         const int pdtsys = 4;
         const int maxreg = 4;
-        const int dskdsz = 24;
+        const int dskdsz = 24 /* ETMIDX */;
         byte* __state = _state_DSKBRIEF;
         if (__state == null)
         {

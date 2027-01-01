@@ -310,7 +310,7 @@ public unsafe partial class FrmDiffMain
         const int nd = 2;
         const int nick = 6;
         const int nipck = 5;
-        const int winsiz = 1000000;
+        const int winsiz = 1000000 /* MAXITR */;
         const double stptol = 1E-08;
         const double stppad = 0.5;
         byte* __state = _state_CHWCML;

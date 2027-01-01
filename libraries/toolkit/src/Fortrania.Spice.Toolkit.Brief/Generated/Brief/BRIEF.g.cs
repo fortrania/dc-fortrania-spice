@@ -511,17 +511,17 @@ public unsafe partial class BriefMain
         //
 
         byte* __text = _textBlock;
-        const int usesiz = 6;
+        const int usesiz = 6 /* MATCHS */;
         const int maxuse = 100;
         const int nutext = 21;
         const int nhtext = 50;
         const int maxbod = 100000;
-        const int winrm = 2000000;
+        const int winrm = 2000000 /* MAXBOD * AVEWIN */;
         const int lrgwin = 100000;
         const int nd = 2;
         const int nispk = 6;
         const int nipck = 5;
-        const int matchs = 6;
+        const int matchs = 6 /* REFTO + 1 */;
         byte* __state = _state_BRIEF;
         if (__state == null)
         {

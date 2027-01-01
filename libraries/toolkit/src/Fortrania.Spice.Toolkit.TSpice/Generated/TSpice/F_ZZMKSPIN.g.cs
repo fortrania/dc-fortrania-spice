@@ -160,9 +160,9 @@ public unsafe partial class TSpiceMain
 
         byte* __text = _textBlock;
         const int maxv = 10000;
-        const int maxp = 20000;
-        const int defpsz = 60000;
-        const int deflsz = 100000;
+        const int maxp = 20000 /* 2 * MAXV */;
+        const int defpsz = 60000 /* 3 * MAXP */;
+        const int deflsz = 100000 /* 5 * MAXP */;
         const int maxvox = 100000000;
         const double tight = 1E-12;
         byte* __state = _state_F_ZZMKSPIN;
