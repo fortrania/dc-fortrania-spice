@@ -1893,8 +1893,9 @@ public unsafe partial class SpiceLib
         //
         // Compute extra mean quantities
         //
-        sinim = Sin(inclm);
-        cosim = Cos(inclm);
+        var sinCos = SinCos(inclm);
+        sinim = sinCos.Sin;
+        cosim = sinCos.Cos;
 
         //
         // Add lunar-solar periodics
@@ -1944,8 +1945,9 @@ public unsafe partial class SpiceLib
 
         if (dodeep_value != 0)
         {
-            sinip = Sin(xincp);
-            cosip = Cos(xincp);
+            var sinCos2 = SinCos(xincp);
+            sinip = sinCos2.Sin;
+            cosip = sinCos2.Cos;
             aycof_value = -(0.5 * j3oj2_value * sinip);
 
             //
@@ -1962,9 +1964,10 @@ public unsafe partial class SpiceLib
             }
         }
 
-        axnl = eccp * Cos(argpp);
+        var sinCos3 = SinCos(argpp);
+        axnl = eccp * sinCos3.Cos;
         temp = 1.0 / (am * (1.0 - eccp * eccp));
-        aynl = eccp * Sin(argpp) + temp * aycof_value;
+        aynl = eccp * sinCos3.Sin + temp * aycof_value;
         xl = mp + argpp + nodep + temp * xlcof_value * axnl;
 
         //
@@ -1984,8 +1987,9 @@ public unsafe partial class SpiceLib
         while ((temp >= 1E-12) && (iter < 10))
         {
             iter = iter + 1;
-            sineo1 = Sin(eo1);
-            coseo1 = Cos(eo1);
+            var sinCos4 = SinCos(eo1);
+            sineo1 = sinCos4.Sin;
+            coseo1 = sinCos4.Cos;
             tem5 = 1.0 - coseo1 * axnl - sineo1 * aynl;
             tem5 = (u - aynl * coseo1 + axnl * sineo1 - eo1) / tem5;
             temp = Math.Abs(tem5);
@@ -2061,12 +2065,15 @@ public unsafe partial class SpiceLib
         // Orientation vectors.
         //
 
-        sinsu = Sin(su);
-        cossu = Cos(su);
-        snod = Sin(xnode);
-        cnod = Cos(xnode);
-        sini = Sin(xinc);
-        cosi = Cos(xinc);
+        var sinCos5 = SinCos(su);
+        sinsu = sinCos5.Sin;
+        cossu = sinCos5.Cos;
+        var sinCos6 = SinCos(xnode);
+        snod = sinCos6.Sin;
+        cnod = sinCos6.Cos;
+        var sinCos7 = SinCos(xinc);
+        sini = sinCos7.Sin;
+        cosi = sinCos7.Cos;
         xmx = -(snod * cosi);
         xmy = cnod * cosi;
         ux = xmx * sinsu + cnod * cossu;

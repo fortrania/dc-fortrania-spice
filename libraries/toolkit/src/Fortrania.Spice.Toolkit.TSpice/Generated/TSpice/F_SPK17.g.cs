@@ -247,11 +247,13 @@ public unsafe partial class TSpiceMain
         t0 = -100000000.0;
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos = SinCos(argp + node);
+        eqel[1] = ecc * sinCos.Sin;
+        eqel[2] = ecc * sinCos.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos2 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos2.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos2.Cos;
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -286,11 +288,13 @@ public unsafe partial class TSpiceMain
         t0 = -100000000.0;
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos3 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos3.Sin;
+        eqel[2] = ecc * sinCos3.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos4 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos4.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos4.Cos;
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -332,11 +336,13 @@ public unsafe partial class TSpiceMain
         tendpd = (10.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos5 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos5.Sin;
+        eqel[2] = ecc * sinCos5.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos6 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos6.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos6.Cos;
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;

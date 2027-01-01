@@ -288,7 +288,8 @@ public unsafe partial class SpiceLib
             //
             // Compute Y at the midpoint of XU and XL
             //
-            yxm = xm - h * Cos(xm) - k * Sin(xm);
+            var sinCos = SinCos(xm);
+            yxm = xm - h * sinCos.Cos - k * sinCos.Sin;
 
             //
             // Determine the new upper and lower bounds.
@@ -311,8 +312,9 @@ public unsafe partial class SpiceLib
 
         for (i = 1; i <= mxnewt; i += 1)
         {
-            cosx = Cos(x);
-            sinx = Sin(x);
+            var sinCos2 = SinCos(x);
+            cosx = sinCos2.Cos;
+            sinx = sinCos2.Sin;
 
             //
             // Compute Y and Y' at X.  Use these to get the next

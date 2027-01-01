@@ -521,12 +521,15 @@ public unsafe partial class SpiceLib
         //
         xn_value = *np;
         eccm_value = *eccp;
-        snodm_value = Sin(nodep_value);
-        cnodm_value = Cos(nodep_value);
-        sinomm_value = Sin(argpp_value);
-        cosomm_value = Cos(argpp_value);
-        sinim_value = Sin(inclp_value);
-        cosim_value = Cos(inclp_value);
+        var sinCos = SinCos(nodep_value);
+        snodm_value = sinCos.Sin;
+        cnodm_value = sinCos.Cos;
+        var sinCos2 = SinCos(argpp_value);
+        sinomm_value = sinCos2.Sin;
+        cosomm_value = sinCos2.Cos;
+        var sinCos3 = SinCos(inclp_value);
+        sinim_value = sinCos3.Sin;
+        cosim_value = sinCos3.Cos;
         emsq_value = eccm_value * eccm_value;
         betasq = 1.0 - emsq_value;
         rtemsq_value = Math.Sqrt(betasq);
@@ -544,8 +547,9 @@ public unsafe partial class SpiceLib
         *pho = 0.0;
         day_value = *epoch + 18261.5 + *tc / 1440.0;
         xnodce = (4.523602 - 0.00092422029 * day_value) % TWOPI();
-        stem = Sin(xnodce);
-        ctem = Cos(xnodce);
+        var sinCos4 = SinCos(xnodce);
+        stem = sinCos4.Sin;
+        ctem = sinCos4.Cos;
         zcosil = 0.91375164 - 0.03568096 * ctem;
         zsinil = Math.Sqrt(1.0 - zcosil * zcosil);
         zsinhl = 0.089683511 * stem / zsinil;
@@ -555,8 +559,9 @@ public unsafe partial class SpiceLib
         zy = zcoshl * ctem + 0.91744867 * zsinhl * stem;
         zx = Math.Atan2(zx, zy);
         zx = gam_value + zx - xnodce;
-        zcosgl = Cos(zx);
-        zsingl = Sin(zx);
+        var sinCos5 = SinCos(zx);
+        zcosgl = sinCos5.Cos;
+        zsingl = sinCos5.Sin;
 
         //
         // DO SOLAR TERMS

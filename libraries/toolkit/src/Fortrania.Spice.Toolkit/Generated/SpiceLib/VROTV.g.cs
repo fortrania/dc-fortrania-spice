@@ -271,8 +271,9 @@ public unsafe partial class SpiceLib
         // Compute COS(THETA)*V1 + SIN(THETA)*V2. This is V1 rotated about
         // the AXIS in the plane normal to the axis, call the result RPLANE
         //
-        c = Cos(theta_value);
-        s = Sin(theta_value);
+        var sinCos = SinCos(theta_value);
+        c = sinCos.Cos;
+        s = sinCos.Sin;
 
         VLCOM(&c, v1, &s, v2, rplane);
 

@@ -1028,8 +1028,9 @@ public unsafe partial class SpiceLib
                 ce_value = ce_value + matrix[i_value * 9 - 1] * t_value;
             }
 
-            cosang_value = Cos(arg_value);
-            sinang_value = Sin(arg_value);
+            var sinCos = SinCos(arg_value);
+            cosang_value = sinCos.Cos;
+            sinang_value = sinCos.Sin;
 
             dvnut[0] = dvnut[0] + cl_value * sinang_value / factr_value;
             dvnut[1] = dvnut[1] + ce_value * cosang_value / factr_value;

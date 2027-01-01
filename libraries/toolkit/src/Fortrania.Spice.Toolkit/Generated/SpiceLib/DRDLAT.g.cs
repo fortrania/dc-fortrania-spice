@@ -406,17 +406,19 @@ public unsafe partial class SpiceLib
         //
         // Construct the matrix directly.
         //
-        jacobi[0] = Cos(lon_value) * Cos(lat_value);
-        jacobi[1] = Sin(lon_value) * Cos(lat_value);
-        jacobi[2] = Sin(lat_value);
+        var sinCos = SinCos(lon_value);
+        var sinCos2 = SinCos(lat_value);
+        jacobi[0] = sinCos.Cos * sinCos2.Cos;
+        jacobi[1] = sinCos.Sin * sinCos2.Cos;
+        jacobi[2] = sinCos2.Sin;
 
-        jacobi[3] = -(r_value * Sin(lon_value) * Cos(lat_value));
-        jacobi[4] = r_value * Cos(lon_value) * Cos(lat_value);
+        jacobi[3] = -(r_value * sinCos.Sin * sinCos2.Cos);
+        jacobi[4] = r_value * sinCos.Cos * sinCos2.Cos;
         jacobi[5] = 0.0;
 
-        jacobi[6] = -(r_value * Cos(lon_value) * Sin(lat_value));
-        jacobi[7] = -(r_value * Sin(lon_value) * Sin(lat_value));
-        jacobi[8] = r_value * Cos(lat_value);
+        jacobi[6] = -(r_value * sinCos.Cos * sinCos2.Sin);
+        jacobi[7] = -(r_value * sinCos.Sin * sinCos2.Sin);
+        jacobi[8] = r_value * sinCos2.Cos;
 
         return;
     }

@@ -529,8 +529,9 @@ public unsafe partial class SpiceLib
         //
         // Convert to cylindrical, storing in temporary variables
         //
-        rh = radius_value * Cos(lat_value);
-        zz = radius_value * Sin(lat_value);
+        var sinCos = SinCos(lat_value);
+        rh = radius_value * sinCos.Cos;
+        zz = radius_value * sinCos.Sin;
 
         //
         // Move the results to output variables.

@@ -1827,9 +1827,11 @@ public unsafe partial class MkSpkMain
                     //
                     // Polar vector rectangular coordinates.
                     //
-                    pv[0] = Cos(rapol_value) * Cos(depol_value);
-                    pv[1] = Sin(rapol_value) * Cos(depol_value);
-                    pv[2] = Sin(depol_value);
+                    var sinCos = SinCos(rapol_value);
+                    var sinCos2 = SinCos(depol_value);
+                    pv[0] = sinCos.Cos * sinCos2.Cos;
+                    pv[1] = sinCos.Sin * sinCos2.Cos;
+                    pv[2] = sinCos2.Sin;
                 }
 
                 //

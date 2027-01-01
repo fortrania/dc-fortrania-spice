@@ -250,11 +250,13 @@ public unsafe partial class TSpiceMain
         elts[7] = gm;
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos = SinCos(argp + node);
+        eqel[1] = ecc * sinCos.Sin;
+        eqel[2] = ecc * sinCos.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos2 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos2.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos2.Cos;
         eqel[6] = 0.0;
         eqel[7] = n;
         eqel[8] = 0.0;
@@ -305,11 +307,13 @@ public unsafe partial class TSpiceMain
         tendpd = (10.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos3 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos3.Sin;
+        eqel[2] = ecc * sinCos3.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos4 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos4.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos4.Cos;
         eqel[6] = tendpd;
         eqel[7] = n + tendpd;
         eqel[8] = tendpd;
@@ -325,18 +329,19 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos5 = SinCos(theta);
+            xform[0] = sinCos5.Cos;
+            xform[1] = sinCos5.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * tendpd);
-            xform[4] = Cos(theta) * tendpd;
+            xform[3] = -(sinCos5.Sin * tendpd);
+            xform[4] = sinCos5.Cos * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos5.Sin;
+            xform[7] = sinCos5.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * tendpd);
-            xform[10] = -(Sin(theta) * tendpd);
+            xform[9] = -(sinCos5.Cos * tendpd);
+            xform[10] = -(sinCos5.Sin * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -349,15 +354,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos5.Cos;
+            xform[22] = sinCos5.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos5.Sin;
+            xform[28] = sinCos5.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -406,11 +411,13 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos6 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos6.Sin;
+        eqel[2] = ecc * sinCos6.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos7 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos7.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos7.Cos;
         eqel[6] = fivdpd;
         eqel[7] = n + fivdpd;
         eqel[8] = 0.0;
@@ -418,17 +425,19 @@ public unsafe partial class TSpiceMain
         rapol = -_SpiceLib.HALFPI();
         decpol = _SpiceLib.HALFPI();
 
-        rot[0] = Cos(node);
-        rot[1] = Sin(node);
+        var sinCos8 = SinCos(node);
+        rot[0] = sinCos8.Cos;
+        rot[1] = sinCos8.Sin;
         rot[2] = 0.0;
 
-        rot[3] = -(Cos(inc) * Sin(node));
-        rot[4] = Cos(inc) * Cos(node);
-        rot[5] = Sin(inc);
+        var sinCos9 = SinCos(inc);
+        rot[3] = -(sinCos9.Cos * sinCos8.Sin);
+        rot[4] = sinCos9.Cos * sinCos8.Cos;
+        rot[5] = sinCos9.Sin;
 
-        rot[6] = Sin(inc) * Sin(node);
-        rot[7] = -(Sin(inc) * Cos(node));
-        rot[8] = Cos(inc);
+        rot[6] = sinCos9.Sin * sinCos8.Sin;
+        rot[7] = -(sinCos9.Sin * sinCos8.Cos);
+        rot[8] = sinCos9.Cos;
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -450,18 +459,19 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos10 = SinCos(theta);
+            xform[0] = sinCos10.Cos;
+            xform[1] = sinCos10.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * fivdpd);
-            xform[4] = Cos(theta) * fivdpd;
+            xform[3] = -(sinCos10.Sin * fivdpd);
+            xform[4] = sinCos10.Cos * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos10.Sin;
+            xform[7] = sinCos10.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * fivdpd);
-            xform[10] = -(Sin(theta) * fivdpd);
+            xform[9] = -(sinCos10.Cos * fivdpd);
+            xform[10] = -(sinCos10.Sin * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -474,15 +484,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos10.Cos;
+            xform[22] = sinCos10.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos10.Sin;
+            xform[28] = sinCos10.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -534,11 +544,13 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos11 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos11.Sin;
+        eqel[2] = ecc * sinCos11.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos12 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos12.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos12.Cos;
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -546,17 +558,19 @@ public unsafe partial class TSpiceMain
         rapol = -_SpiceLib.HALFPI();
         decpol = _SpiceLib.HALFPI();
 
-        rot[0] = Cos(node);
-        rot[1] = Sin(node);
+        var sinCos13 = SinCos(node);
+        rot[0] = sinCos13.Cos;
+        rot[1] = sinCos13.Sin;
         rot[2] = 0.0;
 
-        rot[3] = -(Cos(inc) * Sin(node));
-        rot[4] = Cos(inc) * Cos(node);
-        rot[5] = Sin(inc);
+        var sinCos14 = SinCos(inc);
+        rot[3] = -(sinCos14.Cos * sinCos13.Sin);
+        rot[4] = sinCos14.Cos * sinCos13.Cos;
+        rot[5] = sinCos14.Sin;
 
-        rot[6] = Sin(inc) * Sin(node);
-        rot[7] = -(Sin(inc) * Cos(node));
-        rot[8] = Cos(inc);
+        rot[6] = sinCos14.Sin * sinCos13.Sin;
+        rot[7] = -(sinCos14.Sin * sinCos13.Cos);
+        rot[8] = sinCos14.Cos;
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -578,18 +592,19 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos15 = SinCos(theta);
+            xform[0] = sinCos15.Cos;
+            xform[1] = sinCos15.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * fivdpd);
-            xform[4] = Cos(theta) * fivdpd;
+            xform[3] = -(sinCos15.Sin * fivdpd);
+            xform[4] = sinCos15.Cos * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos15.Sin;
+            xform[7] = sinCos15.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * fivdpd);
-            xform[10] = -(Sin(theta) * fivdpd);
+            xform[9] = -(sinCos15.Cos * fivdpd);
+            xform[10] = -(sinCos15.Sin * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -602,15 +617,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos15.Cos;
+            xform[22] = sinCos15.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos15.Sin;
+            xform[28] = sinCos15.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -628,18 +643,19 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos16 = SinCos(theta);
+            xform[0] = sinCos16.Cos;
+            xform[1] = sinCos16.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * tendpd);
-            xform[4] = Cos(theta) * tendpd;
+            xform[3] = -(sinCos16.Sin * tendpd);
+            xform[4] = sinCos16.Cos * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos16.Sin;
+            xform[7] = sinCos16.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * tendpd);
-            xform[10] = -(Sin(theta) * tendpd);
+            xform[9] = -(sinCos16.Cos * tendpd);
+            xform[10] = -(sinCos16.Sin * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -652,15 +668,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos16.Cos;
+            xform[22] = sinCos16.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos16.Sin;
+            xform[28] = sinCos16.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -708,11 +724,13 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Sin(argp + node);
-        eqel[2] = ecc * Cos(argp + node);
+        var sinCos17 = SinCos(argp + node);
+        eqel[1] = ecc * sinCos17.Sin;
+        eqel[2] = ecc * sinCos17.Cos;
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
+        var sinCos18 = SinCos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * sinCos18.Sin;
+        eqel[5] = Math.Tan(inc / 2.0) * sinCos18.Cos;
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -720,21 +738,25 @@ public unsafe partial class TSpiceMain
         rapol = 30.0 * _SpiceLib.RPD();
         decpol = 60.0 * _SpiceLib.RPD();
 
-        rot[0] = Cos(node);
-        rot[1] = Sin(node);
+        var sinCos19 = SinCos(node);
+        rot[0] = sinCos19.Cos;
+        rot[1] = sinCos19.Sin;
         rot[2] = 0.0;
 
-        rot[3] = -(Cos(inc) * Sin(node));
-        rot[4] = Cos(inc) * Cos(node);
-        rot[5] = Sin(inc);
+        var sinCos20 = SinCos(inc);
+        rot[3] = -(sinCos20.Cos * sinCos19.Sin);
+        rot[4] = sinCos20.Cos * sinCos19.Cos;
+        rot[5] = sinCos20.Sin;
 
-        rot[6] = Sin(inc) * Sin(node);
-        rot[7] = -(Sin(inc) * Cos(node));
-        rot[8] = Cos(inc);
+        rot[6] = sinCos20.Sin * sinCos19.Sin;
+        rot[7] = -(sinCos20.Sin * sinCos19.Cos);
+        rot[8] = sinCos20.Cos;
 
-        z[0] = Cos(rapol) * Cos(decpol);
-        z[1] = Sin(rapol) * Cos(decpol);
-        z[2] = Sin(decpol);
+        var sinCos21 = SinCos(rapol);
+        var sinCos22 = SinCos(decpol);
+        z[0] = sinCos21.Cos * sinCos22.Cos;
+        z[1] = sinCos21.Sin * sinCos22.Cos;
+        z[2] = sinCos22.Sin;
 
         k[0] = 0.0;
         k[1] = 0.0;
@@ -775,18 +797,19 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos23 = SinCos(theta);
+            xform[0] = sinCos23.Cos;
+            xform[1] = sinCos23.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * fivdpd);
-            xform[4] = Cos(theta) * fivdpd;
+            xform[3] = -(sinCos23.Sin * fivdpd);
+            xform[4] = sinCos23.Cos * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos23.Sin;
+            xform[7] = sinCos23.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * fivdpd);
-            xform[10] = -(Sin(theta) * fivdpd);
+            xform[9] = -(sinCos23.Cos * fivdpd);
+            xform[10] = -(sinCos23.Sin * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -799,15 +822,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos23.Cos;
+            xform[22] = sinCos23.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos23.Sin;
+            xform[28] = sinCos23.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -825,18 +848,19 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Cos(theta);
-            xform[1] = Sin(theta);
+            var sinCos24 = SinCos(theta);
+            xform[0] = sinCos24.Cos;
+            xform[1] = sinCos24.Sin;
             xform[2] = 0.0;
-            xform[3] = -(Sin(theta) * tendpd);
-            xform[4] = Cos(theta) * tendpd;
+            xform[3] = -(sinCos24.Sin * tendpd);
+            xform[4] = sinCos24.Cos * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Sin(theta);
-            xform[7] = Cos(theta);
+            xform[6] = -sinCos24.Sin;
+            xform[7] = sinCos24.Cos;
             xform[8] = 0.0;
-            xform[9] = -(Cos(theta) * tendpd);
-            xform[10] = -(Sin(theta) * tendpd);
+            xform[9] = -(sinCos24.Cos * tendpd);
+            xform[10] = -(sinCos24.Sin * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -849,15 +873,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Cos(theta);
-            xform[22] = Sin(theta);
+            xform[21] = sinCos24.Cos;
+            xform[22] = sinCos24.Sin;
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Sin(theta);
-            xform[28] = Cos(theta);
+            xform[27] = -sinCos24.Sin;
+            xform[28] = sinCos24.Cos;
             xform[29] = 0.0;
 
             xform[30] = 0.0;

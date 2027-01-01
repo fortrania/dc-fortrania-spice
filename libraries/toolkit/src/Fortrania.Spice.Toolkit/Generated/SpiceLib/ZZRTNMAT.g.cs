@@ -291,8 +291,9 @@ public unsafe partial class SpiceLib
             // Let VLON be a unit vector in the x-y plane whose
             // longitude is LON.
             //
-            vlon[0] = Cos(lon);
-            vlon[1] = Sin(lon);
+            var sinCos = SinCos(lon);
+            vlon[0] = sinCos.Cos;
+            vlon[1] = sinCos.Sin;
             vlon[2] = 0.0;
 
             //

@@ -735,8 +735,9 @@ public unsafe partial class SpiceLib
         if (x_value > 1.0)
         {
             z = Math.Sqrt(x_value);
-            c0_value = Cos(z);
-            c1_value = Sin(z) / z;
+            var sinCos = SinCos(z);
+            c0_value = sinCos.Cos;
+            c1_value = sinCos.Sin / z;
             c2_value = (1 - c0_value) / x_value;
             c3_value = (1 - c1_value) / x_value;
             *c0 = c0_value;

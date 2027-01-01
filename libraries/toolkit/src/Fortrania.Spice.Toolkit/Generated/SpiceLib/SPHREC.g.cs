@@ -442,9 +442,11 @@ public unsafe partial class SpiceLib
         // Convert to rectangular coordinates, storing in the results in
         // temporary variables
         //
-        x = r_value * Cos(slon_value) * Sin(colat_value);
-        y = r_value * Sin(slon_value) * Sin(colat_value);
-        z = r_value * Cos(colat_value);
+        var sinCos = SinCos(slon_value);
+        var sinCos2 = SinCos(colat_value);
+        x = r_value * sinCos.Cos * sinCos2.Sin;
+        y = r_value * sinCos.Sin * sinCos2.Sin;
+        z = r_value * sinCos2.Cos;
 
         //
         // Move the results to the output variables

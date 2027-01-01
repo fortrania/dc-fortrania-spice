@@ -379,9 +379,10 @@ public unsafe partial class SpiceLib
 
         while (Math.Abs(change) > tol)
         {
-            fn = e_value - ecc_value * Sin(e_value) - m;
-            deriv = 1.0 - ecc_value * Cos(e_value);
-            deriv2 = ecc_value * Sin(e_value);
+            var sinCos = SinCos(e_value);
+            fn = e_value - ecc_value * sinCos.Sin - m;
+            deriv = 1.0 - ecc_value * sinCos.Cos;
+            deriv2 = ecc_value * sinCos.Sin;
 
             change = (fn / deriv) * (1.0 + (fn * deriv2) / (2.0 * (deriv * deriv)));
             e_value = e_value - change;

@@ -1948,8 +1948,9 @@ public unsafe partial class SpiceLib
                     dtheta_value = dtheta_value * RPD();
                 }
 
-                sintmp_value = Sin(theta_value);
-                costmp_value = Cos(theta_value);
+                var sinCos = SinCos(theta_value);
+                sintmp_value = sinCos.Sin;
+                costmp_value = sinCos.Cos;
 
                 sinth[i_value - 1] = sintmp_value;
                 costh[i_value - 1] = costmp_value;

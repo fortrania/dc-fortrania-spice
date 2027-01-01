@@ -1200,12 +1200,13 @@ public unsafe partial class SpiceLib
         //
         // Long period periodics
         //
-        axn_value = e_value * Cos(omgadf_value);
+        var sinCos = SinCos(omgadf_value);
+        axn_value = e_value * sinCos.Cos;
         temp_value = one / (a_value * (one - e_value * e_value));
         xll_value = temp_value * xlcof_value * axn_value;
         aynl_value = temp_value * aycof_value;
         xlt_value = xl_value + xll_value;
-        ayn_value = e_value * Sin(omgadf_value) + aynl_value;
+        ayn_value = e_value * sinCos.Sin + aynl_value;
 
         //
         // Solve Kepler's equation
@@ -1242,8 +1243,9 @@ public unsafe partial class SpiceLib
         while (cont_value != 0)
         {
             temp2_value = epw_value;
-            sinepw_value = Sin(temp2_value);
-            cosepw_value = Cos(temp2_value);
+            var sinCos2 = SinCos(temp2_value);
+            sinepw_value = sinCos2.Sin;
+            cosepw_value = sinCos2.Cos;
             temp3_value = axn_value * sinepw_value;
             temp4_value = ayn_value * cosepw_value;
             temp5_value = axn_value * cosepw_value;
@@ -1324,8 +1326,9 @@ public unsafe partial class SpiceLib
         // N = (           cos(xnodek), sin(xnodek)          , 0          )
         //
 
-        *sinuk = Sin(uk_value);
-        *cosuk = Cos(uk_value);
+        var sinCos3 = SinCos(uk_value);
+        *sinuk = sinCos3.Sin;
+        *cosuk = sinCos3.Cos;
 
         //
         // Use LATREC to generate M and N.  M is a latitude to rectangle

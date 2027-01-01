@@ -439,9 +439,12 @@ public unsafe partial class SpiceLib
                 //
                 if (irez_value != 2)
                 {
-                    xndt = del1_value * Sin(xli_value - fasx2) + del2_value * Sin(2.0 * (xli_value - fasx4)) + del3_value * Sin(3.0 * (xli_value - fasx6));
+                    var sinCos = SinCos(xli_value - fasx2);
+                    var sinCos2 = SinCos(2.0 * (xli_value - fasx4));
+                    var sinCos3 = SinCos(3.0 * (xli_value - fasx6));
+                    xndt = del1_value * sinCos.Sin + del2_value * sinCos2.Sin + del3_value * sinCos3.Sin;
                     xldot = xni_value + xfact_value;
-                    xnddt = del1_value * Cos(xli_value - fasx2) + 2.0 * del2_value * Cos(2.0 * (xli_value - fasx4)) + 3.0 * del3_value * Cos(3.0 * (xli_value - fasx6));
+                    xnddt = del1_value * sinCos.Cos + 2.0 * del2_value * sinCos2.Cos + 3.0 * del3_value * sinCos3.Cos;
                     xnddt = xnddt * xldot;
                 }
                 else
@@ -453,9 +456,19 @@ public unsafe partial class SpiceLib
                     xomi = argpo_value + argpdot_value * atime_value;
                     x2omi = xomi + xomi;
                     x2li = xli_value + xli_value;
-                    xndt = d2201_value * Sin(x2omi + xli_value - g22) + d2211_value * Sin(xli_value - g22) + d3210_value * Sin(xomi + xli_value - g32) + d3222_value * Sin(-xomi + xli_value - g32) + d4410_value * Sin(x2omi + x2li - g44) + d4422_value * Sin(x2li - g44) + d5220_value * Sin(xomi + xli_value - g52) + d5232_value * Sin(-xomi + xli_value - g52) + d5421_value * Sin(xomi + x2li - g54) + d5433_value * Sin(-xomi + x2li - g54);
+                    var sinCos4 = SinCos(x2omi + xli_value - g22);
+                    var sinCos5 = SinCos(xli_value - g22);
+                    var sinCos6 = SinCos(xomi + xli_value - g32);
+                    var sinCos7 = SinCos(-xomi + xli_value - g32);
+                    var sinCos8 = SinCos(x2omi + x2li - g44);
+                    var sinCos9 = SinCos(x2li - g44);
+                    var sinCos10 = SinCos(xomi + xli_value - g52);
+                    var sinCos11 = SinCos(-xomi + xli_value - g52);
+                    var sinCos12 = SinCos(xomi + x2li - g54);
+                    var sinCos13 = SinCos(-xomi + x2li - g54);
+                    xndt = d2201_value * sinCos4.Sin + d2211_value * sinCos5.Sin + d3210_value * sinCos6.Sin + d3222_value * sinCos7.Sin + d4410_value * sinCos8.Sin + d4422_value * sinCos9.Sin + d5220_value * sinCos10.Sin + d5232_value * sinCos11.Sin + d5421_value * sinCos12.Sin + d5433_value * sinCos13.Sin;
                     xldot = xni_value + xfact_value;
-                    xnddt = d2201_value * Cos(x2omi + xli_value - g22) + d2211_value * Cos(xli_value - g22) + d3210_value * Cos(xomi + xli_value - g32) + d3222_value * Cos(-xomi + xli_value - g32) + d5220_value * Cos(xomi + xli_value - g52) + d5232_value * Cos(-xomi + xli_value - g52) + 2.0 * (d4410_value * Cos(x2omi + x2li - g44) + d4422_value * Cos(x2li - g44) + d5421_value * Cos(xomi + x2li - g54) + d5433_value * Cos(-xomi + x2li - g54));
+                    xnddt = d2201_value * sinCos4.Cos + d2211_value * sinCos5.Cos + d3210_value * sinCos6.Cos + d3222_value * sinCos7.Cos + d5220_value * sinCos10.Cos + d5232_value * sinCos11.Cos + 2.0 * (d4410_value * sinCos8.Cos + d4422_value * sinCos9.Cos + d5421_value * sinCos12.Cos + d5433_value * sinCos13.Cos);
                     xnddt = xnddt * xldot;
                 }
 

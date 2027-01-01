@@ -302,8 +302,9 @@ public unsafe partial class SpiceLib
         // order to take advantage of existing code. The third coordinates
         // of all participating vectors will be zero.
         //
-        normal[0] = Cos(lat_value);
-        normal[1] = Sin(lat_value);
+        var sinCos = SinCos(lat_value);
+        normal[0] = sinCos.Cos;
+        normal[1] = sinCos.Sin;
         normal[2] = 0.0;
 
         EDNMPT(a, b, b, normal, ept);

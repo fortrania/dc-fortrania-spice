@@ -457,8 +457,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos = SinCos(angle_value / 2);
+            c_value = sinCos.Cos;
+            s_value = sinCos.Sin;
 
             if (i_value == 3)
             {
@@ -1001,8 +1002,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos2 = SinCos(angle_value / 2);
+            c_value = sinCos2.Cos;
+            s_value = sinCos2.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -1495,8 +1497,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos3 = SinCos(angle_value / 2);
+            c_value = sinCos3.Cos;
+            s_value = sinCos3.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -2035,8 +2038,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos4 = SinCos(angle_value / 2);
+            c_value = sinCos4.Cos;
+            s_value = sinCos4.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -2641,8 +2645,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos5 = SinCos(angle_value / 2);
+            c_value = sinCos5.Cos;
+            s_value = sinCos5.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -3221,8 +3226,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos6 = SinCos(angle_value / 2);
+            c_value = sinCos6.Cos;
+            s_value = sinCos6.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -3800,8 +3806,9 @@ public unsafe partial class TSpiceMain
 
             _SpiceLib.AXISAR(axis, Arg(&__d1, -angle_value), cmat);
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos7 = SinCos(angle_value / 2);
+            c_value = sinCos7.Cos;
+            s_value = sinCos7.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -4391,8 +4398,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos8 = SinCos(angle_value / 2);
+            c_value = sinCos8.Cos;
+            s_value = sinCos8.Sin;
 
             quat[0] = c_value;
             *s = s_value;
@@ -5048,8 +5056,9 @@ public unsafe partial class TSpiceMain
             subtyp_value = *subtyp;
             winsiz_value = *winsiz;
 
-            c_value = Cos(angle_value / 2);
-            s_value = Sin(angle_value / 2);
+            var sinCos9 = SinCos(angle_value / 2);
+            c_value = sinCos9.Cos;
+            s_value = sinCos9.Sin;
 
             quat[0] = c_value;
             *s = s_value;

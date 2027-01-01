@@ -282,8 +282,9 @@ public unsafe partial class SpiceLib
         // the equation X - < EVEC, UVEC(X) >
         //
 
-        evec[0] = -(h_value * Cos(ml_value)) + k_value * Sin(ml_value);
-        evec[1] = h_value * Sin(ml_value) + k_value * Cos(ml_value);
+        var sinCos = SinCos(ml_value);
+        evec[0] = -(h_value * sinCos.Cos) + k_value * sinCos.Sin;
+        evec[1] = h_value * sinCos.Sin + k_value * sinCos.Cos;
         kepleq = ml_value + KPSOLV(evec);
 
         return kepleq;

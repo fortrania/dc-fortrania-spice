@@ -285,7 +285,8 @@ public unsafe partial class SpiceLib
         eccsq_value = ecco_value * ecco_value;
         omeosq_value = 1.0 - eccsq_value;
         rteosq_value = Math.Sqrt(omeosq_value);
-        cosio_value = Cos(inclo_value);
+        var sinCos = SinCos(inclo_value);
+        cosio_value = sinCos.Cos;
         cosio2_value = cosio_value * cosio_value;
 
         //
@@ -299,7 +300,7 @@ public unsafe partial class SpiceLib
         no_value = no_value / (1.0 + del);
 
         ao_value = Math.Pow((xke / no_value), x2o3);
-        *sinio = Sin(inclo_value);
+        *sinio = sinCos.Sin;
         po = ao_value * omeosq_value;
         con42_value = 1.0 - 5.0 * cosio2_value;
         *con41 = -con42_value - cosio2_value - cosio2_value;

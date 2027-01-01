@@ -489,8 +489,9 @@ public unsafe partial class SpiceLib
             arg_value = numer_value * mypi_value / denom_value;
             dargdt_value = mypi_value / denom_value;
 
-            *w = 0.5 + 0.5 * Cos(arg_value);
-            *dwdt = -(0.5 * Sin(arg_value) * dargdt_value);
+            var sinCos = SinCos(arg_value);
+            *w = 0.5 + 0.5 * sinCos.Cos;
+            *dwdt = -(0.5 * sinCos.Sin * dargdt_value);
 
             //
             // Now compute the weighted average of the two states.

@@ -961,7 +961,8 @@ public unsafe partial class SpiceLib
             // sine and cosine of the eccentric anomaly, then let ATAN2
             // find the eccentric anomaly.
             //
-            cosea = (ecc + Cos(nu)) / (1.0 + ecc * Cos(nu));
+            var sinCos = SinCos(nu);
+            cosea = (ecc + sinCos.Cos) / (1.0 + ecc * sinCos.Cos);
 
             //
             // Here we use the relationships (here b is the length
@@ -974,7 +975,7 @@ public unsafe partial class SpiceLib
             //             = (r/rp) \/ (1-e) / (1+e)  sin(nu)
             //
             //
-            sinea = (rmag / rp) * Math.Sqrt((1.0 - ecc) / (1.0 + ecc)) * Sin(nu);
+            sinea = (rmag / rp) * Math.Sqrt((1.0 - ecc) / (1.0 + ecc)) * sinCos.Sin;
 
             ea = Math.Atan2(sinea, cosea);
 
