@@ -114,8 +114,8 @@
       },
       "Dracocephalum.Numerics": {
         "type": "Transitive",
-        "resolved": "0.1.0-ci.25",
-        "contentHash": "cgXkCLNnKUIwlonnfv2hK3X9GEUwzSP4bdv6uMJEGA8eOq3JOIlaQFnUFs30p22WTtWSEHXg3NZ8A/UDBrHS2w=="
+        "resolved": "0.1.0-ci.27",
+        "contentHash": "P6oWgcRz6X1t938B92jLhtzSnhDmnIL3uNiLWBHvFnBIRpofz9wyOJjdMcpnmytNf7qCzX+wu7zZ3TtVcz1ypA=="
       },
       "EmptyFiles": {
         "type": "Transitive",
@@ -542,6 +542,7 @@
       "fortrania.spice.testrunner": {
         "type": "Project",
         "dependencies": {
+          "Dracocephalum.Numerics": "[0.1.0-ci.27, )",
           "Fortrania.Spice.Toolkit.TSpice": "[67.0.0-dev, )"
         }
       },
