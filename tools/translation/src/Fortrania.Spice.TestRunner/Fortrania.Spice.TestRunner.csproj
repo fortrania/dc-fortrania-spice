@@ -10,6 +10,7 @@
   <ItemGroup>
     <!-- The translated test program. -->
     <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice/Fortrania.Spice.Toolkit.TSpice.csproj" />
+    <PackageReference Include="Dracocephalum.Numerics" VersionOverride="0.1.0-ci.28" />
   </ItemGroup>
 
   <ItemGroup>
