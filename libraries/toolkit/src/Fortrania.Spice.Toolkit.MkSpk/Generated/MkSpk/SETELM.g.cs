@@ -364,7 +364,7 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of elliptic orbit.
                 //
-                elts[5] = wrkel - dvl[8] * Math.Sin(wrkel);
+                elts[5] = wrkel - dvl[8] * Sin(wrkel);
             }
             else if (dvl[8] > 1.0)
             {
@@ -407,8 +407,8 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of elliptic orbit.
                 //
-                wrkel = Math.Acos((dvl[8] + Math.Cos(wrkel)) / (1.0 + dvl[8] * Math.Cos(wrkel)));
-                elts[5] = sense * (wrkel - dvl[8] * Math.Sin(wrkel));
+                wrkel = Math.Acos((dvl[8] + Cos(wrkel)) / (1.0 + dvl[8] * Cos(wrkel)));
+                elts[5] = sense * (wrkel - dvl[8] * Sin(wrkel));
 
                 if (elts[5] < 0.0)
                 {
@@ -420,7 +420,7 @@ public unsafe partial class MkSpkMain
                 //
                 // Case of hyperbolic orbit.
                 //
-                wrkel = _SpiceLib.DACOSH(Arg(&__d1, (dvl[8] + Math.Cos(wrkel)) / (1.0 + dvl[8] * Math.Cos(wrkel))));
+                wrkel = _SpiceLib.DACOSH(Arg(&__d1, (dvl[8] + Cos(wrkel)) / (1.0 + dvl[8] * Cos(wrkel))));
                 elts[5] = sense * ((dvl[8] * Math.Sinh(wrkel) - wrkel));
             }
             else

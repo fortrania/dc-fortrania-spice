@@ -1827,9 +1827,9 @@ public unsafe partial class MkSpkMain
                     //
                     // Polar vector rectangular coordinates.
                     //
-                    pv[0] = Math.Cos(rapol_value) * Math.Cos(depol_value);
-                    pv[1] = Math.Sin(rapol_value) * Math.Cos(depol_value);
-                    pv[2] = Math.Sin(depol_value);
+                    pv[0] = Cos(rapol_value) * Cos(depol_value);
+                    pv[1] = Sin(rapol_value) * Cos(depol_value);
+                    pv[2] = Sin(depol_value);
                 }
 
                 //
@@ -2693,7 +2693,7 @@ public unsafe partial class MkSpkMain
                                     // Continue mimicking SPKE15 algorithm computing
                                     // node and apsides delta angles.
                                     //
-                                    cosinc_value = Math.Cos(elts[2]);
+                                    cosinc_value = Cos(elts[2]);
 
                                     p_value = elts[0] * (1.0 + elts[1]);
 
@@ -2901,11 +2901,11 @@ public unsafe partial class MkSpkMain
                                     // Convert conic elements to equinoctial.
                                     //
                                     eqel[0] = elts[0] / (1.0 - elts[1]);
-                                    eqel[1] = elts[1] * Math.Sin(elts[3] + elts[4]);
-                                    eqel[2] = elts[1] * Math.Cos(elts[3] + elts[4]);
+                                    eqel[1] = elts[1] * Sin(elts[3] + elts[4]);
+                                    eqel[2] = elts[1] * Cos(elts[3] + elts[4]);
                                     eqel[3] = elts[3] + elts[4] + elts[5];
-                                    eqel[4] = Math.Tan(elts[2] / 2.0) * Math.Sin(elts[3]);
-                                    eqel[5] = Math.Tan(elts[2] / 2.0) * Math.Cos(elts[3]);
+                                    eqel[4] = Math.Tan(elts[2] / 2.0) * Sin(elts[3]);
+                                    eqel[5] = Math.Tan(elts[2] / 2.0) * Cos(elts[3]);
                                     eqel[6] = dvl[26] * angcof_value;
                                     eqel[7] = dvl[27] * angcof_value;
                                     eqel[8] = dvl[28] * angcof_value;

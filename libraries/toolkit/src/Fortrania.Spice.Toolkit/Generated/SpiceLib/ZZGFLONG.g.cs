@@ -1451,7 +1451,7 @@ public unsafe partial class SpiceLib
         //
         if ((IsEqual(nrmsys, 32, __text + 149960 /* CYLSYS = "CYLINDRICAL" */, 11)) || (IsEqual(nrmsys, 32, __text + 55000 /* PGRSYS = "PLANETOGRAPHIC" */, 14)) || (IsEqual(nrmsys, 32, __text + 173992 /* RADSYS = "RA/DEC" */, 6)))
         {
-            if (Math.Cos(refval_value) == 1.0)
+            if (Cos(refval_value) == 1.0)
             {
                 //
                 // The reference value lies on the branch cut at 0.
@@ -1484,7 +1484,7 @@ public unsafe partial class SpiceLib
         }
         else if ((IsEqual(nrmsys, 32, __text + 150008 /* GEOSYS = "GEODETIC" */, 8)) || (IsEqual(nrmsys, 32, __text + 149976 /* LATSYS = "LATITUDINAL" */, 11)) || (IsEqual(nrmsys, 32, __text + 149992 /* SPHSYS = "SPHERICAL" */, 9)))
         {
-            if (Math.Cos(refval_value) == -1.0)
+            if (Cos(refval_value) == -1.0)
             {
                 //
                 // The reference value lies on the branch cut at pi.
@@ -1720,8 +1720,8 @@ public unsafe partial class SpiceLib
             // Note that if the original reference value is not in the
             // standard range, this presents no problem.
             //
-            cv = Math.Cos(xrfval);
-            sv = Math.Sin(xrfval);
+            cv = Cos(xrfval);
+            sv = Sin(xrfval);
 
             //
             // Decide which proxy function to use.
@@ -1883,7 +1883,7 @@ public unsafe partial class SpiceLib
             Assign(rptpre + 1 * 80, 80, __text + 208656 /* "Coordinate pass 2 of 6" */, 22);
 
             Assign(prxrel, 6, __text + 1712 /* "<" */, 1);
-            prxval = Math.Cos(lcxmrg);
+            prxval = Cos(lcxmrg);
 
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
@@ -1919,7 +1919,7 @@ public unsafe partial class SpiceLib
             Assign(rptpre + 1 * 80, 80, __text + 208704 /* "Coordinate pass 4 of 6" */, 22);
 
             Assign(prxrel, 6, __text + 1712 /* "<" */, 1);
-            prxval = -Math.Cos(lcxmrg);
+            prxval = -Cos(lcxmrg);
 
             _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
@@ -2075,7 +2075,7 @@ public unsafe partial class SpiceLib
         head = node;
         top = wix[node - 1];
 
-        prxval = Math.Sin(bcamrg);
+        prxval = Sin(bcamrg);
 
         _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
@@ -2114,7 +2114,7 @@ public unsafe partial class SpiceLib
         LNKILA(&head, &node, wwpool);
         bot = wix[node - 1];
 
-        prxval = -Math.Sin(bcamrg);
+        prxval = -Sin(bcamrg);
 
         _ZZGFCOIN_core(vecdef, vecdef_len, method, method_len, target, target_len, @ref, ref_len, abcorr, abcorr_len, obsrvr, obsrvr_len, dref, dref_len, dvec, nrmsys, 32, nrmcrd, 32);
 
@@ -2445,8 +2445,8 @@ public unsafe partial class SpiceLib
             //
             // We'll need the sine and cosine of the reference value.
             //
-            cv = Math.Cos(xrfval);
-            sv = Math.Sin(xrfval);
+            cv = Cos(xrfval);
+            sv = Sin(xrfval);
 
             //
             // Determine the quadrant QUAD of the reference value.

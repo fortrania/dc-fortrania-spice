@@ -512,7 +512,7 @@ public unsafe partial class TSpiceMain
                 //
                 //    ASIN ( LIMIT/DIST(2) ) < MINANG(1)
                 //
-                limit = 0.5 * dist[1] * Math.Sin(minang[0]);
+                limit = 0.5 * dist[1] * Sin(minang[0]);
 
                 //
                 // Scale down the radii of the second ellipsoid.
@@ -1174,7 +1174,7 @@ public unsafe partial class TSpiceMain
                 //
                 //    ASIN ( LIMIT/DIST(1) ) = MINANG(2)
                 //
-                limit = dist[0] * Math.Sin(minang[1]);
+                limit = dist[0] * Sin(minang[1]);
 
                 //
                 // Scale down the radii of the first ellipsoid.  Use the

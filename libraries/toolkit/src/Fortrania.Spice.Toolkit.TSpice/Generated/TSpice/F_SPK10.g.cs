@@ -431,8 +431,8 @@ public unsafe partial class TSpiceMain
         arg = numer * _SpiceLib.PI() / denom;
         dargdt = _SpiceLib.PI() / denom;
 
-        w = 0.5 + 0.5 * Math.Cos(arg);
-        dwdt = -(0.5 * Math.Sin(arg) * dargdt);
+        w = 0.5 + 0.5 * Cos(arg);
+        dwdt = -(0.5 * Sin(arg) * dargdt);
 
         _SpiceLib.VLCOMG(Arg(&__i1, 6), &w, part1, Arg(&__d1, 1.0 - w), part2, expst);
         _SpiceLib.VLCOM(&dwdt, part1, Arg(&__d1, -dwdt), part2, vel);

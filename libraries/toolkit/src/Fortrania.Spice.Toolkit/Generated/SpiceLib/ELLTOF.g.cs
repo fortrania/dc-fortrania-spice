@@ -305,7 +305,7 @@ public unsafe partial class SpiceLib
             b = PI() - m0;
 
             y = 1.0 - Pow((1.0 - a / b), 2) * (1.0 + 2.0 * a / b - a / (1.0 + ecc_value));
-            e_value = ecc_value * Math.Sin(ecc_value * y + m) + m;
+            e_value = ecc_value * Sin(ecc_value * y + m) + m;
         }
         else if (ecc_value <= 0.7)
         {
@@ -341,17 +341,17 @@ public unsafe partial class SpiceLib
             //
 
             y = 1.0 - Pow((1.0 - m / m0), 2) * (1.0 + 2.0 * m / m0 - m / (1.0 - ecc_value));
-            e_value = ecc_value * Math.Sin(ecc_value * y + m) + m;
+            e_value = ecc_value * Sin(ecc_value * y + m) + m;
         }
         else if (ecc_value <= 0.85)
         {
             y = 1.0 - Pow((1.0 - m / m0), 4);
-            e_value = ecc_value * Math.Sin(ecc_value * y + m) + m;
+            e_value = ecc_value * Sin(ecc_value * y + m) + m;
         }
         else if (ecc_value <= 0.96 || m > 0.05)
         {
             y = 1.0 - Pow((1.0 - m / m0), 8);
-            e_value = ecc_value * Math.Sin(ecc_value * y + m) + m;
+            e_value = ecc_value * Sin(ecc_value * y + m) + m;
         }
         else
         {
@@ -379,9 +379,9 @@ public unsafe partial class SpiceLib
 
         while (Math.Abs(change) > tol)
         {
-            fn = e_value - ecc_value * Math.Sin(e_value) - m;
-            deriv = 1.0 - ecc_value * Math.Cos(e_value);
-            deriv2 = ecc_value * Math.Sin(e_value);
+            fn = e_value - ecc_value * Sin(e_value) - m;
+            deriv = 1.0 - ecc_value * Cos(e_value);
+            deriv2 = ecc_value * Sin(e_value);
 
             change = (fn / deriv) * (1.0 + (fn * deriv2) / (2.0 * (deriv * deriv)));
             e_value = e_value - change;

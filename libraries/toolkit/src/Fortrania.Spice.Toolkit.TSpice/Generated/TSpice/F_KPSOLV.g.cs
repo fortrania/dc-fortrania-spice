@@ -127,13 +127,13 @@ public unsafe partial class TSpiceMain
                 _TestUtil.TSTMSF(&r);
                 _TestUtil.TSTMSF(&theta);
 
-                h = r * Math.Cos(theta);
-                k = r * Math.Sin(theta);
+                h = r * Cos(theta);
+                k = r * Sin(theta);
                 evec[0] = h;
                 evec[1] = k;
 
                 x = _SpiceLib.KPSOLV(evec);
-                fx = h * Math.Cos(x) + k * Math.Sin(x);
+                fx = h * Cos(x) + k * Sin(x);
 
                 _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
                 _TestUtil._CHCKSD_core(__text + 249792 /* "FX" */, 2, &fx, __text + 3432 /* "~" */, 1, &x, Arg(&__d1, 1E-15), ok);

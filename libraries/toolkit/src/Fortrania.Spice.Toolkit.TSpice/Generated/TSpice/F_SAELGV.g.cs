@@ -447,7 +447,7 @@ public unsafe partial class TSpiceMain
                 {
                     angle = j * _SpiceLib.TWOPI() / npt;
 
-                    _SpiceLib.VLCOM(Arg(&__d1, Math.Cos(angle)), vec1, Arg(&__d2, Math.Sin(angle)), vec2, point);
+                    _SpiceLib.VLCOM(Arg(&__d1, Cos(angle)), vec1, Arg(&__d2, Sin(angle)), vec2, point);
                     _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
                     _SpiceLib.NPELPT(point, ellips, pnear, &dist);

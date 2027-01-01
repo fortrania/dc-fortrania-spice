@@ -212,7 +212,7 @@ public unsafe partial class TSpiceMain
             // circle formed by projecting the element orthogonally onto the
             // X-Y plane.
             //
-            lt_value = 2.0 * bounds[5] * Math.Cos(bounds[i + 1]);
+            lt_value = 2.0 * bounds[5] * Cos(bounds[i + 1]);
         }
 
         //

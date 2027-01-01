@@ -473,7 +473,7 @@ public unsafe partial class TSpiceMain
         // cases with COSANG equal to 0 as though the cone is actually a
         // plane normal to the axis and containing the apex.
         //
-        cosang = Math.Cos(angle_value);
+        cosang = Cos(angle_value);
         locang = angle_value;
 
         //

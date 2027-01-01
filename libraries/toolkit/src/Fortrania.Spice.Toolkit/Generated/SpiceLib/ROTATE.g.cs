@@ -239,8 +239,8 @@ public unsafe partial class SpiceLib
         //
         // Get the sine and cosine of ANGLE
         //
-        s = Math.Sin(angle_value);
-        c = Math.Cos(angle_value);
+        s = Sin(angle_value);
+        c = Cos(angle_value);
 
         //
         // Get indices for axes. The first index is for the axis of rotation.

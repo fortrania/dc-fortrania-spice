@@ -221,9 +221,9 @@ public unsafe partial class SpiceLib
             x2omi = xomi + xomi;
             x2li = xli_value + xli_value;
 
-            *xndot = dg[0] * Math.Sin(x2omi + xli_value - g22) + dg[1] * Math.Sin(xli_value - g22) + dg[2] * Math.Sin(xomi + xli_value - g32) + dg[3] * Math.Sin(-xomi + xli_value - g32) + dg[4] * Math.Sin(x2omi + x2li - g44) + dg[5] * Math.Sin(x2li - g44) + dg[6] * Math.Sin(xomi + xli_value - g52) + dg[7] * Math.Sin(-xomi + xli_value - g52) + dg[8] * Math.Sin(xomi + x2li - g54) + dg[9] * Math.Sin(-xomi + x2li - g54);
+            *xndot = dg[0] * Sin(x2omi + xli_value - g22) + dg[1] * Sin(xli_value - g22) + dg[2] * Sin(xomi + xli_value - g32) + dg[3] * Sin(-xomi + xli_value - g32) + dg[4] * Sin(x2omi + x2li - g44) + dg[5] * Sin(x2li - g44) + dg[6] * Sin(xomi + xli_value - g52) + dg[7] * Sin(-xomi + xli_value - g52) + dg[8] * Sin(xomi + x2li - g54) + dg[9] * Sin(-xomi + x2li - g54);
 
-            xnddt_value = dg[0] * Math.Cos(x2omi + xli_value - g22) + dg[1] * Math.Cos(xli_value - g22) + dg[2] * Math.Cos(xomi + xli_value - g32) + dg[3] * Math.Cos(-xomi + xli_value - g32) + dg[6] * Math.Cos(xomi + xli_value - g52) + dg[7] * Math.Cos(-xomi + xli_value - g52) + 2.0 * (dg[4] * Math.Cos(x2omi + x2li - g44) + dg[5] * Math.Cos(x2li - g44) + dg[8] * Math.Cos(xomi + x2li - g54) + dg[9] * Math.Cos(xomi + x2li - g54));
+            xnddt_value = dg[0] * Cos(x2omi + xli_value - g22) + dg[1] * Cos(xli_value - g22) + dg[2] * Cos(xomi + xli_value - g32) + dg[3] * Cos(-xomi + xli_value - g32) + dg[6] * Cos(xomi + xli_value - g52) + dg[7] * Cos(-xomi + xli_value - g52) + 2.0 * (dg[4] * Cos(x2omi + x2li - g44) + dg[5] * Cos(x2li - g44) + dg[8] * Cos(xomi + x2li - g54) + dg[9] * Cos(xomi + x2li - g54));
         }
         else
         {
@@ -231,9 +231,9 @@ public unsafe partial class SpiceLib
             // Resonance flag not set
             //
 
-            *xndot = del[0] * Math.Sin(xli_value - fasx2) + del[1] * Math.Sin(2.0 * (xli_value - fasx4)) + del[2] * Math.Sin(3.0 * (xli_value - fasx6));
+            *xndot = del[0] * Sin(xli_value - fasx2) + del[1] * Sin(2.0 * (xli_value - fasx4)) + del[2] * Sin(3.0 * (xli_value - fasx6));
 
-            xnddt_value = del[0] * Math.Cos(xli_value - fasx2) + 2.0 * del[1] * Math.Cos(2.0 * (xli_value - fasx4)) + 3.0 * del[2] * Math.Cos(3.0 * (xli_value - fasx6));
+            xnddt_value = del[0] * Cos(xli_value - fasx2) + 2.0 * del[1] * Cos(2.0 * (xli_value - fasx4)) + 3.0 * del[2] * Cos(3.0 * (xli_value - fasx6));
         }
 
         xldot_value = *xni + *xfact;

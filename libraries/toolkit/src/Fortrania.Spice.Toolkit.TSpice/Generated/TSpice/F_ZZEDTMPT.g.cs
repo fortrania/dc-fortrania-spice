@@ -452,9 +452,9 @@ public unsafe partial class TSpiceMain
 
         *beta = _SpiceLib.HALFPI() - *alpha;
 
-        _SpiceLib.VSCL(Arg(&__d1, Math.Sin(*beta) * *a * Math.Sqrt(2.0) / 2), plnvec, xpoint);
+        _SpiceLib.VSCL(Arg(&__d1, Sin(*beta) * *a * Math.Sqrt(2.0) / 2), plnvec, xpoint);
 
-        xpoint[0] = *a * Math.Cos(*beta);
+        xpoint[0] = *a * Cos(*beta);
 
         *tol = tight;
 

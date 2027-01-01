@@ -682,8 +682,8 @@ public unsafe partial class TSpiceMain
             ecc_value = *ecc;
             theta_value = *theta;
 
-            sine_value = Math.Sin(*eanom / 2) * Math.Sqrt((1 + ecc_value) / (1 - ecc_value));
-            cosine_value = Math.Cos(*eanom / 2);
+            sine_value = Sin(*eanom / 2) * Math.Sqrt((1 + ecc_value) / (1 - ecc_value));
+            cosine_value = Cos(*eanom / 2);
 
             //
             // Finally, compute the accumulated true anomaly.  That is,
@@ -754,7 +754,7 @@ public unsafe partial class TSpiceMain
         // Compute the range from the central body and scale up the
         // position vector to get the direction vector.
         //
-        z_value = p_value / (1.0 + ecc_value * Math.Cos(ta_value));
+        z_value = p_value / (1.0 + ecc_value * Cos(ta_value));
 
         *z = z_value;
         _SpiceLib.VSCL(z, u, &state[0]);

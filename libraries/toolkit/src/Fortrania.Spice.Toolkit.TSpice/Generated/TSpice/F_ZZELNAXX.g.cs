@@ -419,7 +419,7 @@ public unsafe partial class TSpiceMain
         //    T = (a / b ) * cot(LAT)
         //
         //
-        *t = ((*a * *a) / (*b * *b)) * (Math.Cos(*lat) / Math.Sin(*lat));
+        *t = ((*a * *a) / (*b * *b)) * (Cos(*lat) / Sin(*lat));
 
         //
         // x = T*y, so

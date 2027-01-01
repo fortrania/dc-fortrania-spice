@@ -1558,7 +1558,7 @@ public unsafe partial class TSpiceMain
 
         *asize = Math.Asin(arad[1] / *range);
 
-        newrad[1] = Math.Sin(*asize / 8.0) * *range;
+        newrad[1] = Sin(*asize / 8.0) * *range;
 
         *rscale = newrad[1] / arad[1];
 
@@ -1688,7 +1688,7 @@ public unsafe partial class TSpiceMain
 
         *asize = Math.Asin(arad[1] / *range);
 
-        newrad[1] = Math.Sin(*asize / 8.0) * *range;
+        newrad[1] = Sin(*asize / 8.0) * *range;
 
         *rscale = newrad[1] / arad[1];
 

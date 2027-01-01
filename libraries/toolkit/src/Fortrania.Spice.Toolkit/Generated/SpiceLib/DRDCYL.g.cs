@@ -402,12 +402,12 @@ public unsafe partial class SpiceLib
         /* Scalar arguments, kept in locals while the method runs: FORTRAN lets no other name reach them. */
         double r_value = *r;
         double clon_value = *clon;
-        jacobi[0] = Math.Cos(clon_value);
-        jacobi[1] = Math.Sin(clon_value);
+        jacobi[0] = Cos(clon_value);
+        jacobi[1] = Sin(clon_value);
         jacobi[2] = 0.0;
 
-        jacobi[3] = -(Math.Sin(clon_value) * r_value);
-        jacobi[4] = Math.Cos(clon_value) * r_value;
+        jacobi[3] = -(Sin(clon_value) * r_value);
+        jacobi[4] = Cos(clon_value) * r_value;
         jacobi[5] = 0.0;
 
         jacobi[6] = 0.0;

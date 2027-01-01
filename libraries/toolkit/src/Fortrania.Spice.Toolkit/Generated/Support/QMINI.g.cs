@@ -356,7 +356,7 @@ public unsafe partial class Support
         //
         intang = *frac * angle / 2.0;
 
-        qscale[0] = Math.Cos(intang);
+        qscale[0] = Cos(intang);
 
         //
         // Get the unit vector parallel to the vector part of Q.
@@ -369,7 +369,7 @@ public unsafe partial class Support
         //
         // Form the vector part of QSCALE.
         //
-        _SpiceLib.VSCL(Arg(&__d1, Math.Sin(intang)), axis, &qscale[1]);
+        _SpiceLib.VSCL(Arg(&__d1, Sin(intang)), axis, &qscale[1]);
 
         //
         // Apply QSCALE to INIT to produce the interpolated quaternion we

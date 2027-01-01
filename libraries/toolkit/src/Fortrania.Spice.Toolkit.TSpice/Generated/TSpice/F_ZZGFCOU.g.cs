@@ -4015,7 +4015,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSD(qname, 200, value, __text + 3440 /* "~/" */, 2, Arg(&__d1, Math.Sin(xcoord[*ci - 1])), Arg(&__d2, tight), ok);
+                            _TestUtil.CHCKSD(qname, 200, value, __text + 3440 /* "~/" */, 2, Arg(&__d1, Sin(xcoord[*ci - 1])), Arg(&__d2, tight), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -4059,7 +4059,7 @@ public unsafe partial class TSpiceMain
                             *nd = nd_value;
                             *nf = nf_value;
                             *si = si_value;
-                            _TestUtil.CHCKSD(qname, 200, value, __text + 3440 /* "~/" */, 2, Arg(&__d1, Math.Cos(xcoord[*ci - 1])), Arg(&__d2, tight), ok);
+                            _TestUtil.CHCKSD(qname, 200, value, __text + 3440 /* "~/" */, 2, Arg(&__d1, Cos(xcoord[*ci - 1])), Arg(&__d2, tight), ok);
                             delta_value = *delta;
                             et0_value = *et0;
                             re_value = *re;
@@ -4158,7 +4158,7 @@ public unsafe partial class TSpiceMain
                                     //
                                     // Check sign of sine rate.
                                     //
-                                    *xdecrs = Math.Cos(xcoord[*ci - 1]) * xdcor[*ci - 1] < 0.0 ? 1 : 0;
+                                    *xdecrs = Cos(xcoord[*ci - 1]) * xdcor[*ci - 1] < 0.0 ? 1 : 0;
 
                                     *delta = delta_value;
                                     *re = re_value;
@@ -4232,7 +4232,7 @@ public unsafe partial class TSpiceMain
                                     //
                                     // Check sign of cosine rate.
                                     //
-                                    *xdecrs = -(Math.Sin(xcoord[*ci - 1]) * xdcor[*ci - 1]) < 0.0 ? 1 : 0;
+                                    *xdecrs = -(Sin(xcoord[*ci - 1]) * xdcor[*ci - 1]) < 0.0 ? 1 : 0;
 
                                     *delta = delta_value;
                                     *re = re_value;

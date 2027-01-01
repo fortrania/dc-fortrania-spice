@@ -2170,7 +2170,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        *crdval = Math.Cos(value);
+        *crdval = Cos(value);
 
         _CHKOUT_core(__text + 205384 /* "ZZGFCOCG" */, 8);
         return;
@@ -2379,7 +2379,7 @@ public unsafe partial class SpiceLib
             return;
         }
 
-        *crdval = Math.Sin(value);
+        *crdval = Sin(value);
 
         _CHKOUT_core(__text + 205400 /* "ZZGFCOSG" */, 8);
         return;
@@ -2712,7 +2712,7 @@ public unsafe partial class SpiceLib
         //
         // The derivative of the coordinate is negative if the "sign" is -1.
         //
-        *decres = (-(Math.Sin(value) * cdsign[*svcidx - 1])) < 0.0 ? 1 : 0;
+        *decres = (-(Sin(value) * cdsign[*svcidx - 1])) < 0.0 ? 1 : 0;
 
         _CHKOUT_core(__text + 205416 /* "ZZGFCOCD" */, 8);
         return;
@@ -3043,7 +3043,7 @@ public unsafe partial class SpiceLib
         //
         // The derivative of the coordinate is negative if the "sign" is -1.
         //
-        *decres = (Math.Cos(value) * cdsign[*svcidx - 1]) < 0.0 ? 1 : 0;
+        *decres = (Cos(value) * cdsign[*svcidx - 1]) < 0.0 ? 1 : 0;
 
         _CHKOUT_core(__text + 205432 /* "ZZGFCOSD" */, 8);
         return;

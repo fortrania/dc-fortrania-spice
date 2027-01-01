@@ -4679,7 +4679,7 @@ public unsafe partial class TSpiceMain
 
         r_value = 1000.0;
 
-        _SpiceLib.VPACK(Arg(&__d1, r_value * Math.Cos(*theta)), Arg(&__d2, r_value * Math.Sin(*theta)), Arg(&__d3, 0.0), vtemp);
+        _SpiceLib.VPACK(Arg(&__d1, r_value * Cos(*theta)), Arg(&__d2, r_value * Sin(*theta)), Arg(&__d3, 0.0), vtemp);
 
         //
         // Create the transformation matrix for mapping vectors

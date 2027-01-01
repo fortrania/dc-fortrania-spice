@@ -1830,7 +1830,7 @@ public unsafe partial class SpiceLib
                 //
                 sep = _VSEP_core(&v2[0], &v2[3]);
 
-                if (Math.Sin(sep) < Math.Sin(minsep))
+                if (Sin(sep) < Sin(minsep))
                 {
                     ETCAL(&t0, timstr, 50);
 

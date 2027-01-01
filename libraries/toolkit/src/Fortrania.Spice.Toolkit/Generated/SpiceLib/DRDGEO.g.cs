@@ -666,10 +666,10 @@ public unsafe partial class SpiceLib
         // We're going to need the sine and cosine of LAT and LON many
         // times.  We'll just compute them once.
         //
-        clat = Math.Cos(lat_value);
-        clon = Math.Cos(lon_value);
-        slat = Math.Sin(lat_value);
-        slon = Math.Sin(lon_value);
+        clat = Cos(lat_value);
+        clon = Cos(lon_value);
+        slat = Sin(lat_value);
+        slon = Sin(lon_value);
 
         //
         // Referring to the G given in the header we have...

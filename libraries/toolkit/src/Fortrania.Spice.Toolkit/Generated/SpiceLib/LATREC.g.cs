@@ -445,9 +445,9 @@ public unsafe partial class SpiceLib
         // Convert to rectangular coordinates, storing the results in
         // temporary variables.
         //
-        x = radius_value * Math.Cos(lon_value) * Math.Cos(lat_value);
-        y = radius_value * Math.Sin(lon_value) * Math.Cos(lat_value);
-        z = radius_value * Math.Sin(lat_value);
+        x = radius_value * Cos(lon_value) * Cos(lat_value);
+        y = radius_value * Sin(lon_value) * Cos(lat_value);
+        z = radius_value * Sin(lat_value);
 
         //
         // Move the results to the output variables.

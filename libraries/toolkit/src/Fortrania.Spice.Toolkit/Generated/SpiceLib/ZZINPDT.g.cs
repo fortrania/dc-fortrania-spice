@@ -652,7 +652,7 @@ public unsafe partial class SpiceLib
                 // longitude margin. This substitution (for planetodetic
                 // latitude) is adequate for this purpose.
                 //
-                dlon = lonmrg / Math.Max(Math.Abs(Math.Cos(pcnlat)), latmrg);
+                dlon = lonmrg / Math.Max(Math.Abs(Cos(pcnlat)), latmrg);
 
                 amnlon = minlon - dlon;
                 amxlon = maxlon + dlon;

@@ -247,11 +247,11 @@ public unsafe partial class TSpiceMain
         t0 = -100000000.0;
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -286,11 +286,11 @@ public unsafe partial class TSpiceMain
         t0 = -100000000.0;
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -332,11 +332,11 @@ public unsafe partial class TSpiceMain
         tendpd = (10.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;

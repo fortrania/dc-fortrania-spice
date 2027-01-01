@@ -464,7 +464,7 @@ public unsafe partial class TSpiceMain
                             // or pi, we should be able to recover it
                             // reasonably accurately.
                             //
-                            if (Math.Sin(xelts[3]) > close)
+                            if (Sin(xelts[3]) > close)
                             {
                                 tol = easy;
                             }

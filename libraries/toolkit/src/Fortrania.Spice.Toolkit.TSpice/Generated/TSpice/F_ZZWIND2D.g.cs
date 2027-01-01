@@ -269,8 +269,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value);
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value);
+                vertcs[j_value * 2 - 2] = Cos(theta_value);
+                vertcs[j_value * 2 - 1] = Sin(theta_value);
             }
 
             *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
@@ -319,8 +319,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value);
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value);
+                vertcs[j_value * 2 - 2] = Cos(theta_value);
+                vertcs[j_value * 2 - 1] = Sin(theta_value);
             }
 
             *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
@@ -370,8 +370,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value);
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value);
+                vertcs[j_value * 2 - 2] = Cos(theta_value);
+                vertcs[j_value * 2 - 1] = Sin(theta_value);
             }
 
             *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
@@ -421,8 +421,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value) + point[0];
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value) + point[1];
+                vertcs[j_value * 2 - 2] = Cos(theta_value) + point[0];
+                vertcs[j_value * 2 - 1] = Sin(theta_value) + point[1];
             }
 
             *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
@@ -469,8 +469,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = -((j_value - 1) * (2 * _SpiceLib.PI() / *n));
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value) + point[0];
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value) + point[1];
+                vertcs[j_value * 2 - 2] = Cos(theta_value) + point[0];
+                vertcs[j_value * 2 - 1] = Sin(theta_value) + point[1];
             }
 
             *w = _SpiceLib.ZZWIND2D(n, vertcs, point);
@@ -523,8 +523,8 @@ public unsafe partial class TSpiceMain
             {
                 theta_value = (j_value - 1) * (2 * _SpiceLib.PI() / *n);
 
-                vertcs[j_value * 2 - 2] = Math.Cos(theta_value) + point[0];
-                vertcs[j_value * 2 - 1] = Math.Sin(theta_value) + point[1];
+                vertcs[j_value * 2 - 2] = Cos(theta_value) + point[0];
+                vertcs[j_value * 2 - 1] = Sin(theta_value) + point[1];
             }
 
             *m = m_value;
@@ -582,8 +582,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Scale the length of the Jth vertex.
                 //
-                vertcs[j_value * 2 - 2] = (j_value * Math.Cos(theta_value)) + point[0];
-                vertcs[j_value * 2 - 1] = (j_value * Math.Sin(theta_value)) + point[1];
+                vertcs[j_value * 2 - 2] = (j_value * Cos(theta_value)) + point[0];
+                vertcs[j_value * 2 - 1] = (j_value * Sin(theta_value)) + point[1];
             }
 
             *m = m_value;
@@ -641,8 +641,8 @@ public unsafe partial class TSpiceMain
                 //
                 // Scale the length of the Jth vertex.
                 //
-                vertcs[j_value * 2 - 2] = j_value * Math.Cos(theta_value);
-                vertcs[j_value * 2 - 1] = j_value * Math.Sin(theta_value);
+                vertcs[j_value * 2 - 2] = j_value * Cos(theta_value);
+                vertcs[j_value * 2 - 1] = j_value * Sin(theta_value);
             }
 
             *m = m_value;

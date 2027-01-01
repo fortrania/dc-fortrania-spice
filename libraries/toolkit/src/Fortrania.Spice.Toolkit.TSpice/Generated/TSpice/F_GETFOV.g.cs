@@ -1037,8 +1037,8 @@ public unsafe partial class TSpiceMain
         angle = 1.0;
 
         bounds[0] = 0.0;
-        bounds[1] = Math.Sin(angle);
-        bounds[2] = Math.Cos(angle);
+        bounds[1] = Sin(angle);
+        bounds[2] = Cos(angle);
 
         _SpiceLib.CLPOOL();
         _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
@@ -1069,12 +1069,12 @@ public unsafe partial class TSpiceMain
         crsang = 0.5;
 
         bounds[0] = 0.0;
-        bounds[1] = Math.Sin(angle);
-        bounds[2] = Math.Cos(angle);
+        bounds[1] = Sin(angle);
+        bounds[2] = Cos(angle);
 
-        bounds[3] = -Math.Sin(crsang);
+        bounds[3] = -Sin(crsang);
         bounds[4] = 0.0;
-        bounds[5] = Math.Cos(crsang);
+        bounds[5] = Cos(crsang);
 
         _SpiceLib.CLPOOL();
         _SpiceLib.PCPOOL(kwfram, 32, Arg(&__i1, 1), frame, 32);
@@ -1105,27 +1105,27 @@ public unsafe partial class TSpiceMain
         angle = 0.1;
         crsang = 0.05;
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[0]);
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[3]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[6]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
@@ -1158,27 +1158,27 @@ public unsafe partial class TSpiceMain
         angle = _SpiceLib.HALFPI() - mincos;
         crsang = 0.1;
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[0]);
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[3]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[6]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
@@ -1211,27 +1211,27 @@ public unsafe partial class TSpiceMain
         angle = 0.2;
         crsang = _SpiceLib.HALFPI() - mincos;
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[0]);
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[3]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[6]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 
@@ -1264,27 +1264,27 @@ public unsafe partial class TSpiceMain
         angle = _SpiceLib.HALFPI() - mincos;
         crsang = _SpiceLib.HALFPI() - mincos;
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[0]);
 
-        tmpvec[0] = -(Math.Cos(angle) * Math.Sin(crsang));
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = -(Cos(angle) * Sin(crsang));
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[3]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = -(Math.Sin(angle) * Math.Cos(crsang));
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = -(Sin(angle) * Cos(crsang));
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[6]);
 
-        tmpvec[0] = Math.Cos(angle) * Math.Sin(crsang);
-        tmpvec[1] = Math.Sin(angle) * Math.Cos(crsang);
-        tmpvec[2] = Math.Cos(angle) * Math.Cos(crsang);
+        tmpvec[0] = Cos(angle) * Sin(crsang);
+        tmpvec[1] = Sin(angle) * Cos(crsang);
+        tmpvec[2] = Cos(angle) * Cos(crsang);
 
         _SpiceLib.VHAT(tmpvec, &bounds[9]);
 

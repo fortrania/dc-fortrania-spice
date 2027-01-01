@@ -5026,7 +5026,7 @@ public unsafe partial class TSpiceMain
                                                 {
                                                     if (Math.Abs(lat_value) < _SpiceLib.HALFPI() - polmrg)
                                                     {
-                                                        *lon = nrmmin_value - aeps_value / Math.Cos(lat_value);
+                                                        *lon = nrmmin_value - aeps_value / Cos(lat_value);
 
                                                         *xin = !(lonbds_value != 0) ? 1 : 0;
                                                     }
@@ -5039,7 +5039,7 @@ public unsafe partial class TSpiceMain
                                                 {
                                                     if (Math.Abs(lat_value) < _SpiceLib.HALFPI() - polmrg)
                                                     {
-                                                        *lon = nrmmax_value + aeps_value / Math.Cos(lat_value);
+                                                        *lon = nrmmax_value + aeps_value / Cos(lat_value);
 
                                                         *xin = !(lonbds_value != 0) ? 1 : 0;
                                                     }
@@ -5345,7 +5345,7 @@ public unsafe partial class TSpiceMain
                                                 {
                                                     if (Math.Abs(lat_value) < _SpiceLib.HALFPI() - polmrg)
                                                     {
-                                                        *lon = nrmmin_value - aeps_value / Math.Cos(lat_value);
+                                                        *lon = nrmmin_value - aeps_value / Cos(lat_value);
 
                                                         *xin = !(lonbds_value != 0) ? 1 : 0;
                                                     }
@@ -5358,7 +5358,7 @@ public unsafe partial class TSpiceMain
                                                 {
                                                     if (Math.Abs(lat_value) < _SpiceLib.HALFPI() - polmrg)
                                                     {
-                                                        *lon = nrmmax_value + aeps_value / Math.Cos(lat_value);
+                                                        *lon = nrmmax_value + aeps_value / Cos(lat_value);
 
                                                         *xin = !(lonbds_value != 0) ? 1 : 0;
                                                     }

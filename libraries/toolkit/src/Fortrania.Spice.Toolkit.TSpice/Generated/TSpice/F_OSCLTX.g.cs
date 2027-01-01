@@ -983,7 +983,7 @@ public unsafe partial class TSpiceMain
                             // or pi, we should be able to recover it
                             // reasonably accurately.
                             //
-                            if (Math.Sin(xelts[3]) > close)
+                            if (Sin(xelts[3]) > close)
                             {
                                 *tol = easy;
                             }
@@ -1771,7 +1771,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 // The ascending node:
                                 //
-                                if (Math.Abs(Math.Sin(inelts[2])) < close)
+                                if (Math.Abs(Sin(inelts[2])) < close)
                                 {
                                     //
                                     // Handle the case of inclination equal to zero
@@ -1987,7 +1987,7 @@ public unsafe partial class TSpiceMain
                                 //
                                 //
 
-                                cosea_value = (ecc_value + Math.Cos(nu_value)) / (1.0 + ecc_value * Math.Cos(nu_value));
+                                cosea_value = (ecc_value + Cos(nu_value)) / (1.0 + ecc_value * Cos(nu_value));
 
                                 //
                                 // From the definition of the eccentric anomaly,
@@ -2026,7 +2026,7 @@ public unsafe partial class TSpiceMain
                                 //                      * sqrt((1-ecc)/(1+ecc))
                                 //
                                 //
-                                sinea_value = (_SpiceLib.VNORM(state) / elts[0]) * Math.Sin(nu_value) * Math.Sqrt((1.0 - ecc_value) / (1.0 + ecc_value));
+                                sinea_value = (_SpiceLib.VNORM(state) / elts[0]) * Sin(nu_value) * Math.Sqrt((1.0 - ecc_value) / (1.0 + ecc_value));
 
                                 ea_value = Math.Atan2(sinea_value, cosea_value);
 
@@ -2273,7 +2273,7 @@ public unsafe partial class TSpiceMain
                                 //    M       = e sinh(F) - F
                                 //
 
-                                coshf_value = (ecc_value + Math.Cos(nu_value)) / (1.0 + ecc_value * Math.Cos(nu_value));
+                                coshf_value = (ecc_value + Cos(nu_value)) / (1.0 + ecc_value * Cos(nu_value));
 
                                 //
                                 // Make sure we have a valid value of COSHF.

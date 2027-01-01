@@ -685,7 +685,7 @@ public unsafe partial class SpiceLib
         //
         loncov = maxlon - minlon;
 
-        if (Math.Cos(loncov) < 1.0)
+        if (Cos(loncov) < 1.0)
         {
             //
             // We have distinct longitude boundaries. Go to work.
@@ -697,7 +697,7 @@ public unsafe partial class SpiceLib
             // The vector WESTB is an outward-facing vector normal to
             // the west boundary.
             //
-            VPACK(Arg(&__d1, Math.Sin(minlon)), Arg(&__d2, -Math.Cos(minlon)), Arg(&__d3, 0.0), westb);
+            VPACK(Arg(&__d1, Sin(minlon)), Arg(&__d2, -Cos(minlon)), Arg(&__d3, 0.0), westb);
 
             s = radfac * (VNORM(vertex) + maxr);
 
@@ -758,7 +758,7 @@ public unsafe partial class SpiceLib
             // The vector EASTB is an outward-facing vector normal to
             // the east boundary.
 
-            VPACK(Arg(&__d1, -Math.Sin(maxlon)), Arg(&__d2, Math.Cos(maxlon)), Arg(&__d3, 0.0), eastb);
+            VPACK(Arg(&__d1, -Sin(maxlon)), Arg(&__d2, Cos(maxlon)), Arg(&__d3, 0.0), eastb);
 
             ZZINRYPL(vertex, udir, eastb, Arg(&__d1, 0.0), &s, &nx, srfx);
 

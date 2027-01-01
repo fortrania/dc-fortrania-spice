@@ -448,11 +448,11 @@ public unsafe partial class SpiceLib
         //
         if (hdlon <= HALFPI())
         {
-            lr_value = outrad - (inrad * Math.Cos(hdlon));
+            lr_value = outrad - (inrad * Cos(hdlon));
         }
         else
         {
-            lr_value = (1.0 - Math.Cos(hdlon)) * outrad;
+            lr_value = (1.0 - Cos(hdlon)) * outrad;
         }
 
         //
@@ -466,7 +466,7 @@ public unsafe partial class SpiceLib
         }
         else
         {
-            lt_value = 2.0 * outrad * Math.Sin(hdlon);
+            lt_value = 2.0 * outrad * Sin(hdlon);
         }
 
         //

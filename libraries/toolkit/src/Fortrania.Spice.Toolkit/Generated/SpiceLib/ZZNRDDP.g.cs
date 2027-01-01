@@ -898,11 +898,11 @@ public unsafe partial class SpiceLib
         eqsq_value = eo_value * eo_value;
         bsq_value = one - eqsq_value;
         rteqsq_value = Math.Sqrt(bsq_value);
-        siniq_value = Math.Sin(xincl_value);
-        cosiq_value = Math.Cos(xincl_value);
+        siniq_value = Sin(xincl_value);
+        cosiq_value = Cos(xincl_value);
         cosq2_value = cosiq_value * cosiq_value;
-        sinomo_value = Math.Sin(omegao_value);
-        cosomo_value = Math.Cos(omegao_value);
+        sinomo_value = Sin(omegao_value);
+        cosomo_value = Cos(omegao_value);
 
         //
         // This section of code was previously performed by the THETAG
@@ -957,8 +957,8 @@ public unsafe partial class SpiceLib
         aqnv_value = one / *ao;
         xqncl_value = xincl_value;
         xmao_value = xmo_value;
-        sinq_value = Math.Sin(xnodeo_value);
-        cosq_value = Math.Cos(xnodeo_value);
+        sinq_value = Sin(xnodeo_value);
+        cosq_value = Cos(xnodeo_value);
 
         //
         // Initialize lunar solar terms
@@ -970,8 +970,8 @@ public unsafe partial class SpiceLib
         {
             preep_value = day_value;
             xnodce_value = 4.523602 - 0.00092422029 * day_value;
-            stem_value = Math.Sin(xnodce_value);
-            ctem_value = Math.Cos(xnodce_value);
+            stem_value = Sin(xnodce_value);
+            ctem_value = Cos(xnodce_value);
             zcosil_value = 0.91375164 - 0.03568096 * ctem_value;
             zsinil_value = Math.Sqrt(one - zcosil_value * zcosil_value);
             zsinhl_value = 0.089683511 * stem_value / zsinil_value;
@@ -1006,8 +1006,8 @@ public unsafe partial class SpiceLib
             }
 
             zx_value = gam_value + zx_value - xnodce_value;
-            zcosgl_value = Math.Cos(zx_value);
-            zsingl_value = Math.Sin(zx_value);
+            zcosgl_value = Cos(zx_value);
+            zsingl_value = Sin(zx_value);
             zmos_value = 6.2565837 + 0.017201977 * day_value;
             zmos_value = zmos_value % pix2_value;
 
@@ -2335,10 +2335,10 @@ public unsafe partial class SpiceLib
         // Update for solar perts at time T.
         //
         zm_value = *zmos + zns * t_value;
-        zf_value = zm_value + 2.0 * zes * Math.Sin(zm_value);
-        sinzf_value = Math.Sin(zf_value);
+        zf_value = zm_value + 2.0 * zes * Sin(zm_value);
+        sinzf_value = Sin(zf_value);
         f2_value = 0.5 * sinzf_value * sinzf_value - 0.25;
-        f3_value = -(0.5 * sinzf_value * Math.Cos(zf_value));
+        f3_value = -(0.5 * sinzf_value * Cos(zf_value));
         ses_value = *se2 * f2_value + *se3 * f3_value;
         sis_value = *si2 * f2_value + *si3 * f3_value;
         sls_value = *sl2 * f2_value + *sl3 * f3_value + *sl4 * sinzf_value;
@@ -2349,10 +2349,10 @@ public unsafe partial class SpiceLib
         // Update for lunar perts at time T.
         //
         zm_value = *zmol + znl * t_value;
-        zf_value = zm_value + 2.0 * zel * Math.Sin(zm_value);
-        sinzf_value = Math.Sin(zf_value);
+        zf_value = zm_value + 2.0 * zel * Sin(zm_value);
+        sinzf_value = Sin(zf_value);
         f2_value = 0.5 * sinzf_value * sinzf_value - 0.25;
-        f3_value = -(0.5 * sinzf_value * Math.Cos(zf_value));
+        f3_value = -(0.5 * sinzf_value * Cos(zf_value));
         sel_value = *ee2 * f2_value + *e3 * f3_value;
         sil_value = *xi2 * f2_value + *xi3 * f3_value;
         sll_value = *xl2 * f2_value + *xl3 * f3_value + *xl4 * sinzf_value;
@@ -2385,8 +2385,8 @@ public unsafe partial class SpiceLib
         // Spacetrack 3 report calculated the values before the
         // perturbation.
         //
-        sinis_value = Math.Sin(xinc_value);
-        cosis_value = Math.Cos(xinc_value);
+        sinis_value = Sin(xinc_value);
+        cosis_value = Cos(xinc_value);
 
         if (*xqncl > (0.2))
         {
@@ -2401,8 +2401,8 @@ public unsafe partial class SpiceLib
             //
             // Apply periodics with Lyddane modification
             //
-            sinok_value = Math.Sin(xnodes_value);
-            cosok_value = Math.Cos(xnodes_value);
+            sinok_value = Sin(xnodes_value);
+            cosok_value = Cos(xnodes_value);
             alfdp_value = sinis_value * sinok_value;
             betdp_value = sinis_value * cosok_value;
             alfdp_value = alfdp_value + ph_value * cosok_value + pinc_value * cosis_value * sinok_value;
@@ -2463,7 +2463,7 @@ public unsafe partial class SpiceLib
             }
 
             xll_value = xll_value + pl_value;
-            omgasm_value = xls_value - xll_value - xnodes_value * Math.Cos(xinc_value);
+            omgasm_value = xls_value - xll_value - xnodes_value * Cos(xinc_value);
         }
 
         *em = em_value;

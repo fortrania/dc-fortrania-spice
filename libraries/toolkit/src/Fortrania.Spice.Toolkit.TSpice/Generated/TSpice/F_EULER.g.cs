@@ -336,18 +336,18 @@ public unsafe partial class TSpiceMain
                         //
                         _SpiceLib.CLEARD(Arg(&__i1, 4), q1);
 
-                        q1[0] = Math.Cos(-(xangle[0] / 2.0));
-                        q1[axis1] = Math.Sin(-(xangle[0] / 2.0));
+                        q1[0] = Cos(-(xangle[0] / 2.0));
+                        q1[axis1] = Sin(-(xangle[0] / 2.0));
 
                         _SpiceLib.CLEARD(Arg(&__i1, 4), q2);
 
-                        q2[0] = Math.Cos(-(xangle[1] / 2.0));
-                        q2[axis2] = Math.Sin(-(xangle[1] / 2.0));
+                        q2[0] = Cos(-(xangle[1] / 2.0));
+                        q2[axis2] = Sin(-(xangle[1] / 2.0));
 
                         _SpiceLib.CLEARD(Arg(&__i1, 4), q3);
 
-                        q3[0] = Math.Cos(-(xangle[2] / 2.0));
-                        q3[axis3] = Math.Sin(-(xangle[2] / 2.0));
+                        q3[0] = Cos(-(xangle[2] / 2.0));
+                        q3[axis3] = Sin(-(xangle[2] / 2.0));
 
                         //
                         // Compute the product quaternion

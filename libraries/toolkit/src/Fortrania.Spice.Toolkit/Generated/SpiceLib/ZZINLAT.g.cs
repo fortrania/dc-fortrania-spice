@@ -544,7 +544,7 @@ public unsafe partial class SpiceLib
                 //
                 //    DLON << 1
                 //
-                dlon = lonmrg / Math.Max(Math.Abs(Math.Cos(lat)), latmrg);
+                dlon = lonmrg / Math.Max(Math.Abs(Cos(lat)), latmrg);
 
                 aminlo = minlon - dlon;
                 amaxlo = maxlon + dlon;

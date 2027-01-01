@@ -250,11 +250,11 @@ public unsafe partial class TSpiceMain
         elts[7] = gm;
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = 0.0;
         eqel[7] = n;
         eqel[8] = 0.0;
@@ -305,11 +305,11 @@ public unsafe partial class TSpiceMain
         tendpd = (10.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = tendpd;
         eqel[7] = n + tendpd;
         eqel[8] = tendpd;
@@ -325,18 +325,18 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * tendpd);
-            xform[4] = Math.Cos(theta) * tendpd;
+            xform[3] = -(Sin(theta) * tendpd);
+            xform[4] = Cos(theta) * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * tendpd);
-            xform[10] = -(Math.Sin(theta) * tendpd);
+            xform[9] = -(Cos(theta) * tendpd);
+            xform[10] = -(Sin(theta) * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -349,15 +349,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -406,11 +406,11 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd;
         eqel[7] = n + fivdpd;
         eqel[8] = 0.0;
@@ -418,17 +418,17 @@ public unsafe partial class TSpiceMain
         rapol = -_SpiceLib.HALFPI();
         decpol = _SpiceLib.HALFPI();
 
-        rot[0] = Math.Cos(node);
-        rot[1] = Math.Sin(node);
+        rot[0] = Cos(node);
+        rot[1] = Sin(node);
         rot[2] = 0.0;
 
-        rot[3] = -(Math.Cos(inc) * Math.Sin(node));
-        rot[4] = Math.Cos(inc) * Math.Cos(node);
-        rot[5] = Math.Sin(inc);
+        rot[3] = -(Cos(inc) * Sin(node));
+        rot[4] = Cos(inc) * Cos(node);
+        rot[5] = Sin(inc);
 
-        rot[6] = Math.Sin(inc) * Math.Sin(node);
-        rot[7] = -(Math.Sin(inc) * Math.Cos(node));
-        rot[8] = Math.Cos(inc);
+        rot[6] = Sin(inc) * Sin(node);
+        rot[7] = -(Sin(inc) * Cos(node));
+        rot[8] = Cos(inc);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -450,18 +450,18 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * fivdpd);
-            xform[4] = Math.Cos(theta) * fivdpd;
+            xform[3] = -(Sin(theta) * fivdpd);
+            xform[4] = Cos(theta) * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * fivdpd);
-            xform[10] = -(Math.Sin(theta) * fivdpd);
+            xform[9] = -(Cos(theta) * fivdpd);
+            xform[10] = -(Sin(theta) * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -474,15 +474,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -534,11 +534,11 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -546,17 +546,17 @@ public unsafe partial class TSpiceMain
         rapol = -_SpiceLib.HALFPI();
         decpol = _SpiceLib.HALFPI();
 
-        rot[0] = Math.Cos(node);
-        rot[1] = Math.Sin(node);
+        rot[0] = Cos(node);
+        rot[1] = Sin(node);
         rot[2] = 0.0;
 
-        rot[3] = -(Math.Cos(inc) * Math.Sin(node));
-        rot[4] = Math.Cos(inc) * Math.Cos(node);
-        rot[5] = Math.Sin(inc);
+        rot[3] = -(Cos(inc) * Sin(node));
+        rot[4] = Cos(inc) * Cos(node);
+        rot[5] = Sin(inc);
 
-        rot[6] = Math.Sin(inc) * Math.Sin(node);
-        rot[7] = -(Math.Sin(inc) * Math.Cos(node));
-        rot[8] = Math.Cos(inc);
+        rot[6] = Sin(inc) * Sin(node);
+        rot[7] = -(Sin(inc) * Cos(node));
+        rot[8] = Cos(inc);
 
         for (i = 1; i <= 3; i += 1)
         {
@@ -578,18 +578,18 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * fivdpd);
-            xform[4] = Math.Cos(theta) * fivdpd;
+            xform[3] = -(Sin(theta) * fivdpd);
+            xform[4] = Cos(theta) * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * fivdpd);
-            xform[10] = -(Math.Sin(theta) * fivdpd);
+            xform[9] = -(Cos(theta) * fivdpd);
+            xform[10] = -(Sin(theta) * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -602,15 +602,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -628,18 +628,18 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * tendpd);
-            xform[4] = Math.Cos(theta) * tendpd;
+            xform[3] = -(Sin(theta) * tendpd);
+            xform[4] = Cos(theta) * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * tendpd);
-            xform[10] = -(Math.Sin(theta) * tendpd);
+            xform[9] = -(Cos(theta) * tendpd);
+            xform[10] = -(Sin(theta) * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -652,15 +652,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -708,11 +708,11 @@ public unsafe partial class TSpiceMain
         fivdpd = (5.0 / 86400.0) * _SpiceLib.RPD();
 
         eqel[0] = a;
-        eqel[1] = ecc * Math.Sin(argp + node);
-        eqel[2] = ecc * Math.Cos(argp + node);
+        eqel[1] = ecc * Sin(argp + node);
+        eqel[2] = ecc * Cos(argp + node);
         eqel[3] = m0 + argp + node;
-        eqel[4] = Math.Tan(inc / 2.0) * Math.Sin(node);
-        eqel[5] = Math.Tan(inc / 2.0) * Math.Cos(node);
+        eqel[4] = Math.Tan(inc / 2.0) * Sin(node);
+        eqel[5] = Math.Tan(inc / 2.0) * Cos(node);
         eqel[6] = fivdpd + tendpd;
         eqel[7] = n + fivdpd + tendpd;
         eqel[8] = tendpd;
@@ -720,21 +720,21 @@ public unsafe partial class TSpiceMain
         rapol = 30.0 * _SpiceLib.RPD();
         decpol = 60.0 * _SpiceLib.RPD();
 
-        rot[0] = Math.Cos(node);
-        rot[1] = Math.Sin(node);
+        rot[0] = Cos(node);
+        rot[1] = Sin(node);
         rot[2] = 0.0;
 
-        rot[3] = -(Math.Cos(inc) * Math.Sin(node));
-        rot[4] = Math.Cos(inc) * Math.Cos(node);
-        rot[5] = Math.Sin(inc);
+        rot[3] = -(Cos(inc) * Sin(node));
+        rot[4] = Cos(inc) * Cos(node);
+        rot[5] = Sin(inc);
 
-        rot[6] = Math.Sin(inc) * Math.Sin(node);
-        rot[7] = -(Math.Sin(inc) * Math.Cos(node));
-        rot[8] = Math.Cos(inc);
+        rot[6] = Sin(inc) * Sin(node);
+        rot[7] = -(Sin(inc) * Cos(node));
+        rot[8] = Cos(inc);
 
-        z[0] = Math.Cos(rapol) * Math.Cos(decpol);
-        z[1] = Math.Sin(rapol) * Math.Cos(decpol);
-        z[2] = Math.Sin(decpol);
+        z[0] = Cos(rapol) * Cos(decpol);
+        z[1] = Sin(rapol) * Cos(decpol);
+        z[2] = Sin(decpol);
 
         k[0] = 0.0;
         k[1] = 0.0;
@@ -775,18 +775,18 @@ public unsafe partial class TSpiceMain
             et = et + 250.0;
             theta = (et - t0) * fivdpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * fivdpd);
-            xform[4] = Math.Cos(theta) * fivdpd;
+            xform[3] = -(Sin(theta) * fivdpd);
+            xform[4] = Cos(theta) * fivdpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * fivdpd);
-            xform[10] = -(Math.Sin(theta) * fivdpd);
+            xform[9] = -(Cos(theta) * fivdpd);
+            xform[10] = -(Sin(theta) * fivdpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -799,15 +799,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;
@@ -825,18 +825,18 @@ public unsafe partial class TSpiceMain
 
             theta = (et - t0) * tendpd;
 
-            xform[0] = Math.Cos(theta);
-            xform[1] = Math.Sin(theta);
+            xform[0] = Cos(theta);
+            xform[1] = Sin(theta);
             xform[2] = 0.0;
-            xform[3] = -(Math.Sin(theta) * tendpd);
-            xform[4] = Math.Cos(theta) * tendpd;
+            xform[3] = -(Sin(theta) * tendpd);
+            xform[4] = Cos(theta) * tendpd;
             xform[5] = 0.0;
 
-            xform[6] = -Math.Sin(theta);
-            xform[7] = Math.Cos(theta);
+            xform[6] = -Sin(theta);
+            xform[7] = Cos(theta);
             xform[8] = 0.0;
-            xform[9] = -(Math.Cos(theta) * tendpd);
-            xform[10] = -(Math.Sin(theta) * tendpd);
+            xform[9] = -(Cos(theta) * tendpd);
+            xform[10] = -(Sin(theta) * tendpd);
             xform[11] = 0.0;
 
             xform[12] = 0.0;
@@ -849,15 +849,15 @@ public unsafe partial class TSpiceMain
             xform[18] = 0.0;
             xform[19] = 0.0;
             xform[20] = 0.0;
-            xform[21] = Math.Cos(theta);
-            xform[22] = Math.Sin(theta);
+            xform[21] = Cos(theta);
+            xform[22] = Sin(theta);
             xform[23] = 0.0;
 
             xform[24] = 0.0;
             xform[25] = 0.0;
             xform[26] = 0.0;
-            xform[27] = -Math.Sin(theta);
-            xform[28] = Math.Cos(theta);
+            xform[27] = -Sin(theta);
+            xform[28] = Cos(theta);
             xform[29] = 0.0;
 
             xform[30] = 0.0;

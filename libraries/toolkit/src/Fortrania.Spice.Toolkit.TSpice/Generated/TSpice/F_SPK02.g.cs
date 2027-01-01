@@ -296,7 +296,7 @@ public unsafe partial class TSpiceMain
         int __i1 = 0;
         int __i2 = 0;
         double __d1 = 0;
-        static double t(int n, double theta) => Math.Cos(n * Math.Acos(Math.Min(1.0, Math.Max(-1.0, theta))));
+        static double t(int n, double theta) => Cos(n * Math.Acos(Math.Min(1.0, Math.Max(-1.0, theta))));
 
         //
         // Open the test family.

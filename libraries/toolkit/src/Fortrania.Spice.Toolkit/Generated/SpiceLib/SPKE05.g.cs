@@ -357,8 +357,8 @@ public unsafe partial class SpiceLib
             arg = numer * PI() / denom;
             dargdt = PI() / denom;
 
-            w = 0.5 + 0.5 * Math.Cos(arg);
-            dwdt = -(0.5 * Math.Sin(arg) * dargdt);
+            w = 0.5 + 0.5 * Cos(arg);
+            dwdt = -(0.5 * Sin(arg) * dargdt);
 
             VLCOMG(Arg(&__i1, 6), &w, s1, Arg(&__d1, 1.0 - w), s2, state);
             VLCOM(&dwdt, s1, Arg(&__d1, -dwdt), s2, vcomp);

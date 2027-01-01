@@ -1000,7 +1000,7 @@ public unsafe partial class TestUtil
 
             d0 = 61.4155 - 0.0049 * t;
 
-            w = 329.5988 + 6.1385108 * d + 0.01067257 * Math.Sin(mc1) - 0.00112309 * Math.Sin(mc2) - 0.0001104 * Math.Sin(mc3) - 2.539E-05 * Math.Sin(mc4) - 5.71E-06 * Math.Sin(mc5);
+            w = 329.5988 + 6.1385108 * d + 0.01067257 * Sin(mc1) - 0.00112309 * Sin(mc2) - 0.0001104 * Sin(mc3) - 2.539E-05 * Sin(mc4) - 5.71E-06 * Sin(mc5);
         }
         else if (body_value == 299)
         {
@@ -1038,11 +1038,11 @@ public unsafe partial class TestUtil
             m30 = (104.79268 + 95700.4387578 * t) * _SpiceLib.RPD();
             m31 = (95.391654 + 0.5042615 * t) * _SpiceLib.RPD();
 
-            a0 = 317.269202 - 0.10927547 * t + 6.8E-05 * Math.Sin(m16) + 0.000238 * Math.Sin(m17) + 5.2E-05 * Math.Sin(m18) + 9E-06 * Math.Sin(m19) + 0.419057 * Math.Sin(m20);
+            a0 = 317.269202 - 0.10927547 * t + 6.8E-05 * Sin(m16) + 0.000238 * Sin(m17) + 5.2E-05 * Sin(m18) + 9E-06 * Sin(m19) + 0.419057 * Sin(m20);
 
-            d0 = 54.432516 - 0.05827105 * t + 5.1E-05 * Math.Cos(m21) + 0.000141 * Math.Cos(m22) + 3.1E-05 * Math.Cos(m23) + 5E-06 * Math.Cos(m24) + 1.591274 * Math.Cos(m25);
+            d0 = 54.432516 - 0.05827105 * t + 5.1E-05 * Cos(m21) + 0.000141 * Cos(m22) + 3.1E-05 * Cos(m23) + 5E-06 * Cos(m24) + 1.591274 * Cos(m25);
 
-            w = 176.049863 + 350.891982443297 * d + 0.000145 * Math.Sin(m26) + 0.000157 * Math.Sin(m27) + 4E-05 * Math.Sin(m28) + 1E-06 * Math.Sin(m29) + 1E-06 * Math.Sin(m30) + 0.584542 * Math.Sin(m31);
+            w = 176.049863 + 350.891982443297 * d + 0.000145 * Sin(m26) + 0.000157 * Sin(m27) + 4E-05 * Sin(m28) + 1E-06 * Sin(m29) + 1E-06 * Sin(m30) + 0.584542 * Sin(m31);
         }
         else if (body_value == 599)
         {
@@ -1052,9 +1052,9 @@ public unsafe partial class TestUtil
             jd = (114.012305 + 6070.2476 * t) * _SpiceLib.RPD();
             je = (49.511251 + 64.3 * t) * _SpiceLib.RPD();
 
-            a0 = 268.056595 - 0.006499 * t + 0.000117 * Math.Sin(ja) + 0.000938 * Math.Sin(jb) + 0.001432 * Math.Sin(jc) + 3E-05 * Math.Sin(jd) + 0.00215 * Math.Sin(je);
+            a0 = 268.056595 - 0.006499 * t + 0.000117 * Sin(ja) + 0.000938 * Sin(jb) + 0.001432 * Sin(jc) + 3E-05 * Sin(jd) + 0.00215 * Sin(je);
 
-            d0 = 64.495303 + 0.002413 * t + 5E-05 * Math.Cos(ja) + 0.000404 * Math.Cos(jb) + 0.000617 * Math.Cos(jc) - 1.3E-05 * Math.Cos(jd) + 0.000926 * Math.Cos(je);
+            d0 = 64.495303 + 0.002413 * t + 5E-05 * Cos(ja) + 0.000404 * Cos(jb) + 0.000617 * Cos(jc) - 1.3E-05 * Cos(jd) + 0.000926 * Cos(je);
 
             w = 284.95 + 870.536 * d;
         }
@@ -1074,11 +1074,11 @@ public unsafe partial class TestUtil
         {
             n = (357.85 + 52.316 * t) * _SpiceLib.RPD();
 
-            a0 = 299.36 + 0.7 * Math.Sin(n);
+            a0 = 299.36 + 0.7 * Sin(n);
 
-            d0 = 43.46 - 0.51 * Math.Cos(n);
+            d0 = 43.46 - 0.51 * Cos(n);
 
-            w = 285.946 + 541.1397757 * d - 0.48 * Math.Sin(n);
+            w = 285.946 + 541.1397757 * d - 0.48 * Sin(n);
         }
         else if (body_value == 999)
         {
@@ -1102,11 +1102,11 @@ public unsafe partial class TestUtil
             e12 = (239.961 + 0.1643573 * d) * _SpiceLib.RPD();
             e13 = (25.053 + 12.9590088 * d) * _SpiceLib.RPD();
 
-            a0 = 269.9949 + 0.0031 * t - 3.8787 * Math.Sin(e1) - 0.1204 * Math.Sin(e2) + 0.07 * Math.Sin(e3) - 0.0172 * Math.Sin(e4) + 0.0072 * Math.Sin(e6) - 0.0052 * Math.Sin(e10) + 0.0043 * Math.Sin(e13);
+            a0 = 269.9949 + 0.0031 * t - 3.8787 * Sin(e1) - 0.1204 * Sin(e2) + 0.07 * Sin(e3) - 0.0172 * Sin(e4) + 0.0072 * Sin(e6) - 0.0052 * Sin(e10) + 0.0043 * Sin(e13);
 
-            d0 = 66.5392 + 0.013 * t + 1.5419 * Math.Cos(e1) + 0.0239 * Math.Cos(e2) - 0.0278 * Math.Cos(e3) + 0.0068 * Math.Cos(e4) - 0.0029 * Math.Cos(e6) + 0.0009 * Math.Cos(e7) + 0.0008 * Math.Cos(e10) - 0.0009 * Math.Cos(e13);
+            d0 = 66.5392 + 0.013 * t + 1.5419 * Cos(e1) + 0.0239 * Cos(e2) - 0.0278 * Cos(e3) + 0.0068 * Cos(e4) - 0.0029 * Cos(e6) + 0.0009 * Cos(e7) + 0.0008 * Cos(e10) - 0.0009 * Cos(e13);
 
-            w = 38.3213 + 13.17635815 * d - 1.4E-12 * d * d + 3.561 * Math.Sin(e1) + 0.1208 * Math.Sin(e2) - 0.0642 * Math.Sin(e3) + 0.0158 * Math.Sin(e4) + 0.0252 * Math.Sin(e5) - 0.0066 * Math.Sin(e6) - 0.0047 * Math.Sin(e7) - 0.0046 * Math.Sin(e8) + 0.0028 * Math.Sin(e9) + 0.0052 * Math.Sin(e10) + 0.004 * Math.Sin(e11) + 0.0019 * Math.Sin(e12) - 0.0044 * Math.Sin(e13);
+            w = 38.3213 + 13.17635815 * d - 1.4E-12 * d * d + 3.561 * Sin(e1) + 0.1208 * Sin(e2) - 0.0642 * Sin(e3) + 0.0158 * Sin(e4) + 0.0252 * Sin(e5) - 0.0066 * Sin(e6) - 0.0047 * Sin(e7) - 0.0046 * Sin(e8) + 0.0028 * Sin(e9) + 0.0052 * Sin(e10) + 0.004 * Sin(e11) + 0.0019 * Sin(e12) - 0.0044 * Sin(e13);
         }
         else if (body_value / 100 == 4)
         {
@@ -1153,19 +1153,19 @@ public unsafe partial class TestUtil
 
             if (body_value == 401)
             {
-                a0 = 317.67071657 - 0.10844326 * t - 1.78428399 * Math.Sin(m1) + 0.02212824 * Math.Sin(m2) - 0.01028251 * Math.Sin(m3) - 0.00475595 * Math.Sin(m4);
+                a0 = 317.67071657 - 0.10844326 * t - 1.78428399 * Sin(m1) + 0.02212824 * Sin(m2) - 0.01028251 * Sin(m3) - 0.00475595 * Sin(m4);
 
-                d0 = 52.88627266 - 0.06134706 * t - 1.07516537 * Math.Cos(m1) + 0.00668626 * Math.Cos(m2) - 0.0064874 * Math.Cos(m3) + 0.00281576 * Math.Cos(m4);
+                d0 = 52.88627266 - 0.06134706 * t - 1.07516537 * Cos(m1) + 0.00668626 * Cos(m2) - 0.0064874 * Cos(m3) + 0.00281576 * Cos(m4);
 
-                w = 35.1877444 + 1128.84475928 * d + 12.72192797 * t * t + 1.42421769 * Math.Sin(m1) - 0.02273783 * Math.Sin(m2) + 0.00410711 * Math.Sin(m3) + 0.00631964 * Math.Sin(m4) + 1.73203319 * Math.Sin(m5) + 0.01635407 * Math.Sin(m6) + 0.00021426 * Math.Sin(m7);
+                w = 35.1877444 + 1128.84475928 * d + 12.72192797 * t * t + 1.42421769 * Sin(m1) - 0.02273783 * Sin(m2) + 0.00410711 * Sin(m3) + 0.00631964 * Sin(m4) + 1.73203319 * Sin(m5) + 0.01635407 * Sin(m6) + 0.00021426 * Sin(m7);
             }
             else if (body_value == 402)
             {
-                a0 = 316.65705808 - 0.10518014 * t + 3.09217726 * Math.Sin(m8) + 0.22980637 * Math.Sin(m9) + 0.06418655 * Math.Sin(m10) + 0.02533537 * Math.Sin(m11) + 0.00778695 * Math.Sin(m12);
+                a0 = 316.65705808 - 0.10518014 * t + 3.09217726 * Sin(m8) + 0.22980637 * Sin(m9) + 0.06418655 * Sin(m10) + 0.02533537 * Sin(m11) + 0.00778695 * Sin(m12);
 
-                d0 = 53.50992033 - 0.05979094 * t + 1.83936004 * Math.Cos(m8) + 0.1432532 * Math.Cos(m9) + 0.01911409 * Math.Cos(m10) - 0.0148259 * Math.Cos(m11) + 0.0019243 * Math.Cos(m12);
+                d0 = 53.50992033 - 0.05979094 * t + 1.83936004 * Cos(m8) + 0.1432532 * Cos(m9) + 0.01911409 * Cos(m10) - 0.0148259 * Cos(m11) + 0.0019243 * Cos(m12);
 
-                w = 79.39932954 + 285.16188899 * d - 2.73954829 * Math.Sin(m8) - 0.39968606 * Math.Sin(m9) - 0.06563259 * Math.Sin(m10) - 0.0291294 * Math.Sin(m11) + 0.0169916 * Math.Sin(m12) + 0.03080596 * Math.Sin(m13) + 0.01248044 * Math.Sin(m14) - 0.00437509 * Math.Sin(m15);
+                w = 79.39932954 + 285.16188899 * d - 2.73954829 * Sin(m8) - 0.39968606 * Sin(m9) - 0.06563259 * Sin(m10) - 0.0291294 * Sin(m11) + 0.0169916 * Sin(m12) + 0.03080596 * Sin(m13) + 0.01248044 * Sin(m14) - 0.00437509 * Sin(m15);
             }
             else
             {
@@ -1190,51 +1190,51 @@ public unsafe partial class TestUtil
 
             if (body_value == 501)
             {
-                a0 = 268.05 - 0.009 * t + 0.094 * Math.Sin(j3) + 0.024 * Math.Sin(j4);
+                a0 = 268.05 - 0.009 * t + 0.094 * Sin(j3) + 0.024 * Sin(j4);
 
-                d0 = 64.5 + 0.003 * t + 0.04 * Math.Cos(j3) + 0.011 * Math.Cos(j4);
+                d0 = 64.5 + 0.003 * t + 0.04 * Cos(j3) + 0.011 * Cos(j4);
 
-                w = 200.39 + 203.4889538 * d - 0.085 * Math.Sin(j3) - 0.022 * Math.Sin(j4);
+                w = 200.39 + 203.4889538 * d - 0.085 * Sin(j3) - 0.022 * Sin(j4);
             }
             else if (body_value == 502)
             {
-                a0 = 268.08 - 0.009 * t + 1.086 * Math.Sin(j4) + 0.06 * Math.Sin(j5) + 0.015 * Math.Sin(j6) + 0.009 * Math.Sin(j7);
+                a0 = 268.08 - 0.009 * t + 1.086 * Sin(j4) + 0.06 * Sin(j5) + 0.015 * Sin(j6) + 0.009 * Sin(j7);
 
-                d0 = 64.51 + 0.003 * t + 0.468 * Math.Cos(j4) + 0.026 * Math.Cos(j5) + 0.007 * Math.Cos(j6) + 0.002 * Math.Cos(j7);
+                d0 = 64.51 + 0.003 * t + 0.468 * Cos(j4) + 0.026 * Cos(j5) + 0.007 * Cos(j6) + 0.002 * Cos(j7);
 
-                w = 36.022 + 101.3747235 * d - 0.98 * Math.Sin(j4) - 0.054 * Math.Sin(j5) - 0.014 * Math.Sin(j6) - 0.008 * Math.Sin(j7);
+                w = 36.022 + 101.3747235 * d - 0.98 * Sin(j4) - 0.054 * Sin(j5) - 0.014 * Sin(j6) - 0.008 * Sin(j7);
             }
             else if (body_value == 503)
             {
-                a0 = 268.2 - 0.009 * t - 0.037 * Math.Sin(j4) + 0.431 * Math.Sin(j5) + 0.091 * Math.Sin(j6);
+                a0 = 268.2 - 0.009 * t - 0.037 * Sin(j4) + 0.431 * Sin(j5) + 0.091 * Sin(j6);
 
-                d0 = 64.57 + 0.003 * t - 0.016 * Math.Cos(j4) + 0.186 * Math.Cos(j5) + 0.039 * Math.Cos(j6);
+                d0 = 64.57 + 0.003 * t - 0.016 * Cos(j4) + 0.186 * Cos(j5) + 0.039 * Cos(j6);
 
-                w = 44.064 + 50.3176081 * d + 0.033 * Math.Sin(j4) - 0.389 * Math.Sin(j5) - 0.082 * Math.Sin(j6);
+                w = 44.064 + 50.3176081 * d + 0.033 * Sin(j4) - 0.389 * Sin(j5) - 0.082 * Sin(j6);
             }
             else if (body_value == 504)
             {
-                a0 = 268.72 - 0.009 * t - 0.068 * Math.Sin(j5) + 0.59 * Math.Sin(j6) + 0.01 * Math.Sin(j8);
+                a0 = 268.72 - 0.009 * t - 0.068 * Sin(j5) + 0.59 * Sin(j6) + 0.01 * Sin(j8);
 
-                d0 = 64.83 + 0.003 * t - 0.029 * Math.Cos(j5) + 0.254 * Math.Cos(j6) - 0.004 * Math.Cos(j8);
+                d0 = 64.83 + 0.003 * t - 0.029 * Cos(j5) + 0.254 * Cos(j6) - 0.004 * Cos(j8);
 
-                w = 259.51 + 21.5710715 * d + 0.061 * Math.Sin(j5) - 0.533 * Math.Sin(j6) - 0.009 * Math.Sin(j8);
+                w = 259.51 + 21.5710715 * d + 0.061 * Sin(j5) - 0.533 * Sin(j6) - 0.009 * Sin(j8);
             }
             else if (body_value == 505)
             {
-                a0 = 268.05 - 0.009 * t - 0.84 * Math.Sin(j1) + 0.01 * Math.Sin(2 * j1);
+                a0 = 268.05 - 0.009 * t - 0.84 * Sin(j1) + 0.01 * Sin(2 * j1);
 
-                d0 = 64.49 + 0.003 * t - 0.36 * Math.Cos(j1);
+                d0 = 64.49 + 0.003 * t - 0.36 * Cos(j1);
 
-                w = 231.67 + 722.631456 * d + 0.76 * Math.Sin(j1) - 0.01 * Math.Sin(2 * j1);
+                w = 231.67 + 722.631456 * d + 0.76 * Sin(j1) - 0.01 * Sin(2 * j1);
             }
             else if (body_value == 514)
             {
-                a0 = 268.05 - 0.009 * t - 2.11 * Math.Sin(j2) + 0.04 * Math.Sin(2 * j2);
+                a0 = 268.05 - 0.009 * t - 2.11 * Sin(j2) + 0.04 * Sin(2 * j2);
 
-                d0 = 64.49 + 0.003 * t - 0.91 * Math.Cos(j2) + 0.01 * Math.Cos(2 * j2);
+                d0 = 64.49 + 0.003 * t - 0.91 * Cos(j2) + 0.01 * Cos(2 * j2);
 
-                w = 8.56 + 533.70041 * d + 1.91 * Math.Sin(j2) - 0.04 * Math.Sin(2 * j2);
+                w = 8.56 + 533.70041 * d + 1.91 * Sin(j2) - 0.04 * Sin(2 * j2);
             }
             else if (body_value == 515)
             {
@@ -1269,11 +1269,11 @@ public unsafe partial class TestUtil
 
             if (body_value == 601)
             {
-                a0 = 40.66 - 0.036 * t + 13.56 * Math.Sin(s3);
+                a0 = 40.66 - 0.036 * t + 13.56 * Sin(s3);
 
-                d0 = 83.52 - 0.004 * t - 1.53 * Math.Cos(s3);
+                d0 = 83.52 - 0.004 * t - 1.53 * Cos(s3);
 
-                w = 333.46 + 381.994555 * d - 13.48 * Math.Sin(s3) - 44.85 * Math.Sin(s5);
+                w = 333.46 + 381.994555 * d - 13.48 * Sin(s3) - 44.85 * Sin(s5);
             }
             else if (body_value == 602)
             {
@@ -1283,11 +1283,11 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 603)
             {
-                a0 = 40.66 - 0.036 * t + 9.66 * Math.Sin(s4);
+                a0 = 40.66 - 0.036 * t + 9.66 * Sin(s4);
 
-                d0 = 83.52 - 0.004 * t - 1.09 * Math.Cos(s4);
+                d0 = 83.52 - 0.004 * t - 1.09 * Cos(s4);
 
-                w = 8.95 + 190.6979085 * d - 9.6 * Math.Sin(s4) + 2.23 * Math.Sin(s5);
+                w = 8.95 + 190.6979085 * d - 9.6 * Sin(s4) + 2.23 * Sin(s5);
             }
             else if (body_value == 604)
             {
@@ -1299,11 +1299,11 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 605)
             {
-                a0 = 40.38 - 0.036 * t + 3.1 * Math.Sin(s6);
+                a0 = 40.38 - 0.036 * t + 3.1 * Sin(s6);
 
-                d0 = 83.55 - 0.004 * t - 0.35 * Math.Cos(s6);
+                d0 = 83.55 - 0.004 * t - 0.35 * Cos(s6);
 
-                w = 235.16 + 79.6900478 * d - 3.08 * Math.Sin(s6);
+                w = 235.16 + 79.6900478 * d - 3.08 * Sin(s6);
             }
             else if (body_value == 606)
             {
@@ -1327,19 +1327,19 @@ public unsafe partial class TestUtil
             }
             else if (body_value == 610)
             {
-                a0 = 40.58 - 0.036 * t - 1.623 * Math.Sin(s2) + 0.023 * Math.Sin(2 * s2);
+                a0 = 40.58 - 0.036 * t - 1.623 * Sin(s2) + 0.023 * Sin(2 * s2);
 
-                d0 = 83.52 - 0.004 * t - 0.183 * Math.Cos(s2) + 0.001 * Math.Cos(2 * s2);
+                d0 = 83.52 - 0.004 * t - 0.183 * Cos(s2) + 0.001 * Cos(2 * s2);
 
-                w = 58.83 + 518.2359876 * d + 1.613 * Math.Sin(s2) - 0.023 * Math.Sin(2 * s2);
+                w = 58.83 + 518.2359876 * d + 1.613 * Sin(s2) - 0.023 * Sin(2 * s2);
             }
             else if (body_value == 611)
             {
-                a0 = 40.58 - 0.036 * t - 3.153 * Math.Sin(s1) + 0.086 * Math.Sin(2 * s1);
+                a0 = 40.58 - 0.036 * t - 3.153 * Sin(s1) + 0.086 * Sin(2 * s1);
 
-                d0 = 83.52 - 0.004 * t - 0.356 * Math.Cos(s1) + 0.005 * Math.Cos(2 * s1);
+                d0 = 83.52 - 0.004 * t - 0.356 * Cos(s1) + 0.005 * Cos(2 * s1);
 
-                w = 293.87 + 518.4907239 * d + 3.133 * Math.Sin(s1) - 0.086 * Math.Sin(2 * s1);
+                w = 293.87 + 518.4907239 * d + 3.133 * Sin(s1) - 0.086 * Sin(2 * s1);
             }
             else if (body_value == 612)
             {
@@ -1416,123 +1416,123 @@ public unsafe partial class TestUtil
 
             if (body_value == 701)
             {
-                a0 = 257.43 + 0.29 * Math.Sin(u13);
+                a0 = 257.43 + 0.29 * Sin(u13);
 
-                d0 = -15.1 + 0.28 * Math.Cos(u13);
+                d0 = -15.1 + 0.28 * Cos(u13);
 
-                w = 156.22 - 142.8356681 * d + 0.05 * Math.Sin(u12) + 0.08 * Math.Sin(u13);
+                w = 156.22 - 142.8356681 * d + 0.05 * Sin(u12) + 0.08 * Sin(u13);
             }
             else if (body_value == 702)
             {
-                a0 = 257.43 + 0.21 * Math.Sin(u14);
+                a0 = 257.43 + 0.21 * Sin(u14);
 
-                d0 = -15.1 + 0.2 * Math.Cos(u14);
+                d0 = -15.1 + 0.2 * Cos(u14);
 
-                w = 108.05 - 86.8688923 * d - 0.09 * Math.Sin(u12) + 0.06 * Math.Sin(u14);
+                w = 108.05 - 86.8688923 * d - 0.09 * Sin(u12) + 0.06 * Sin(u14);
             }
             else if (body_value == 703)
             {
-                a0 = 257.43 + 0.29 * Math.Sin(u15);
+                a0 = 257.43 + 0.29 * Sin(u15);
 
-                d0 = -15.1 + 0.28 * Math.Cos(u15);
+                d0 = -15.1 + 0.28 * Cos(u15);
 
-                w = 77.74 - 41.3514316 * d + 0.08 * Math.Sin(u15);
+                w = 77.74 - 41.3514316 * d + 0.08 * Sin(u15);
             }
             else if (body_value == 704)
             {
-                a0 = 257.43 + 0.16 * Math.Sin(u16);
+                a0 = 257.43 + 0.16 * Sin(u16);
 
-                d0 = -15.1 + 0.16 * Math.Cos(u16);
+                d0 = -15.1 + 0.16 * Cos(u16);
 
-                w = 6.77 - 26.7394932 * d + 0.04 * Math.Sin(u16);
+                w = 6.77 - 26.7394932 * d + 0.04 * Sin(u16);
             }
             else if (body_value == 705)
             {
-                a0 = 257.43 + 4.41 * Math.Sin(u11) - 0.04 * Math.Sin(2 * u11);
+                a0 = 257.43 + 4.41 * Sin(u11) - 0.04 * Sin(2 * u11);
 
-                d0 = -15.08 + 4.25 * Math.Cos(u11) - 0.02 * Math.Cos(2 * u11);
+                d0 = -15.08 + 4.25 * Cos(u11) - 0.02 * Cos(2 * u11);
 
-                w = 30.7 - 254.6906892 * d - 1.27 * Math.Sin(u12) + 0.15 * Math.Sin(2 * u12) + 1.15 * Math.Sin(u11) - 0.09 * Math.Sin(2 * u11);
+                w = 30.7 - 254.6906892 * d - 1.27 * Sin(u12) + 0.15 * Sin(2 * u12) + 1.15 * Sin(u11) - 0.09 * Sin(2 * u11);
             }
             else if (body_value == 706)
             {
-                a0 = 257.31 - 0.15 * Math.Sin(u1);
+                a0 = 257.31 - 0.15 * Sin(u1);
 
-                d0 = -15.18 + 0.14 * Math.Cos(u1);
+                d0 = -15.18 + 0.14 * Cos(u1);
 
-                w = 127.69 - 1074.520573 * d - 0.04 * Math.Sin(u1);
+                w = 127.69 - 1074.520573 * d - 0.04 * Sin(u1);
             }
             else if (body_value == 707)
             {
-                a0 = 257.31 - 0.09 * Math.Sin(u2);
+                a0 = 257.31 - 0.09 * Sin(u2);
 
-                d0 = -15.18 + 0.09 * Math.Cos(u2);
+                d0 = -15.18 + 0.09 * Cos(u2);
 
-                w = 130.35 - 956.406815 * d - 0.03 * Math.Sin(u2);
+                w = 130.35 - 956.406815 * d - 0.03 * Sin(u2);
             }
             else if (body_value == 708)
             {
-                a0 = 257.31 - 0.16 * Math.Sin(u3);
+                a0 = 257.31 - 0.16 * Sin(u3);
 
-                d0 = -15.18 + 0.16 * Math.Cos(u3);
+                d0 = -15.18 + 0.16 * Cos(u3);
 
-                w = 105.46 - 828.391476 * d - 0.04 * Math.Sin(u3);
+                w = 105.46 - 828.391476 * d - 0.04 * Sin(u3);
             }
             else if (body_value == 709)
             {
-                a0 = 257.31 - 0.04 * Math.Sin(u4);
+                a0 = 257.31 - 0.04 * Sin(u4);
 
-                d0 = -15.18 + 0.04 * Math.Cos(u4);
+                d0 = -15.18 + 0.04 * Cos(u4);
 
-                w = 59.16 - 776.581632 * d - 0.01 * Math.Sin(u4);
+                w = 59.16 - 776.581632 * d - 0.01 * Sin(u4);
             }
             else if (body_value == 710)
             {
-                a0 = 257.31 - 0.17 * Math.Sin(u5);
+                a0 = 257.31 - 0.17 * Sin(u5);
 
-                d0 = -15.18 + 0.16 * Math.Cos(u5);
+                d0 = -15.18 + 0.16 * Cos(u5);
 
-                w = 95.08 - 760.053169 * d - 0.04 * Math.Sin(u5);
+                w = 95.08 - 760.053169 * d - 0.04 * Sin(u5);
             }
             else if (body_value == 711)
             {
-                a0 = 257.31 - 0.06 * Math.Sin(u6);
+                a0 = 257.31 - 0.06 * Sin(u6);
 
-                d0 = -15.18 + 0.06 * Math.Cos(u6);
+                d0 = -15.18 + 0.06 * Cos(u6);
 
-                w = 302.56 - 730.125366 * d - 0.02 * Math.Sin(u6);
+                w = 302.56 - 730.125366 * d - 0.02 * Sin(u6);
             }
             else if (body_value == 712)
             {
-                a0 = 257.31 - 0.09 * Math.Sin(u7);
+                a0 = 257.31 - 0.09 * Sin(u7);
 
-                d0 = -15.18 + 0.09 * Math.Cos(u7);
+                d0 = -15.18 + 0.09 * Cos(u7);
 
-                w = 25.03 - 701.486587 * d - 0.02 * Math.Sin(u7);
+                w = 25.03 - 701.486587 * d - 0.02 * Sin(u7);
             }
             else if (body_value == 713)
             {
-                a0 = 257.31 - 0.29 * Math.Sin(u8);
+                a0 = 257.31 - 0.29 * Sin(u8);
 
-                d0 = -15.18 + 0.28 * Math.Cos(u8);
+                d0 = -15.18 + 0.28 * Cos(u8);
 
-                w = 314.9 - 644.631126 * d - 0.08 * Math.Sin(u8);
+                w = 314.9 - 644.631126 * d - 0.08 * Sin(u8);
             }
             else if (body_value == 714)
             {
-                a0 = 257.31 - 0.03 * Math.Sin(u9);
+                a0 = 257.31 - 0.03 * Sin(u9);
 
-                d0 = -15.18 + 0.03 * Math.Cos(u9);
+                d0 = -15.18 + 0.03 * Cos(u9);
 
-                w = 297.46 - 577.362817 * d - 0.01 * Math.Sin(u9);
+                w = 297.46 - 577.362817 * d - 0.01 * Sin(u9);
             }
             else if (body_value == 715)
             {
-                a0 = 257.31 - 0.33 * Math.Sin(u10);
+                a0 = 257.31 - 0.33 * Sin(u10);
 
-                d0 = -15.18 + 0.31 * Math.Cos(u10);
+                d0 = -15.18 + 0.31 * Cos(u10);
 
-                w = 91.24 - 472.545069 * d - 0.09 * Math.Sin(u10);
+                w = 91.24 - 472.545069 * d - 0.09 * Sin(u10);
             }
             else
             {
@@ -1557,59 +1557,59 @@ public unsafe partial class TestUtil
 
             if (body_value == 801)
             {
-                a0 = 299.36 - 32.35 * Math.Sin(n7) - 6.28 * Math.Sin(2 * n7) - 2.08 * Math.Sin(3 * n7) - 0.74 * Math.Sin(4 * n7) - 0.28 * Math.Sin(5 * n7) - 0.11 * Math.Sin(6 * n7) - 0.07 * Math.Sin(7 * n7) - 0.02 * Math.Sin(8 * n7) - 0.01 * Math.Sin(9 * n7);
+                a0 = 299.36 - 32.35 * Sin(n7) - 6.28 * Sin(2 * n7) - 2.08 * Sin(3 * n7) - 0.74 * Sin(4 * n7) - 0.28 * Sin(5 * n7) - 0.11 * Sin(6 * n7) - 0.07 * Sin(7 * n7) - 0.02 * Sin(8 * n7) - 0.01 * Sin(9 * n7);
 
-                d0 = 41.17 + 22.55 * Math.Cos(n7) + 2.1 * Math.Cos(2 * n7) + 0.55 * Math.Cos(3 * n7) + 0.16 * Math.Cos(4 * n7) + 0.05 * Math.Cos(5 * n7) + 0.02 * Math.Cos(6 * n7) + 0.01 * Math.Cos(7 * n7);
+                d0 = 41.17 + 22.55 * Cos(n7) + 2.1 * Cos(2 * n7) + 0.55 * Cos(3 * n7) + 0.16 * Cos(4 * n7) + 0.05 * Cos(5 * n7) + 0.02 * Cos(6 * n7) + 0.01 * Cos(7 * n7);
 
-                w = 296.53 - 61.2572637 * d + 22.25 * Math.Sin(n7) + 6.73 * Math.Sin(2 * n7) + 2.05 * Math.Sin(3 * n7) + 0.74 * Math.Sin(4 * n7) + 0.28 * Math.Sin(5 * n7) + 0.11 * Math.Sin(6 * n7) + 0.05 * Math.Sin(7 * n7) + 0.02 * Math.Sin(8 * n7) + 0.01 * Math.Sin(9 * n7);
+                w = 296.53 - 61.2572637 * d + 22.25 * Sin(n7) + 6.73 * Sin(2 * n7) + 2.05 * Sin(3 * n7) + 0.74 * Sin(4 * n7) + 0.28 * Sin(5 * n7) + 0.11 * Sin(6 * n7) + 0.05 * Sin(7 * n7) + 0.02 * Sin(8 * n7) + 0.01 * Sin(9 * n7);
             }
             else if (body_value == 803)
             {
-                a0 = 299.36 + 0.7 * Math.Sin(n) - 6.49 * Math.Sin(n1) + 0.25 * Math.Sin(2 * n1);
+                a0 = 299.36 + 0.7 * Sin(n) - 6.49 * Sin(n1) + 0.25 * Sin(2 * n1);
 
-                d0 = 43.36 - 0.51 * Math.Cos(n) - 4.75 * Math.Cos(n1) + 0.09 * Math.Cos(2 * n1);
+                d0 = 43.36 - 0.51 * Cos(n) - 4.75 * Cos(n1) + 0.09 * Cos(2 * n1);
 
-                w = 254.06 + 1222.8441209 * d - 0.48 * Math.Sin(n) + 4.4 * Math.Sin(n1) - 0.27 * Math.Sin(2 * n1);
+                w = 254.06 + 1222.8441209 * d - 0.48 * Sin(n) + 4.4 * Sin(n1) - 0.27 * Sin(2 * n1);
             }
             else if (body_value == 804)
             {
-                a0 = 299.36 + 0.7 * Math.Sin(n) - 0.28 * Math.Sin(n2);
+                a0 = 299.36 + 0.7 * Sin(n) - 0.28 * Sin(n2);
 
-                d0 = 43.45 - 0.51 * Math.Cos(n) - 0.21 * Math.Cos(n2);
+                d0 = 43.45 - 0.51 * Cos(n) - 0.21 * Cos(n2);
 
-                w = 102.06 + 1155.7555612 * d - 0.48 * Math.Sin(n) + 0.19 * Math.Sin(n2);
+                w = 102.06 + 1155.7555612 * d - 0.48 * Sin(n) + 0.19 * Sin(n2);
             }
             else if (body_value == 805)
             {
-                a0 = 299.36 + 0.7 * Math.Sin(n) - 0.09 * Math.Sin(n3);
+                a0 = 299.36 + 0.7 * Sin(n) - 0.09 * Sin(n3);
 
-                d0 = 43.45 - 0.51 * Math.Cos(n) - 0.07 * Math.Cos(n3);
+                d0 = 43.45 - 0.51 * Cos(n) - 0.07 * Cos(n3);
 
-                w = 306.51 + 1075.7341562 * d - 0.49 * Math.Sin(n) + 0.06 * Math.Sin(n3);
+                w = 306.51 + 1075.7341562 * d - 0.49 * Sin(n) + 0.06 * Sin(n3);
             }
             else if (body_value == 806)
             {
-                a0 = 299.36 + 0.7 * Math.Sin(n) - 0.07 * Math.Sin(n4);
+                a0 = 299.36 + 0.7 * Sin(n) - 0.07 * Sin(n4);
 
-                d0 = 43.43 - 0.51 * Math.Cos(n) - 0.05 * Math.Cos(n4);
+                d0 = 43.43 - 0.51 * Cos(n) - 0.05 * Cos(n4);
 
-                w = 258.09 + 839.6597686 * d - 0.48 * Math.Sin(n) + 0.05 * Math.Sin(n4);
+                w = 258.09 + 839.6597686 * d - 0.48 * Sin(n) + 0.05 * Sin(n4);
             }
             else if (body_value == 807)
             {
-                a0 = 299.36 + 0.7 * Math.Sin(n) - 0.27 * Math.Sin(n5);
+                a0 = 299.36 + 0.7 * Sin(n) - 0.27 * Sin(n5);
 
-                d0 = 43.41 - 0.51 * Math.Cos(n) - 0.2 * Math.Cos(n5);
+                d0 = 43.41 - 0.51 * Cos(n) - 0.2 * Cos(n5);
 
-                w = 179.41 + 649.053447 * d - 0.48 * Math.Sin(n) + 0.19 * Math.Sin(n5);
+                w = 179.41 + 649.053447 * d - 0.48 * Sin(n) + 0.19 * Sin(n5);
             }
             else if (body_value == 808)
             {
-                a0 = 299.27 + 0.7 * Math.Sin(n) - 0.05 * Math.Sin(n6);
+                a0 = 299.27 + 0.7 * Sin(n) - 0.05 * Sin(n6);
 
-                d0 = 42.91 - 0.51 * Math.Cos(n) - 0.04 * Math.Cos(n6);
+                d0 = 42.91 - 0.51 * Cos(n) - 0.04 * Cos(n6);
 
-                w = 93.38 + 320.7654228 * d - 0.48 * Math.Sin(n) + 0.04 * Math.Sin(n6);
+                w = 93.38 + 320.7654228 * d - 0.48 * Sin(n) + 0.04 * Sin(n6);
             }
             else
             {

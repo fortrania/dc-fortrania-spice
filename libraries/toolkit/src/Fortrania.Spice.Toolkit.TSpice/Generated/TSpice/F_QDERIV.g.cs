@@ -218,8 +218,8 @@ public unsafe partial class TSpiceMain
         n = 1;
         delta = 1E-06;
 
-        f0[0] = Math.Sin(-delta);
-        f2[0] = Math.Sin(delta);
+        f0[0] = Sin(-delta);
+        f2[0] = Sin(delta);
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
@@ -238,14 +238,14 @@ public unsafe partial class TSpiceMain
         x0 = _SpiceLib.PI() / 4;
         delta = x0 * scale;
 
-        f0[0] = Math.Sin(x0 - delta);
-        f2[0] = Math.Sin(x0 + delta);
+        f0[0] = Sin(x0 - delta);
+        f2[0] = Sin(x0 + delta);
 
         _SpiceLib.QDERIV(&n, f0, f2, &delta, dfdt);
 
         _TestUtil._CHCKXC_core(Arg(&__i1, 0), __text + 1072 /* " " */, 1, ok);
 
-        xd[0] = Math.Cos(x0);
+        xd[0] = Cos(x0);
 
         _TestUtil._CHCKSD_core(__text + 298072 /* "d(sin(x))/dt at x = pi/4" */, 24, &dfdt[0], __text + 3432 /* "~" */, 1, &xd[0], Arg(&__d1, dm11), ok);
 
@@ -276,8 +276,8 @@ public unsafe partial class TSpiceMain
         n = 2;
         delta = 1E-06;
 
-        f0[0] = Math.Sin(-delta);
-        f2[0] = Math.Sin(delta);
+        f0[0] = Sin(-delta);
+        f2[0] = Sin(delta);
 
         f0[1] = Math.Pow((2.0 - delta), 2.0);
         f2[1] = Math.Pow((2.0 + delta), 2.0);

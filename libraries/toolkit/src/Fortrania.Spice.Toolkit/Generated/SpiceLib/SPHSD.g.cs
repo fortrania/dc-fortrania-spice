@@ -305,9 +305,9 @@ public unsafe partial class SpiceLib
         // round-off error doesn't take it out of the domain of arc
         // cosine...
         //
-        sl1sl2 = Math.Sin(lat1_value) * Math.Sin(lat2_value);
+        sl1sl2 = Sin(lat1_value) * Sin(lat2_value);
 
-        cosang = Math.Cos(*lon1 - *lon2) * (Math.Cos(lat1_value - lat2_value) - sl1sl2) + sl1sl2;
+        cosang = Cos(*lon1 - *lon2) * (Cos(lat1_value - lat2_value) - sl1sl2) + sl1sl2;
 
         sphsd = *radius * Math.Acos(BRCKTD(&cosang, Arg(&__d1, -1.0), Arg(&__d2, 1.0)));
 

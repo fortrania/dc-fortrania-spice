@@ -1065,7 +1065,7 @@ public unsafe partial class SpiceLib
             // from input elements
             //
             a1_value = Math.Pow((xke_value / xno_value), tothrd);
-            cosio_value = Math.Cos(xincl_value);
+            cosio_value = Cos(xincl_value);
             theta2_value = cosio_value * cosio_value;
             x3thm1_value = 3.0 * theta2_value - one;
             betao2_value = one - eo_value * eo_value;
@@ -1113,11 +1113,11 @@ public unsafe partial class SpiceLib
             c2_value = coef1_value * xnodp_value * (aodp_value * (one + 1.5 * etasq_value + eeta_value * (4.0 + etasq_value)) + 0.75 * ck2_value * tsi_value / psisq_value * x3thm1_value * (8.0 + 3.0 * etasq_value * (8.0 + etasq_value)));
 
             c1_value = bstar_value * c2_value;
-            sinio_value = Math.Sin(xincl_value);
+            sinio_value = Sin(xincl_value);
             a3ovk2_value = -(xj3_value / ck2_value * Pow(ae_value, 3));
             x1mth2_value = one - theta2_value;
 
-            c4_value = 2.0 * xnodp_value * coef1_value * aodp_value * betao2_value * (eta_value * (2.0 + 0.5 * etasq_value) + eo_value * (0.5 + 2.0 * etasq_value) - 2.0 * ck2_value * tsi_value / (aodp_value * psisq_value) * (-(3.0 * x3thm1_value * (one - 2.0 * eeta_value + etasq_value * (1.5 - 0.5 * eeta_value))) + 0.75 * x1mth2_value * (2.0 * etasq_value - eeta_value * (one + etasq_value)) * Math.Cos(2.0 * omegao_value)));
+            c4_value = 2.0 * xnodp_value * coef1_value * aodp_value * betao2_value * (eta_value * (2.0 + 0.5 * etasq_value) + eo_value * (0.5 + 2.0 * etasq_value) - 2.0 * ck2_value * tsi_value / (aodp_value * psisq_value) * (-(3.0 * x3thm1_value * (one - 2.0 * eeta_value + etasq_value * (1.5 - 0.5 * eeta_value))) + 0.75 * x1mth2_value * (2.0 * etasq_value - eeta_value * (one + etasq_value)) * Cos(2.0 * omegao_value)));
 
             temp1_value = 3.0 * ck2_value * pinvsq_value * xnodp_value;
             temp2_value = temp1_value * ck2_value * pinvsq_value;
@@ -1200,12 +1200,12 @@ public unsafe partial class SpiceLib
         //
         // Long period periodics
         //
-        axn_value = e_value * Math.Cos(omgadf_value);
+        axn_value = e_value * Cos(omgadf_value);
         temp_value = one / (a_value * (one - e_value * e_value));
         xll_value = temp_value * xlcof_value * axn_value;
         aynl_value = temp_value * aycof_value;
         xlt_value = xl_value + xll_value;
-        ayn_value = e_value * Math.Sin(omgadf_value) + aynl_value;
+        ayn_value = e_value * Sin(omgadf_value) + aynl_value;
 
         //
         // Solve Kepler's equation
@@ -1242,8 +1242,8 @@ public unsafe partial class SpiceLib
         while (cont_value != 0)
         {
             temp2_value = epw_value;
-            sinepw_value = Math.Sin(temp2_value);
-            cosepw_value = Math.Cos(temp2_value);
+            sinepw_value = Sin(temp2_value);
+            cosepw_value = Cos(temp2_value);
             temp3_value = axn_value * sinepw_value;
             temp4_value = ayn_value * cosepw_value;
             temp5_value = axn_value * cosepw_value;
@@ -1324,8 +1324,8 @@ public unsafe partial class SpiceLib
         // N = (           cos(xnodek), sin(xnodek)          , 0          )
         //
 
-        *sinuk = Math.Sin(uk_value);
-        *cosuk = Math.Cos(uk_value);
+        *sinuk = Sin(uk_value);
+        *cosuk = Cos(uk_value);
 
         //
         // Use LATREC to generate M and N.  M is a latitude to rectangle

@@ -225,12 +225,12 @@ public unsafe partial class TSpiceMain
         gm = 398600.44770326116;
 
         tp[0] = 0.0;
-        tp[1] = Math.Cos(_SpiceLib.PI() / 6.0);
-        tp[2] = Math.Sin(_SpiceLib.PI() / 6.0);
+        tp[1] = Cos(_SpiceLib.PI() / 6.0);
+        tp[2] = Sin(_SpiceLib.PI() / 6.0);
 
         pa[0] = 0.0;
-        pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
-        pa[2] = -Math.Cos(_SpiceLib.PI() / 6.0);
+        pa[1] = Sin(_SpiceLib.PI() / 6.0);
+        pa[2] = -Cos(_SpiceLib.PI() / 6.0);
 
         pv[0] = 0.0;
         pv[1] = 0.0;
@@ -306,8 +306,8 @@ public unsafe partial class TSpiceMain
         // Set the trajectory pole to 45 degree inclination
         //
         tp[0] = 0.0;
-        tp[1] = Math.Cos(_SpiceLib.PI() / 6.0);
-        tp[2] = Math.Sin(_SpiceLib.PI() / 6.0);
+        tp[1] = Cos(_SpiceLib.PI() / 6.0);
+        tp[2] = Sin(_SpiceLib.PI() / 6.0);
 
         //
         // Only a zero periapsis vector yields an exception.  We
@@ -325,8 +325,8 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357488 /* "SPICE(BADVECTOR)" */, 16, ok);
 
         pa[0] = 0.0;
-        pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
-        pa[2] = -Math.Cos(_SpiceLib.PI() / 6.0);
+        pa[1] = Sin(_SpiceLib.PI() / 6.0);
+        pa[2] = -Cos(_SpiceLib.PI() / 6.0);
 
         //
         // Only a zero central body pole vector can yield an exception.
@@ -373,8 +373,8 @@ public unsafe partial class TSpiceMain
         _TestUtil._CHCKXC_core(Arg(&__i1, 1), __text + 357624 /* "SPICE(BADINITSTATE)" */, 19, ok);
 
         pa[0] = 0.0;
-        pa[1] = Math.Sin(_SpiceLib.PI() / 6.0);
-        pa[2] = -Math.Cos(_SpiceLib.PI() / 6.0);
+        pa[1] = Sin(_SpiceLib.PI() / 6.0);
+        pa[2] = -Cos(_SpiceLib.PI() / 6.0);
 
         _TestUtil.TCASE(__text + 359376 /* "Segment Identifier too long" */, 27);
 

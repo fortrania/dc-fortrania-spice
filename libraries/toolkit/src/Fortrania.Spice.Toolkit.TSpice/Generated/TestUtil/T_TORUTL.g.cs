@@ -355,8 +355,8 @@ public unsafe partial class TestUtil
 
         theta = t_value * _SpiceLib.TWOPI();
 
-        c = savr_value * Math.Cos(theta);
-        s = savr_value * Math.Sin(theta);
+        c = savr_value * Cos(theta);
+        s = savr_value * Sin(theta);
 
         _SpiceLib.VLCOM3(&c, savx, &s, savy, Arg(&__d1, 1.0), savctr, curve);
         _SpiceLib.VLCOM(Arg(&__d1, -s), savx, &c, savy, deriv);
