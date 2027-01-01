@@ -4,9 +4,9 @@
     "net10.0": {
       "Fortrania": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.341, )",
-        "resolved": "0.1.0-ci.341",
-        "contentHash": "vq3QAPWalTMCjwkeSYCxjso5fgOr41w41TJXgGLqKSvLWPSFx3FzOlhjH7kvq09JmpU6e7xFMpVEhnyMnEBwGg=="
+        "requested": "[0.1.0-ci.342, )",
+        "resolved": "0.1.0-ci.342",
+        "contentHash": "v9b96crBgn/ocZOOO9Zt48iEP+mljB19AKTBMpy+9LcUT7u9qmZ4MDbPZTes9AJ2c32ZvfAJDGrbTTyiRlWL9w=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
