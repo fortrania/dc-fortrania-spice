@@ -11,6 +11,19 @@
 # ZZPLATFM, as the translation does, so that the text kernels it writes are
 # read back.
 #
+# The native build does not take the sine and the cosine in double precision
+# from the system's mathematical library: the translation's are rounded
+# correctly, the same on every system, and no system's library rounds every
+# one so. It is linked with the functions the runtime's are ported from, the
+# CORE-MATH project's, built from their C by the C compiler that comes with
+# the reference compiler, under the names the program calls. Their source is
+# fetched as it was at one commit, from where its authors publish it, into
+# cache/parity/core-math, and is kept nowhere else: it is theirs, under the
+# MIT licence, and nothing of it is copied into this repository by this.
+# Where CORE_MATH names a clone of it that the machine has already, the
+# commit's files are taken from the clone, and what the clone has checked
+# out is neither read nor changed.
+#
 # Without gfortran on the path, or without the toolkit's sources, as on a
 # pipeline's runner, the translation is compared with the native outputs
 # kept beside this script, reference/<system>-<processor>/gfortran-<level>.txt,
@@ -35,6 +48,12 @@ WINDOWS="$ROOT/cache/N0067/PC_Windows_64bit/src"
 OUT="$ROOT/cache/parity"
 PROGRAM="$ROOT/tools/translation/src/Fortrania.Spice.Parity"
 TRANSLATED="$PROGRAM/bin/Release/net10.0/Fortrania.Spice.Parity.dll"
+
+# The commit of the CORE-MATH project the functions are taken at: the one
+# the runtime's are ported from.
+ROUNDED_COMMIT=441f0ee772d5643ff21b223ebdaf320505302694
+ROUNDED_ORIGIN=https://gitlab.inria.fr/core-math/core-math.git
+ROUNDED="$OUT/core-math"
 
 keep=0
 case "${1:-}" in
@@ -89,6 +108,48 @@ options_at() {
     esac
 }
 
+# Fetches the source of the functions that are rounded correctly, once: 0
+# when it is there, 1 when there is no git to fetch it with.
+fetch_rounded() {
+    [ "$(cat "$ROUNDED/commit.txt" 2> /dev/null)" = "$ROUNDED_COMMIT" ] && return 0
+    command -v git > /dev/null 2>&1 || return 1
+
+    echo "Fetching the functions that are rounded correctly, once."
+    rm -rf "$ROUNDED"
+    mkdir -p "$ROUNDED"
+    if [ -n "${CORE_MATH:-}" ]; then
+        git -C "$CORE_MATH" cat-file -e "$ROUNDED_COMMIT^{commit}" 2> /dev/null \
+            || git -C "$CORE_MATH" fetch --quiet "$ROUNDED_ORIGIN" \
+            || fail "The commit of the functions was not fetched into the clone CORE_MATH names."
+        git -C "$CORE_MATH" archive "$ROUNDED_COMMIT" src/generic/support src/binary64/sin src/binary64/cos src/binary64/sincos \
+            | tar -x -C "$ROUNDED" || fail "The functions were not taken from the clone CORE_MATH names."
+    else
+        # The one commit where the host gives it alone, the whole history
+        # where it does not.
+        git init --quiet "$ROUNDED"
+        git -C "$ROUNDED" fetch --quiet --depth 1 "$ROUNDED_ORIGIN" "$ROUNDED_COMMIT" 2> /dev/null \
+            || git -C "$ROUNDED" fetch --quiet "$ROUNDED_ORIGIN" \
+            || fail "The functions were not fetched."
+        git -C "$ROUNDED" -c advice.detachedHead=false checkout --quiet "$ROUNDED_COMMIT" || fail "The functions were not fetched."
+    fi
+    printf '%s' "$ROUNDED_COMMIT" > "$ROUNDED/commit.txt"
+}
+
+# Builds the functions that are rounded correctly into one folder, each
+# under the name a program built by the reference compiler calls: the sine,
+# the cosine, and the two at once, which the compiler calls at -O2 where a
+# program takes both of one angle. Built for the processor it runs on, as
+# their authors build them; what they give is the same on every processor.
+build_rounded() {
+    folder=$1
+    for name in sin cos sincos; do
+        "${CC:-gcc}" -m64 -c -O3 -march=native -fno-builtin "-Dcr_$name=$name" \
+            -I "$ROUNDED/src/generic/support" -I "$ROUNDED/src/binary64/$name" \
+            "$ROUNDED/src/binary64/$name/$name.c" -o "$folder/rounded-$name.o" \
+            || fail "The C compiler failed on the function $name."
+    done
+}
+
 # Builds the toolkit's libraries and the program natively at one level of
 # optimization, and runs the program, where that is not done already: 0 when
 # there is an output, 1 when there is none and no gfortran or no sources to
@@ -98,9 +159,11 @@ build_native() {
     level=$1
     folder="$OUT/native-$level"
     level_options="$(options_at "$level")"
-    [ -f "$folder/out.txt" ] && [ "$(cat "$folder/options.txt" 2> /dev/null)" = "$level_options" ] && return 0
+    [ -f "$folder/out.txt" ] && [ "$(cat "$folder/options.txt" 2> /dev/null)" = "$level_options" ] \
+        && [ "$(cat "$folder/functions.txt" 2> /dev/null)" = "$ROUNDED_COMMIT" ] && return 0
     command -v gfortran > /dev/null 2>&1 || return 1
     [ -d "$SOURCES/spicelib" ] || return 1
+    fetch_rounded || return 1
 
     echo "Building natively at -$level, once."
     options="-m64 -c -std=legacy -w $level_options"
@@ -125,14 +188,21 @@ build_native() {
         ( cd "$folder/$lib" && rm -f "../$lib.a" && ar crs "../$lib.a" ./*.o ) || fail "ar failed on $lib at -$level."
     done
 
+    # The functions' objects are named before the libraries, so that the
+    # program is linked with them and the system's library is not looked in
+    # for those three names.
+    build_rounded "$folder"
     gfortran -m64 -std=legacy -w $level_options -x f77 -c "$PROGRAM/fortran/parity.pgm" -o "$folder/parity.o" \
-        && gfortran -m64 -static -o "$folder/parity" "$folder/parity.o" "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
+        && gfortran -m64 -static -o "$folder/parity" "$folder/parity.o" \
+            "$folder/rounded-sin.o" "$folder/rounded-cos.o" "$folder/rounded-sincos.o" \
+            "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
         || fail "The program did not build at -$level."
     ( cd "$folder" && ./parity > out.partial && mv out.partial out.txt ) || fail "The program failed at -$level."
 
     # What made it, for the first lines of an output that is kept.
     printf '%s, %s' "$(gfortran -dumpfullversion)" "$(gfortran -dumpmachine)" > "$folder/compiler.txt"
     printf '%s' "$level_options" > "$folder/options.txt"
+    printf '%s' "$ROUNDED_COMMIT" > "$folder/functions.txt"
 }
 
 # An output as its lines alone: without the lines that say what made a kept
@@ -170,6 +240,7 @@ keep_output() {
         printf '# Toolkit:  N%04d\n' "$toolkit"
         echo "# Compiler: GNU Fortran $(cat "$folder/compiler.txt")"
         echo "# Options:  -m64 -std=legacy $(cat "$folder/options.txt")"
+        echo "# Sine and cosine: CORE-MATH, commit $(cat "$folder/functions.txt")"
         echo "# System:   $system-$processor"
         tr -d '\r' < "$folder/out.txt"
     } > "$REFERENCE/gfortran-$level.txt"
@@ -195,7 +266,7 @@ for level in O0 O2; do
             echo "-$level: the output kept in reference/$system-$processor is not what this machine's build prints; --keep writes it again."
         fi
     elif [ "$keep" = 1 ]; then
-        fail "--keep needs gfortran on the path and the toolkit's sources in cache/N0067, which a build of libraries/toolkit with -p:FortraniaTranslate=always downloads; or a native build already made."
+        fail "--keep needs gfortran and git on the path and the toolkit's sources in cache/N0067, which a build of libraries/toolkit with -p:FortraniaTranslate=always downloads; or a native build already made."
     elif [ -f "$kept" ]; then
         if same_lines "$kept" "$OUT/translated/out.txt"; then
             echo "-$level: the same as the kept output, $(wc -l < "$OUT/translated/out.txt" | tr -d ' ') values"
