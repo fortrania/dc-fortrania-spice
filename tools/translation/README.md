@@ -176,6 +176,12 @@ for byte. At `-O2` the compiler is told `-ffp-contract=off`,
 `-fno-tree-vectorize` and `-finline-matmul-limit=2147483647`, without which
 its output depends on the processor and the system it targets: `DESIGN.md`,
 *The translation is checked against the reference compiler's build*.
+The native build is linked with the CORE-MATH project's sine and cosine
+in place of the system's, since the translation's are the runtime's
+port of them, rounded correctly. The script fetches their source at one
+commit into `cache/parity/core-math` and builds it with the C compiler
+beside gfortran, `gcc` or the one `CC` names; where `CORE_MATH` names a
+clone the machine has already, the commit's files are taken from it.
 The program says strict arithmetic in its project, as the runtime's own
 comparisons do, so that its output is the textbook's whatever the
 runtime's default arithmetic. From the repository root:
@@ -190,12 +196,13 @@ is removed. The native build takes the toolkit's sources from
 `cache/N0067`, as the translation does, and on Windows Windows' copy of
 `ZZPLATFM`, so that the text kernels it writes are read back.
 
-A machine without gfortran, or without the toolkit's sources, compares
-with the native outputs that are kept,
+A machine without gfortran or git, or without the toolkit's sources,
+compares with the native outputs that are kept,
 `reference/<system>-<processor>/gfortran-<level>.txt` beside the script:
 `reference/windows-x64/gfortran-O2.txt` for one. Each begins with lines
 that say what made it, the toolkit, the compiler and its target, the
-options and the system, and is written by the script and never by hand:
+options, the commit of the sine and the cosine, and the system, and is
+written by the script and never by hand:
 
     sh tools/translation/src/Fortrania.Spice.Parity/parity.sh --keep
 
