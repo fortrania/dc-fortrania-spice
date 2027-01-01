@@ -2,6 +2,12 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "Dracocephalum.Numerics": {
+        "type": "Direct",
+        "requested": "[0.1.0-ci.30, )",
+        "resolved": "0.1.0-ci.30",
+        "contentHash": "HHyqi95q7PeGDppO73GoRcJwu6FlqJxj+ADY24GBNcCcpof4c1paGz1hSsCSvrH8ugCNNNacmeEBugh2KXxNEw=="
+      },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
         "requested": "[5.6.0, )",
@@ -13,11 +19,6 @@
         "requested": "[1.3.180, )",
         "resolved": "1.3.180",
         "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
-      },
-      "Dracocephalum.Numerics": {
-        "type": "Transitive",
-        "resolved": "0.1.0-ci.28",
-        "contentHash": "sYktCVuxMwtyyVYz+Bo5nEFn6v3wEqld3YahMqH96lEgPpyNwk1+IwW9lDcF5oI3g+7FZS+BWNpxgT08HFOoWQ=="
       },
       "fortrania.spice.toolkit": {
         "type": "Project",
