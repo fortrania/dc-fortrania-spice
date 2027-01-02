@@ -58,7 +58,16 @@ fail() {
 }
 
 [ -x /usr/bin/time ] || fail "GNU time is not at /usr/bin/time."
-command -v gfortran > /dev/null 2>&1 || fail "gfortran is not on the path."
+# PROBE: the compiler the native build is made by, gfortran unless
+# RACE_COMPILER names another command, and the kind it is of.
+FC=${RACE_COMPILER:-gfortran}
+case "$FC" in
+    *gfortran*) KIND=gfortran ;;
+    *flang*) KIND=flang ;;
+    *ifx*) KIND=ifx ;;
+    *) fail "The compiler $FC is of no kind known here." ;;
+esac
+command -v "$FC" > /dev/null 2>&1 || fail "$FC is not on the path."
 command -v perl > /dev/null 2>&1 || fail "perl is not on the path."
 [ -d "$SOURCES/tspice" ] || fail "The toolkit's sources are not in cache/N0067."
 [ -f "$RUNNER" ] || fail "The test runner is not built: dotnet build $PROGRAM -c Release."
@@ -70,13 +79,16 @@ build_native() {
     [ -x "$folder/test-program" ] && return 0
 
     echo "Building natively at -$level, once." >&2
-    options="-m64 -c -std=legacy -w -$(echo "$level" | sed 's/+/ -/g')"
+    case "$KIND" in
+        gfortran) options="-m64 -c -std=legacy -w -$(echo "$level" | sed 's/+/ -/g')" ;;
+        *) options="-c -w -$(echo "$level" | sed 's/+/ -/g')" ;;
+    esac
     rm -rf "$folder"
     mkdir -p "$folder"
     for lib in spicelib support testutil tspice; do
         mkdir -p "$folder/$lib"
-        ( cd "$folder/$lib" && ls "$SOURCES/$lib"/*.f | xargs -P 8 -n 20 gfortran $options -I"$SOURCES/$lib" ) \
-            || fail "gfortran failed on $lib at -$level."
+        ( cd "$folder/$lib" && ls "$SOURCES/$lib"/*.f | xargs -P 8 -n 20 "$FC" $options -I"$SOURCES/$lib" ) \
+            || fail "$FC failed on $lib at -$level."
     done
 
     # From inside each folder, so that the command line holds names and not
@@ -85,8 +97,15 @@ build_native() {
         ( cd "$folder/$lib" && ar crs "../$lib.a" ./*.o ) || fail "ar failed on $lib at -$level."
     done
 
-    gfortran $options -x f77 -I"$SOURCES/tspice" "$SOURCES/tspice/tspice.pgm" -o "$folder/main.o" \
-        && gfortran -m64 -static -o "$folder/test-program" "$folder/main.o" "$folder/tspice.a" "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
+    # The main program under a name every compiler reads as fixed form.
+    cp "$SOURCES/tspice/tspice.pgm" "$folder/main.f"
+    case "$KIND" in
+        gfortran) link="-m64 -static" ;;
+        ifx) link="-static-intel" ;;
+        *) link="" ;;
+    esac
+    "$FC" $options -I"$SOURCES/tspice" "$folder/main.f" -o "$folder/main.o" \
+        && "$FC" $link -o "$folder/test-program" "$folder/main.o" "$folder/tspice.a" "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
         || fail "The test program did not build at -$level."
 }
 

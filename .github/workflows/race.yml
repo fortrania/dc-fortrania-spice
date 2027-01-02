@@ -17,6 +17,10 @@ on:
         description: The levels of optimization the native build is made at, with blanks between; more options after a level behind plus signs, as O3+march=native
         type: string
         default: 'O2'
+      compiler:
+        description: 'PROBE: the compiler of the native build: gfortran, flang or ifx'
+        type: string
+        default: 'gfortran'
       buffer:
         description: The bytes of the buffer the translation's files are given in a run of its own, 0 for none, beside the one with the runtime's own; empty for no such run
         type: string
@@ -62,6 +66,37 @@ jobs:
         run: |
           command -v gfortran > /dev/null 2>&1 && [ -x /usr/bin/time ] || { sudo apt-get update && sudo apt-get install -y gfortran time; }
           gfortran --version | head -n 1
+      - name: 'PROBE: find another compiler'
+        if: inputs.compiler != 'gfortran'
+        env:
+          COMPILER: ${{ inputs.compiler }}
+        run: |
+          case "$COMPILER" in
+            flang)
+              sudo apt-get update
+              for version in 21 20 19 18; do
+                if sudo apt-get install -y "flang-$version"; then
+                  command -v "flang-$version" > /dev/null 2>&1 && name="flang-$version" || name="flang-new-$version"
+                  break
+                fi
+              done
+              "$name" --version | head -n 1
+              echo "RACE_COMPILER=$name" >> "$GITHUB_ENV"
+              ;;
+            ifx)
+              wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg > /dev/null
+              echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list > /dev/null
+              sudo apt-get update
+              sudo apt-get install -y intel-oneapi-compiler-fortran
+              set +u
+              . /opt/intel/oneapi/setvars.sh > /dev/null
+              ifx --version | head -n 1
+              echo "PATH=$PATH" >> "$GITHUB_ENV"
+              echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+              echo "RACE_COMPILER=ifx" >> "$GITHUB_ENV"
+              ;;
+            *) echo "No such compiler here: $COMPILER"; exit 2 ;;
+          esac
       - name: Download NAIF's sources
         run: dotnet build libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice -c Release --no-restore -v:q -p:FortraniaTranslate=always
       - name: Build
