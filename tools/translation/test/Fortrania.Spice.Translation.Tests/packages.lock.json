@@ -114,8 +114,8 @@
       },
       "Dracocephalum.Numerics": {
         "type": "Transitive",
-        "resolved": "0.1.0-ci.33",
-        "contentHash": "XMkxJTOWC6n3dpfwRcjEBQs22u/Z1hbf54w1fz5CDboDXEwknfylc6USfHBPgDtr1/6/wk0qSQc1gckARGOROg=="
+        "resolved": "0.1.0-ci.39",
+        "contentHash": "gjVH9xDS7meQytEZfTmSLwBJxQJZkr+Sk7TdI37ZVqmOzOFUS5PNFGBW/cpsINJeKrMl5a4japJxpoQGs+2e1Q=="
       },
       "EmptyFiles": {
         "type": "Transitive",
@@ -555,17 +555,17 @@
       "fortrania.spice.translation": {
         "type": "Project",
         "dependencies": {
-          "Fortrania": "[0.1.0-ci.344, )",
+          "Fortrania": "[0.1.0-ci.345, )",
           "Microsoft.CodeAnalysis.CSharp": "[5.12.0, )"
         }
       },
       "Fortrania": {
         "type": "CentralTransitive",
-        "requested": "[0.1.0-ci.344, )",
-        "resolved": "0.1.0-ci.344",
-        "contentHash": "QH6lL7uRE/QB35qae2fNQp6h/pWVTVbC1NHeqDY/osyX876+aiV5XuEyMAGgA7DAwDbGRl+u4Ic+WvBD5OCDhQ==",
+        "requested": "[0.1.0-ci.345, )",
+        "resolved": "0.1.0-ci.345",
+        "contentHash": "4sXqsj/bofcBNz8+VZyoyzS2aU17KzTyesqTwfo+zctuBKDmIBfLck+btmyB2SE9Ce/KzlICvTmlOK+MgZOCjA==",
         "dependencies": {
-          "Dracocephalum.Numerics": "0.1.0-ci.33"
+          "Dracocephalum.Numerics": "0.1.0-ci.39"
         }
       },
       "Microsoft.CodeAnalysis.CSharp": {

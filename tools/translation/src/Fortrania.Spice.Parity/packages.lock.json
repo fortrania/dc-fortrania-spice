@@ -4,17 +4,17 @@
     "net10.0": {
       "Fortrania.Build": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.344, )",
-        "resolved": "0.1.0-ci.344",
-        "contentHash": "1BvguXpe8Y+IWD4pZxncg62QuTA0A6WlwoIqs8/0r2bj4fbdmMCY5aKEwJRB0TxMta2zOJoFFDUjTw/4u/EBPA=="
+        "requested": "[0.1.0-ci.345, )",
+        "resolved": "0.1.0-ci.345",
+        "contentHash": "PQ2O6cfKzNjJsA1flYXdURqLu3vfK9D7orjVYKEIszmRHTYGX4IRoMp6K5d8UyVYZSGuY6Hd1aznjAeIBPXF/g=="
       },
       "Fortrania.Runtime": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.344, )",
-        "resolved": "0.1.0-ci.344",
-        "contentHash": "DHL+XWLCpWpfACaOnIB/b+miF1eVVff5WZzkLLeFXN5LrCLkJY34qYl/gwvOirdf8wJYUQgtW2g7pjOq146bUw==",
+        "requested": "[0.1.0-ci.345, )",
+        "resolved": "0.1.0-ci.345",
+        "contentHash": "cEjxG+HUrhvku5VgagQ9KOZ/EeZB/DvTTQvu8o2yE13Irb23PZrC2PeQP7/qg2MNVxf66b2U2RvtIRY7qNHnCg==",
         "dependencies": {
-          "Dracocephalum.Numerics": "0.1.0-ci.33"
+          "Dracocephalum.Numerics": "0.1.0-ci.39"
         }
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
@@ -31,19 +31,19 @@
       },
       "Dracocephalum.Numerics": {
         "type": "Transitive",
-        "resolved": "0.1.0-ci.33",
-        "contentHash": "XMkxJTOWC6n3dpfwRcjEBQs22u/Z1hbf54w1fz5CDboDXEwknfylc6USfHBPgDtr1/6/wk0qSQc1gckARGOROg=="
+        "resolved": "0.1.0-ci.39",
+        "contentHash": "gjVH9xDS7meQytEZfTmSLwBJxQJZkr+Sk7TdI37ZVqmOzOFUS5PNFGBW/cpsINJeKrMl5a4japJxpoQGs+2e1Q=="
       },
       "fortrania.spice.toolkit": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.344, )"
+          "Fortrania.Runtime": "[0.1.0-ci.345, )"
         }
       },
       "fortrania.spice.toolkit.tspice": {
         "type": "Project",
         "dependencies": {
-          "Fortrania.Runtime": "[0.1.0-ci.344, )",
+          "Fortrania.Runtime": "[0.1.0-ci.345, )",
           "Fortrania.Spice.Toolkit": "[67.0.0-dev, )"
         }
       }
