@@ -4,11 +4,11 @@
     "net10.0": {
       "Fortrania": {
         "type": "Direct",
-        "requested": "[0.1.0-ci.345, )",
-        "resolved": "0.1.0-ci.345",
-        "contentHash": "4sXqsj/bofcBNz8+VZyoyzS2aU17KzTyesqTwfo+zctuBKDmIBfLck+btmyB2SE9Ce/KzlICvTmlOK+MgZOCjA==",
+        "requested": "[0.1.0-ci.346, )",
+        "resolved": "0.1.0-ci.346",
+        "contentHash": "5N5GsZjOWQ8o+J0kypVWWV4A23w2Qmyxpw1MUFKQx4W5+bI2CJZ87Nbauy4JTML7sXvglgGTTGTifiYdZ6dzcQ==",
         "dependencies": {
-          "Dracocephalum.Numerics": "0.1.0-ci.39"
+          "Dracocephalum.Numerics": "0.1.0-ci.41"
         }
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
@@ -35,8 +35,8 @@
       },
       "Dracocephalum.Numerics": {
         "type": "Transitive",
-        "resolved": "0.1.0-ci.39",
-        "contentHash": "gjVH9xDS7meQytEZfTmSLwBJxQJZkr+Sk7TdI37ZVqmOzOFUS5PNFGBW/cpsINJeKrMl5a4japJxpoQGs+2e1Q=="
+        "resolved": "0.1.0-ci.41",
+        "contentHash": "ytuaMf6w/CC/5pVNWVqFdXdGtQueHUIBfpSuH41rP8EKVf+PQaf92XThNvC1/qshbrnmo03jI/ANsmomwzag2w=="
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Transitive",
