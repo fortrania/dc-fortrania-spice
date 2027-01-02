@@ -452,7 +452,8 @@ spends more time in the system than computing: its runtime library asks
 the system for each small read and write, where .NET's file streams keep
 a buffer. These are figures for one machine on two days and are not kept
 up; an optimization is measured against the translation before it, in
-memory, and not against this.
+memory, and not against this. What was last measured, on a hosted
+machine, is in [`docs/benchmarks.md`](docs/benchmarks.md).
 
 ## The first part of a version is the toolkit's, and the sources say what it is
 
