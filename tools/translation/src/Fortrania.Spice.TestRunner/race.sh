@@ -81,6 +81,7 @@ build_native() {
     echo "Building natively at -$level, once." >&2
     case "$KIND" in
         gfortran) options="-m64 -c -std=legacy -w -$(echo "$level" | sed 's/+/ -/g')" ;;
+        ifx) options="-c -w -assume byterecl -$(echo "$level" | sed 's/+/ -/g')" ;;
         *) options="-c -w -$(echo "$level" | sed 's/+/ -/g')" ;;
     esac
     rm -rf "$folder"
