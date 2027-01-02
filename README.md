@@ -123,6 +123,12 @@ are not yet where a build finds them:
 
 Tried on a clean copy of both repositories: the solutions then build.
 
+## How fast
+
+What was last measured of the translation beside a native build of the
+same sources is in [`docs/benchmarks.md`](docs/benchmarks.md), and is
+measured again after each refresh to a new Fortrania.
+
 ## What is in here
 
 Each category folder holds independent components, one solution each. The

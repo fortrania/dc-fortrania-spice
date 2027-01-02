@@ -115,7 +115,11 @@ arguments:
   this was written on, one build against itself differed by a third
   in two small families.
 
-**The test program built natively is raced against its translation.**
+**The test program built natively is raced against its translation**,
+and what the race last gave is kept in
+[`docs/benchmarks.md`](../../docs/benchmarks.md): after a refresh to a
+new Fortrania the workflow `Race` is run, and that file's tables are
+replaced by what it gave.
 `race.sh`, beside the runner, builds NAIF's own test program with the
 reference compiler, gfortran, from the sources in `cache/N0067`, and
 runs it and the translation in turn, on Linux:

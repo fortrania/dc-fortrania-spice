@@ -29,10 +29,11 @@ markedly slower has not met its purpose.
 **The whole toolkit against the reference compiler's build** is this
 repository's to measure, since it needs the toolkit's sources and their
 translation: the toolkit's own test program, run on disk, with the
-processor time of each. `DESIGN.md`, *How fast it is beside the native
-build, measured twice*, has the figures and how they were taken, and a
-new translator's package is measured the same way before the figures
-are changed. `agentics/rules/coding/measuring-speed.md` has how a
+processor time of each. [`docs/benchmarks.md`](../benchmarks.md) has what
+was last measured, and a new translator's package is measured the same
+way, by the workflow `Race`, before its tables are replaced. `DESIGN.md`,
+*How fast it is beside the native build, measured twice*, has the
+first figures and what was learnt from them. `agentics/rules/coding/measuring-speed.md` has how a
 comparison is made so that it can be believed.
 
 A single routine that is slow is not measured here. It is brought to
